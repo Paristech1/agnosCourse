@@ -1,0 +1,435 @@
+<section class="module" id="module-6" style="background: var(--color-bg)">
+  <div class="module-content">
+    <header class="module-header animate-in">
+      <span class="module-number">06</span>
+      <h1 class="module-title">AgentOS — Going to Production</h1>
+      <p class="module-subtitle">The final layer: turning the agents you built into a real, always-on product anyone can use.</p>
+    </header>
+
+    <div class="module-body">
+
+      <!-- SCREEN 1: The hook -->
+      <section class="screen animate-in">
+        <h2 class="screen-heading">From your garage to the grid</h2>
+        <p>Everything so far ran with <code>print_response(...)</code> in a terminal — just for you. But the quickstart's <code>run.py</code> ends with one new call: <span class="term" data-definition="A method (an action) on the AgentOS object that starts the web server. Calling serve() is the moment your agents stop being a private script and become a live service.">serve(...)</span>.</p>
+        <p>That single line turns your agents into a real web product: a chat interface, dozens of <span class="term" data-definition="An API endpoint is a specific web address (URL) that other software can send requests to and get answers back. Think of it as one labeled outlet on a power strip — each endpoint does one job.">API endpoints</span>, saved history, tracing, and login — all at once. Here is the final layer.</p>
+
+        <div class="callout callout-info animate-in">
+          <div class="callout-icon">🔌</div>
+          <div class="callout-content">
+            <strong class="callout-title">The metaphor for this module: a home generator vs. the city power grid</strong>
+            <p>A script on your laptop is a generator in your garage — great for you, but nobody else can plug in, it shuts off when your laptop sleeps, and there is no meter or safety switch.</p>
+          </div>
+        </div>
+
+        <div class="icon-rows stagger-children" style="margin-top: var(--space-8)">
+          <div class="icon-row animate-in">
+            <div class="icon-circle" style="background: var(--color-text-muted)">🔋</div>
+            <div>
+              <strong>Generator in the garage = a script on your laptop</strong>
+              <p>Powers one house. Off when you sleep. No outlets for the neighbors, no meter, no fuse box.</p>
+            </div>
+          </div>
+          <div class="icon-row animate-in">
+            <div class="icon-circle" style="background: var(--color-info)">⚡</div>
+            <div>
+              <strong>The power grid = AgentOS</strong>
+              <p>Always on. Outlets anyone can plug into (the API), meters and logs (observability), and safety switches (auth). Your generator did not change — it just got wired into something real.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCREEN 2: Key insight + what serving gives you (Snippet B) -->
+      <section class="screen animate-in">
+        <h2 class="screen-heading">AgentOS is Agno's runtime</h2>
+        <p><span class="term" data-definition="The runtime is the live environment your code actually runs inside when real people use it — not your laptop, but a service that stays up and handles real traffic. 'In production' means 'in the runtime, serving real users.'">AgentOS</span> is the layer that <em>hosts</em> your agents. It wraps your <span class="term" data-definition="An agent is a single AI worker — a model plus instructions and tools that runs in a loop until the task is done. The star of Module 1.">agents</span>, <span class="term" data-definition="A team is a group of agents coordinated by a leader agent that delegates work. From Module 5.">teams</span>, and <span class="term" data-definition="A workflow is a fixed, step-by-step pipeline of agents — same path every time. Also from Module 5.">workflows</span> in a production <span class="term" data-definition="A web server is a program that listens for requests over the internet and sends back responses, 24/7. It is what lets software anywhere reach your agents.">web server</span> so they can be used by real users and other software — not just by you in a terminal.</p>
+
+        <p>Here is the value proposition, straight from the comment at the top of the real <code>run.py</code> file:</p>
+
+        <div class="pattern-cards stagger-children">
+          <div class="pattern-card animate-in" style="border-top: 3px solid var(--color-info)">
+            <div class="pattern-icon" style="background: var(--color-info)">💬</div>
+            <h4 class="pattern-title">Chat through a web UI</h4>
+            <p class="pattern-desc">Talk to your agents in a beautiful browser interface — no terminal, no code.</p>
+          </div>
+          <div class="pattern-card animate-in" style="border-top: 3px solid var(--color-actor-4)">
+            <div class="pattern-icon" style="background: var(--color-actor-4)">📜</div>
+            <h4 class="pattern-title">Explore session history</h4>
+            <p class="pattern-desc">Scroll back through every past conversation — the memory layer from Module 4, made visible.</p>
+          </div>
+          <div class="pattern-card animate-in" style="border-top: 3px solid var(--color-accent)">
+            <div class="pattern-icon" style="background: var(--color-accent)">🔍</div>
+            <h4 class="pattern-title">Monitor traces &amp; debug</h4>
+            <p class="pattern-desc">Watch exactly what the agent did, step by step, when something goes wrong.</p>
+          </div>
+          <div class="pattern-card animate-in" style="border-top: 3px solid var(--color-actor-5)">
+            <div class="pattern-icon" style="background: var(--color-actor-5)">🧠</div>
+            <h4 class="pattern-title">Manage knowledge &amp; memories</h4>
+            <p class="pattern-desc">Add, inspect, and update the knowledge bases and memories your agents rely on.</p>
+          </div>
+          <div class="pattern-card animate-in" style="border-top: 3px solid var(--color-actor-3)">
+            <div class="pattern-icon" style="background: var(--color-actor-3)">🔀</div>
+            <h4 class="pattern-title">Switch between agents, teams &amp; workflows</h4>
+            <p class="pattern-desc">One place to run everything you built across the whole course.</p>
+          </div>
+        </div>
+
+        <div class="callout callout-info animate-in">
+          <div class="callout-icon">🎁</div>
+          <div class="callout-content">
+            <strong class="callout-title">You don't build any of this</strong>
+            <p>AgentOS gives you the API, the UI, storage, tracing, and login for free — so you can keep your focus where it matters: the agent itself.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCREEN 3: Code <-> English (Snippet A) -->
+      <section class="screen animate-in">
+        <h2 class="screen-heading">The one call that ships it</h2>
+        <p>This is the bottom of <code>cookbook/00_quickstart/run.py</code>. Notice it does not <em>rewrite</em> your agents — it just hands them in and presses "on."</p>
+
+        <div class="translation-block animate-in">
+          <div class="translation-code">
+            <span class="translation-label">CODE</span>
+            <pre><code><span class="code-line"><span class="code-keyword">from</span> agno.os <span class="code-keyword">import</span> AgentOS</span>
+<span class="code-line"></span>
+<span class="code-line">agent_os = <span class="code-function">AgentOS</span>(</span>
+<span class="code-line">    <span class="code-property">id</span>=<span class="code-string">"Quick Start AgentOS"</span>,</span>
+<span class="code-line">    <span class="code-property">agents</span>=[</span>
+<span class="code-line">        agent_with_tools,</span>
+<span class="code-line">        agent_with_storage,</span>
+<span class="code-line">        agent_with_knowledge,</span>
+<span class="code-line">        ...</span>
+<span class="code-line">    ],</span>
+<span class="code-line">    <span class="code-property">teams</span>=[multi_agent_team],</span>
+<span class="code-line">    <span class="code-property">workflows</span>=[sequential_workflow],</span>
+<span class="code-line">    <span class="code-property">config</span>=config_path,</span>
+<span class="code-line">    <span class="code-property">tracing</span>=<span class="code-keyword">True</span>,</span>
+<span class="code-line">)</span>
+<span class="code-line">app = agent_os.<span class="code-function">get_app</span>()</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="code-keyword">if</span> __name__ == <span class="code-string">"__main__"</span>:</span>
+<span class="code-line">    agent_os.<span class="code-function">serve</span>(<span class="code-property">app</span>=<span class="code-string">"run:app"</span>, <span class="code-property">reload</span>=<span class="code-keyword">True</span>)</span></code></pre>
+          </div>
+          <div class="translation-english">
+            <span class="translation-label">PLAIN ENGLISH</span>
+            <div class="translation-lines">
+              <p class="tl">Bring in the AgentOS runtime — the thing that will host everything.</p>
+              <p class="tl">Create one AgentOS and give it a name, so you can recognize it later.</p>
+              <p class="tl">Hand it the agents you built in Modules 1–4 — it lists a few, and the <code>...</code> stands for the rest.</p>
+              <p class="tl">Hand it your team from Module 5 (a leader delegating to specialists).</p>
+              <p class="tl">Hand it your workflow from Module 5 (the fixed, step-by-step pipeline).</p>
+              <p class="tl">Point it at a config file for settings.</p>
+              <p class="tl"><code>tracing=True</code> flips on observability — now you can see every step in production.</p>
+              <p class="tl"><code>get_app()</code> assembles the actual web server out of all of that.</p>
+              <p class="tl">Finally, <code>serve(...)</code> starts the server. The lights come on; the outlets go live.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="callout callout-accent animate-in">
+          <div class="callout-icon">💡</div>
+          <div class="callout-content">
+            <strong class="callout-title">The lesson that outlasts Agno</strong>
+            <p>Production software is your logic PLUS a runtime. The boring layer — API, auth, logging, storage — is exactly what separates a demo from a product.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCREEN 4: Real facts -->
+      <section class="screen animate-in">
+        <h2 class="screen-heading">What you're getting, for real</h2>
+        <p>These are not marketing claims — they are true of the actual repo. AgentOS is built on <span class="term" data-definition="FastAPI is a popular, modern Python framework for building web servers and APIs quickly. AgentOS uses it under the hood so you don't have to wire up a server yourself.">FastAPI</span>, and the README says it exposes <strong>50+ endpoints</strong>.</p>
+
+        <div class="badge-list animate-in">
+          <div class="badge-item">
+            <code class="badge-code">Production API</code>
+            <span class="badge-desc">A <span class="term" data-definition="A REST API is a standard way for software to talk to other software over the web using plain web addresses and simple verbs (get, post). It is the universal 'plug shape' that lets any app connect to your agents.">REST API</span> with 50+ endpoints — so other apps and your own frontend can call your agents.</span>
+          </div>
+          <div class="badge-item">
+            <code class="badge-code">Your own database</code>
+            <span class="badge-desc">Sessions and data live in <em>your</em> database, in <em>your</em> cloud — you keep control of the data.</span>
+          </div>
+          <div class="badge-item">
+            <code class="badge-code">tracing=True</code>
+            <span class="badge-desc"><span class="term" data-definition="Observability means being able to see what your software is doing while it runs — its logs, metrics, and step-by-step traces. It is the meter and dashboard on the power grid.">Observability</span> via <span class="term" data-definition="OpenTelemetry is an open industry standard for collecting traces and metrics from software. Because AgentOS speaks it, you can plug your traces into common monitoring dashboards.">OpenTelemetry</span> <span class="term" data-definition="Tracing records each step of a single request — every tool call and model call — as a timeline, so when something breaks you can replay exactly what happened.">tracing</span>, so you can replay what an agent did.</span>
+          </div>
+          <div class="badge-item">
+            <code class="badge-code">JWT-based RBAC</code>
+            <span class="badge-desc"><span class="term" data-definition="RBAC (Role-Based Access Control) decides what each user is allowed to see or do based on their role — like an admin vs. a regular member. It is the keycard system for your building.">RBAC</span> with <span class="term" data-definition="A JWT (JSON Web Token) is a small signed pass a user carries to prove who they are on each request — like a wristband at an event that the bouncer checks every time.">JWT</span> for <span class="term" data-definition="Multi-tenant means one running system safely serves many separate customers or users, keeping each one's data walled off from the others — like apartments sharing one building's power but with separate locked doors.">multi-tenant</span> isolation: each user sees only their own data.</span>
+          </div>
+          <div class="badge-item">
+            <code class="badge-code">Human-in-the-loop</code>
+            <span class="badge-desc">Pause points where a person approves an action before the agent proceeds.</span>
+          </div>
+          <div class="badge-item">
+            <code class="badge-code">Slack / Telegram / Discord</code>
+            <span class="badge-desc">Ready-made interfaces, so users can reach the agent where they already are.</span>
+          </div>
+        </div>
+
+        <div class="callout callout-info animate-in">
+          <div class="callout-icon">🏠</div>
+          <div class="callout-content">
+            <strong class="callout-title">"Own your agent stack"</strong>
+            <p>The README's pitch in one line: run it in your own cloud, keep control of your data, and manage everything from one control plane. Your grid, your rules.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCREEN 5: THE CAPSTONE — interactive architecture diagram -->
+      <section class="screen animate-in">
+        <h2 class="screen-heading">The whole machine, in one picture</h2>
+        <p>This is everything you toured, on one diagram. The left is what <em>you</em> built; the middle is the runtime that hosts it; the right is the world that connects in. Click any piece to see what it does.</p>
+
+        <div class="arch-diagram animate-in">
+          <div class="arch-zone arch-zone-browser">
+            <h4 class="arch-zone-label">Your Agents <span style="font-weight:400;opacity:.7">(what you built)</span></h4>
+            <div class="arch-component" style="border-color: var(--color-actor-1)"
+                 data-desc="Module 1 & 2: a single AI worker — a model with instructions and tools — running in a loop until the task is done. The fundamental unit everything else is built from."
+                 onclick="showArchDesc(this)">
+              <div class="arch-icon">🤖</div>
+              <span>Agent</span>
+            </div>
+            <div class="arch-component" style="border-color: var(--color-actor-1)"
+                 data-desc="Module 5: a leader agent that delegates to specialist agents. Use a team when the path isn't fixed and the leader should decide who handles what."
+                 onclick="showArchDesc(this)">
+              <div class="arch-icon">👥</div>
+              <span>Team</span>
+            </div>
+            <div class="arch-component" style="border-color: var(--color-actor-1)"
+                 data-desc="Module 5: a fixed, step-by-step pipeline of agents — same route every time. Use a workflow when you want predictable, repeatable steps."
+                 onclick="showArchDesc(this)">
+              <div class="arch-icon">🔀</div>
+              <span>Workflow</span>
+            </div>
+          </div>
+
+          <div class="arch-zone arch-zone-external">
+            <h4 class="arch-zone-label">AgentOS Runtime <span style="font-weight:400;opacity:.7">(this module)</span></h4>
+            <div class="arch-component" style="border-color: var(--color-info)"
+                 data-desc="50+ web addresses other software can call to run your agents, fetch history, or stream answers. The outlets on the grid — built on FastAPI."
+                 onclick="showArchDesc(this)">
+              <div class="arch-icon">🔌</div>
+              <span>API endpoints</span>
+            </div>
+            <div class="arch-component" style="border-color: var(--color-info)"
+                 data-desc="A ready-made browser interface for chatting with your agents — no terminal needed. The front door for non-technical users."
+                 onclick="showArchDesc(this)">
+              <div class="arch-icon">💬</div>
+              <span>Web UI</span>
+            </div>
+            <div class="arch-component" style="border-color: var(--color-info)"
+                 data-desc="Login and permissions (JWT-based RBAC). Decides who can sign in and what each user is allowed to see — so users only ever touch their own data."
+                 onclick="showArchDesc(this)">
+              <div class="arch-icon">🔐</div>
+              <span>Auth / RBAC</span>
+            </div>
+            <div class="arch-component" style="border-color: var(--color-info)"
+                 data-desc="Observability via OpenTelemetry. Records every step of every run so that when something breaks, you can replay exactly what the agent did. Turned on with tracing=True."
+                 onclick="showArchDesc(this)">
+              <div class="arch-icon">🔍</div>
+              <span>Tracing</span>
+            </div>
+            <div class="arch-component" style="border-color: var(--color-info)"
+                 data-desc="Run agents on a schedule — e.g. a daily summary at 9am — without anyone clicking a button. The grid keeps working while you sleep."
+                 onclick="showArchDesc(this)">
+              <div class="arch-icon">⏰</div>
+              <span>Scheduling</span>
+            </div>
+            <div class="arch-component" style="border-color: var(--color-actor-4)"
+                 data-desc="Your own database stores sessions, memory, and knowledge from Module 4 — in your cloud, under your control. The persistent memory of the whole system."
+                 onclick="showArchDesc(this)">
+              <div class="arch-icon">🗄️</div>
+              <span>Database</span>
+            </div>
+          </div>
+
+          <div class="arch-zone arch-zone-external">
+            <h4 class="arch-zone-label">The Outside World</h4>
+            <div class="arch-component" style="border-color: var(--color-actor-5)"
+                 data-desc="Real people, reaching your agents through the Web UI in a browser — or through Slack, Telegram, Discord, and WhatsApp."
+                 onclick="showArchDesc(this)">
+              <div class="arch-icon">🧑‍💻</div>
+              <span>Users</span>
+            </div>
+            <div class="arch-component" style="border-color: var(--color-actor-5)"
+                 data-desc="Other programs — your company's app, a script, another service — calling the API endpoints directly. This is how your agent becomes a building block in bigger systems."
+                 onclick="showArchDesc(this)">
+              <div class="arch-icon">🧩</div>
+              <span>Other software</span>
+            </div>
+            <div class="arch-component" style="border-color: var(--color-actor-5)"
+                 data-desc="Your own cloud and database, where the whole thing runs and where all the data lives. You own the stack end to end."
+                 onclick="showArchDesc(this)">
+              <div class="arch-icon">☁️</div>
+              <span>Your cloud</span>
+            </div>
+          </div>
+
+          <div class="arch-description" id="arch-desc">Click any component to learn what it does — and which module you met it in.</div>
+        </div>
+      </section>
+
+      <!-- SCREEN 6: Quiz -->
+      <section class="screen animate-in">
+        <h2 class="screen-heading">Think it through</h2>
+        <p>No memorizing — these are real situations. Pick the layer that solves each one.</p>
+
+        <div class="quiz-container" id="quiz-module6">
+          <div class="quiz-question-block"
+               data-correct="opt-runtime"
+               data-explanation-right="Exactly. The agent logic is fine — what's missing is the runtime: an always-on server with an API and a UI so other people can reach it. That's AgentOS."
+               data-explanation-wrong="Think about what's actually broken. The agent works perfectly for you — the gap is that there's no always-on service with outlets for anyone else to plug into.">
+            <h3 class="quiz-question">Your agent works perfectly in your terminal, but your teammate can't use it. What's missing?</h3>
+            <div class="quiz-options">
+              <button class="quiz-option" data-value="opt-instructions" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>Better instructions for the agent</span>
+              </button>
+              <button class="quiz-option" data-value="opt-runtime" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>A runtime — an always-on server with an API and a web UI (AgentOS)</span>
+              </button>
+              <button class="quiz-option" data-value="opt-tools" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>More tools added to the agent</span>
+              </button>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+
+          <div class="quiz-question-block"
+               data-correct="opt-tracing"
+               data-explanation-right="Right. Tracing / observability records each step of a run, so you can replay exactly what the agent did. It's switched on with tracing=True."
+               data-explanation-wrong="Not quite. Login controls who gets in, and the database stores data — but to see the agent's step-by-step actions during a run, you need tracing.">
+            <h3 class="quiz-question">Something breaks in production and you need to see what the agent did, step by step. Which AgentOS feature?</h3>
+            <div class="quiz-options">
+              <button class="quiz-option" data-value="opt-auth" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>Auth / RBAC</span>
+              </button>
+              <button class="quiz-option" data-value="opt-tracing" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>Tracing / observability</span>
+              </button>
+              <button class="quiz-option" data-value="opt-db" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>The database</span>
+              </button>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+
+          <div class="quiz-question-block"
+               data-correct="opt-rbac"
+               data-explanation-right="Yes. RBAC with JWT gives each user multi-tenant isolation — everyone sees only their own data, even though they share one running system."
+               data-explanation-wrong="Close, but think about who-sees-what. Tracing helps you debug, and scheduling runs jobs on a timer — keeping each user's data private is the job of auth / RBAC.">
+            <h3 class="quiz-question">You need different users to see only their own data. Which feature handles that?</h3>
+            <div class="quiz-options">
+              <button class="quiz-option" data-value="opt-scheduling" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>Scheduling</span>
+              </button>
+              <button class="quiz-option" data-value="opt-tracing2" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>Tracing</span>
+              </button>
+              <button class="quiz-option" data-value="opt-rbac" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>Auth / RBAC (multi-tenant isolation)</span>
+              </button>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+
+          <div class="quiz-question-block"
+               data-correct="opt-logic"
+               data-explanation-right="Spot on. A made-up answer instead of live data is an agent-logic problem — the loop, tools, and instructions from Modules 2–3. AgentOS hosts the agent; it doesn't decide what the agent says. (Tracing would help you SEE that the tool was never called.)"
+               data-explanation-wrong="Step back to the layers. AgentOS is the runtime — it serves the agent but never changes its answers. A fabricated answer means the agent didn't use its tools: that's agent logic from Modules 2–3.">
+            <h3 class="quiz-question">A user says the agent gave a made-up answer instead of using live data. Is this an agent-logic problem or a runtime problem?</h3>
+            <div class="quiz-options">
+              <button class="quiz-option" data-value="opt-runtime2" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>Runtime — AgentOS is misconfigured</span>
+              </button>
+              <button class="quiz-option" data-value="opt-logic" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>Agent logic — the loop, tools, and instructions (Modules 2–3)</span>
+              </button>
+              <button class="quiz-option" data-value="opt-db2" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>The database is empty</span>
+              </button>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+
+          <button class="quiz-check-btn" onclick="checkQuiz('quiz-module6')">Check Answers</button>
+          <button class="quiz-reset-btn" onclick="resetQuiz('quiz-module6')">Try Again</button>
+        </div>
+      </section>
+
+      <!-- SCREEN 7: Course wrap-up -->
+      <section class="screen animate-in">
+        <h2 class="screen-heading">You've seen the whole machine</h2>
+        <p>Six modules ago, an AI agent was a black box. Now you can name every layer and say what it's for. Here's the journey you just made.</p>
+
+        <div class="step-cards stagger-children">
+          <div class="step-card animate-in">
+            <div class="step-num">1</div>
+            <div class="step-body">
+              <strong>The Agent</strong>
+              <p>A model plus instructions and tools — one AI worker that can actually do things, not just chat.</p>
+            </div>
+          </div>
+          <div class="step-card animate-in">
+            <div class="step-num">2</div>
+            <div class="step-body">
+              <strong>The Loop</strong>
+              <p>How an agent thinks, calls a tool, reads the result, and repeats — until the job is done.</p>
+            </div>
+          </div>
+          <div class="step-card animate-in">
+            <div class="step-num">3</div>
+            <div class="step-body">
+              <strong>The Cast</strong>
+              <p>Models, tools, and instructions — the parts you swap and tune to change what the agent can do.</p>
+            </div>
+          </div>
+          <div class="step-card animate-in">
+            <div class="step-num">4</div>
+            <div class="step-body">
+              <strong>Memory &amp; Knowledge</strong>
+              <p>How agents remember past conversations and look things up — so they stay grounded in real facts.</p>
+            </div>
+          </div>
+          <div class="step-card animate-in">
+            <div class="step-num">5</div>
+            <div class="step-body">
+              <strong>Teams &amp; Workflows</strong>
+              <p>Many agents working together — a leader delegating, or a fixed pipeline of steps.</p>
+            </div>
+          </div>
+          <div class="step-card animate-in">
+            <div class="step-num">6</div>
+            <div class="step-body">
+              <strong>AgentOS</strong>
+              <p>The runtime that hosts all of the above and turns it into a real, always-on product.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="callout callout-accent animate-in">
+          <div class="callout-icon">🎓</div>
+          <div class="callout-content">
+            <strong class="callout-title">Here's what changed</strong>
+            <p>You can now steer an AI builder through all six layers — and ask the right question at each one: Is this the agent's logic, its memory, its tools, the team setup, or the runtime? That's the difference between hoping it works and knowing where to look. Go build something.</p>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+</section>

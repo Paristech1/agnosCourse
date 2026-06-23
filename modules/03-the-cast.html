@@ -1,0 +1,307 @@
+<section class="module" id="module-3" style="background: var(--color-bg-warm)">
+  <div class="module-content">
+    <header class="module-header animate-in">
+      <span class="module-number">03</span>
+      <h1 class="module-title">The Cast: Agent, Model &amp; Tools</h1>
+      <p class="module-subtitle">Meet the three characters in every Agno app — and the clever trick that lets you swap the brain in one line.</p>
+    </header>
+
+    <div class="module-body">
+
+      <!-- SCREEN 1: Opening hook -->
+      <section class="screen animate-in">
+        <h2 class="screen-heading">One line. Any brain.</h2>
+        <p>Back in module 1 we wrote <code>model=Gemini(...)</code>. Want to use OpenAI instead? Or a model running on your own laptop? You change <strong>one line</strong> and everything else keeps working.</p>
+        <p>Here is the engineering trick that makes that possible — and why it matters for your wallet and your independence.</p>
+
+        <div class="callout callout-accent">
+          <div class="callout-icon">🔌</div>
+          <div class="callout-content">
+            <strong class="callout-title">The metaphor for this module: a universal travel adapter</strong>
+            <p>Every country has a different wall socket. But you carry one adapter, and your laptop charges anywhere. Agno's <span class="term" data-definition="A base class is a template that other things copy and customize. The Model base class defines the shape every provider must follow, so your code can treat them all the same way.">Model base class</span> is that adapter: your agent code stays identical while the plug behind it changes.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCREEN 2: Meet the three actors -->
+      <section class="screen animate-in">
+        <h2 class="screen-heading">Three characters, three jobs</h2>
+        <p>In module 2 you watched the <span class="term" data-definition="The back-and-forth cycle where the model proposes an action, a tool runs it, the result comes back, and the model decides what to do next — repeating until the task is done.">agentic loop</span> run. Now let's meet each character properly.</p>
+
+        <div class="icon-rows stagger-children">
+          <div class="icon-row animate-in">
+            <div class="icon-circle" style="background: var(--color-actor-1)">🎬</div>
+            <div>
+              <strong>The Agent — the coordinator</strong>
+              <p>Bundles your question, runs the loop, and holds the instructions. It directs the show but doesn't do the thinking itself.</p>
+            </div>
+          </div>
+          <div class="icon-row animate-in">
+            <div class="icon-circle" style="background: var(--color-actor-2)">🧠</div>
+            <div>
+              <strong>The Model — the brain</strong>
+              <p>The <span class="term" data-definition="Large Language Model — the AI that predicts text. It is the reasoning engine behind a chatbot like ChatGPT or Gemini.">LLM</span> that does the reasoning, decides what to do next, and writes the words. This is the part you can swap.</p>
+            </div>
+          </div>
+          <div class="icon-row animate-in">
+            <div class="icon-circle" style="background: var(--color-actor-3)">🤚</div>
+            <div>
+              <strong>The Tool — the hands</strong>
+              <p>A <span class="term" data-definition="A function is a named, reusable block of code that takes some inputs and gives back a result — like a recipe you can run whenever you need it.">function</span> that reaches out to do something real: fetch data, save a note, search the web. The brain can't act on its own; it needs hands.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCREEN 3: Drag and drop matching -->
+      <section class="screen animate-in">
+        <h2 class="screen-heading">Match each actor to its job</h2>
+        <p>Drag each character onto the description that fits. (On a phone, press and drag with your finger.)</p>
+
+        <div class="dnd-container">
+          <div class="dnd-chips">
+            <div class="dnd-chip" draggable="true" data-answer="agent">Agent</div>
+            <div class="dnd-chip" draggable="true" data-answer="model">Model</div>
+            <div class="dnd-chip" draggable="true" data-answer="tool">Tool</div>
+          </div>
+          <div class="dnd-zones">
+            <div class="dnd-zone" data-correct="agent">
+              <p class="dnd-zone-label">The coordinator — bundles the question, runs the loop, holds the instructions.</p>
+              <div class="dnd-zone-target">Drop here</div>
+            </div>
+            <div class="dnd-zone" data-correct="model">
+              <p class="dnd-zone-label">The brain — does the reasoning, decides what to do next, writes the words.</p>
+              <div class="dnd-zone-target">Drop here</div>
+            </div>
+            <div class="dnd-zone" data-correct="tool">
+              <p class="dnd-zone-label">The hands — a function that reaches out to do something real (fetch data, save a note, search the web).</p>
+              <div class="dnd-zone-target">Drop here</div>
+            </div>
+          </div>
+          <button class="btn" onclick="checkDnD()">Check Matches</button>
+          <button class="btn" onclick="resetDnD()">Reset</button>
+        </div>
+      </section>
+
+      <!-- SCREEN 4: Swap the brain (model comparison) -->
+      <section class="screen animate-in">
+        <h2 class="screen-heading">Swapping the brain is one line</h2>
+        <p>Same <code>Agent(...)</code>, different plug. The only thing that changes is which <span class="term" data-definition="A company that runs an AI model you can call over the internet — like OpenAI, Google, or Anthropic. Each one has its own slightly different way of being called.">provider</span> you import and create.</p>
+
+        <div class="pattern-cards" style="grid-template-columns: 1fr 1fr;">
+          <div class="pattern-card" style="border-top: 3px solid var(--color-actor-2)">
+            <div class="pattern-icon" style="background: var(--color-actor-2)">🇬</div>
+            <h4 class="pattern-title">Plug A — Google Gemini</h4>
+            <pre style="background: var(--color-bg-code); border-radius: var(--radius-sm); padding: var(--space-4); margin-top: var(--space-3);"><code><span class="code-keyword">from</span> agno.models.google <span class="code-keyword">import</span> <span class="code-function">Gemini</span>
+model=<span class="code-function">Gemini</span>(id=<span class="code-string">"gemini-3.5-flash"</span>)</code></pre>
+          </div>
+          <div class="pattern-card" style="border-top: 3px solid var(--color-actor-1)">
+            <div class="pattern-icon" style="background: var(--color-actor-1)">🇴</div>
+            <h4 class="pattern-title">Plug B — OpenAI</h4>
+            <pre style="background: var(--color-bg-code); border-radius: var(--radius-sm); padding: var(--space-4); margin-top: var(--space-3);"><code><span class="code-keyword">from</span> agno.models.openai <span class="code-keyword">import</span> <span class="code-function">OpenAIResponses</span>
+model=<span class="code-function">OpenAIResponses</span>(id=<span class="code-string">"gpt-5.5"</span>)</code></pre>
+          </div>
+        </div>
+
+        <div class="callout callout-accent">
+          <div class="callout-icon">💡</div>
+          <div class="callout-content">
+            <strong class="callout-title">This is an abstraction</strong>
+            <p>An <span class="term" data-definition="Hiding many messy, different things behind one clean, identical interface — so the code using it doesn't have to know or care about the differences underneath.">abstraction</span> is one clean front door for many messy rooms. Agno wraps 30+ different provider APIs behind one identical <span class="term" data-definition="The agreed-upon set of commands something responds to — the 'shape' of how you talk to it. If two things share an interface, you can swap one for the other.">interface</span>, so your code never has to care which one you picked. Engineers do this everywhere — spotting it helps you ask an AI assistant for the right thing.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCREEN 5: The centerpiece — custom tool docstring translation -->
+      <section class="screen animate-in">
+        <h2 class="screen-heading">A tool is just a function with good instructions</h2>
+        <p>Here's the part that surprises people: a custom tool is <strong>literally a Python function</strong>. The magic is in the <span class="term" data-definition="The triple-quoted text right under a function's name that describes what it does. In an Agno tool, the model reads this to decide when and how to use the function.">docstring</span> — the description the model reads to decide when to call it.</p>
+
+        <div class="translation-block animate-in">
+          <div class="translation-code">
+            <span class="translation-label">CODE</span>
+<pre><code><span class="code-line"><span class="code-keyword">def</span> <span class="code-function">save_learning</span>(title: <span class="code-keyword">str</span>, learning: <span class="code-keyword">str</span>) -&gt; <span class="code-keyword">str</span>:</span>
+<span class="code-line">    <span class="code-string">"""</span></span>
+<span class="code-line"><span class="code-string">    Save a reusable insight to the knowledge base for future reference.</span></span>
+<span class="code-line"></span>
+<span class="code-line"><span class="code-string">    Args:</span></span>
+<span class="code-line"><span class="code-string">        title: Short descriptive title (e.g., "Tech stock P/E benchmarks")</span></span>
+<span class="code-line"><span class="code-string">        learning: The insight to save — be specific and actionable</span></span>
+<span class="code-line"></span>
+<span class="code-line"><span class="code-string">    Returns:</span></span>
+<span class="code-line"><span class="code-string">        Confirmation message</span></span>
+<span class="code-line"><span class="code-string">    """</span></span></code></pre>
+          </div>
+          <div class="translation-english">
+            <span class="translation-label">PLAIN ENGLISH</span>
+            <div class="translation-lines">
+              <p class="tl">Define a tool named <code>save_learning</code>. It takes two pieces of text in (<span class="term" data-definition="The named inputs a function expects. 'argument' and 'parameter' mean roughly the same thing — the values you hand the function to work with.">arguments</span>) and hands one piece of text back. The <code>: str</code> and <code>-&gt; str</code> are <span class="term" data-definition="A small note in the code saying what kind of value goes where — here, 'str' means text (a string). It helps both the model and other developers know what to pass.">type hints</span>: they say 'these are text.'</p>
+              <p class="tl">Everything between the triple quotes is the docstring — the tool's instruction manual.</p>
+              <p class="tl">The first line tells the model <em>what the tool does</em>, so it knows when to reach for it.</p>
+              <p class="tl">The <code>Args:</code> section explains each input in plain language, even giving an example. This is how the model knows what to put in each slot.</p>
+              <p class="tl">The <code>Returns:</code> section says what comes back — the <span class="term" data-definition="The value a function gives back when it finishes — the answer it hands to whoever called it.">return value</span>. Vague here, and the model misuses or ignores the tool.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="callout callout-warning">
+          <div class="callout-icon">⚠️</div>
+          <div class="callout-content">
+            <strong class="callout-title">Remember the hallucination warning from module 2?</strong>
+            <p>The model only knows what the docstring tells it. A vague description is the #1 reason an agent ignores a tool you built — or worse, calls it wrong. When you ask an AI to "add a tool that does X," you can now judge whether the description is clear enough for the model to actually use it.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCREEN 6: The abstraction payoff (pattern cards) -->
+      <section class="screen animate-in">
+        <h2 class="screen-heading">Why one interface is such a big deal</h2>
+        <p>Because every brain hides behind one <code>Model</code> and every tool is just a described function, you can mix and match freely. Here's the payoff.</p>
+
+        <div class="pattern-cards stagger-children">
+          <div class="pattern-card animate-in" style="border-top: 3px solid var(--color-actor-2)">
+            <div class="pattern-icon" style="background: var(--color-actor-2)">🔌</div>
+            <h4 class="pattern-title">30+ models, one interface</h4>
+            <p class="pattern-desc">Anthropic, OpenAI, Google, Groq, Mistral, Cohere, Bedrock and more — all wrapped behind the same <code>Model</code> base class.</p>
+          </div>
+          <div class="pattern-card animate-in" style="border-top: 3px solid var(--color-actor-3)">
+            <div class="pattern-icon" style="background: var(--color-actor-3)">🧰</div>
+            <h4 class="pattern-title">100+ tools, or write your own</h4>
+            <p class="pattern-desc">Around 137 pre-built toolkits — web search, finance, databases, Slack — plus your own functions, like <code>save_learning</code>.</p>
+          </div>
+          <div class="pattern-card animate-in" style="border-top: 3px solid var(--color-actor-1)">
+            <div class="pattern-icon" style="background: var(--color-actor-1)">↔️</div>
+            <h4 class="pattern-title">Swap in one line</h4>
+            <p class="pattern-desc">Change the <code>model=</code> line to switch providers. The rest of your app — instructions, tools, loop — stays exactly the same.</p>
+          </div>
+          <div class="pattern-card animate-in" style="border-top: 3px solid var(--color-actor-5)">
+            <div class="pattern-icon" style="background: var(--color-actor-5)">💻</div>
+            <h4 class="pattern-title">Run it on your own machine</h4>
+            <p class="pattern-desc">With <span class="term" data-definition="Free software that runs AI models directly on your own computer, instead of calling a company's servers over the internet.">Ollama</span> you can run a <span class="term" data-definition="An AI model that runs on your own hardware rather than in the cloud — nothing leaves your machine, which is good for privacy and avoids per-call fees.">local model</span> — no internet, no per-call bill.</p>
+          </div>
+        </div>
+
+        <div class="callout callout-info">
+          <div class="callout-icon">🔒</div>
+          <div class="callout-content">
+            <strong class="callout-title">Good to know: privacy and cost</strong>
+            <p>Because of this design, you can point your agent at a model running locally with Ollama. Sensitive data never leaves your laptop, and you pay nothing per request — handy for prototyping or private documents.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCREEN 7: Vendor lock-in framing -->
+      <section class="screen animate-in">
+        <h2 class="screen-heading">Your independence, in one design choice</h2>
+        <p>If your AI bills spike on one provider, or that provider has an outage, you're not trapped. This freedom has a name.</p>
+
+        <div class="badge-list">
+          <div class="badge-item">
+            <code class="badge-code">avoid lock-in</code>
+            <span class="badge-desc">No <span class="term" data-definition="When switching away from a vendor is so painful that you feel stuck paying them. Good abstractions free you from it.">vendor lock-in</span> — switch providers to cut cost or dodge an outage without rewriting your app.</span>
+          </div>
+          <div class="badge-item">
+            <code class="badge-code">one base class</code>
+            <span class="badge-desc">Everything routes through two templates: <code>Model</code> for brains and <code>Toolkit</code> / <code>Function</code> for hands.</span>
+          </div>
+          <div class="badge-item">
+            <code class="badge-code">your choice</code>
+            <span class="badge-desc">Speed, price, privacy, or quality — you pick the trade-off, and change your mind anytime.</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCREEN 8: Quiz -->
+      <section class="screen animate-in">
+        <h2 class="screen-heading">Check your understanding</h2>
+        <p>No scores, no pressure — just a few scenarios to make the ideas stick.</p>
+
+        <div class="quiz-container" id="quiz-module3">
+          <div class="quiz-question-block"
+               data-correct="opt-b"
+               data-explanation-right="Exactly — this is the whole payoff of the Model abstraction. The provider lives behind one interface, so swapping it doesn't ripple through your instructions, tools, or loop."
+               data-explanation-wrong="Not quite. Because every provider hides behind the same Model interface, you don't need to rebuild anything — you only change which model you plug in.">
+            <h3 class="quiz-question">Your AI bills are too high on provider X. What does Agno's design let you do, and what code changes?</h3>
+            <div class="quiz-options">
+              <button class="quiz-option" data-value="opt-a" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>Rewrite your agent, tools, and instructions for the new provider's API.</span>
+              </button>
+              <button class="quiz-option" data-value="opt-b" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>Switch to a cheaper provider by changing only the <code>model=</code> line — everything else stays the same.</span>
+              </button>
+              <button class="quiz-option" data-value="opt-c" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>Nothing — once you pick a provider you're locked in for the life of the app.</span>
+              </button>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+
+          <div class="quiz-question-block"
+               data-correct="opt-c"
+               data-explanation-right="Right. The model only knows what the docstring says. If it never calls your tool, the description probably doesn't make clear when or how to use it — so improve it."
+               data-explanation-wrong="That's a guess at the symptom, not the cause. The model decides whether to call a tool based on its docstring. A vague or unclear description is the usual culprit — sharpen it first.">
+            <h3 class="quiz-question">You wrote a tool but the agent never calls it. What's the best first fix?</h3>
+            <div class="quiz-options">
+              <button class="quiz-option" data-value="opt-a" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>Switch to a more expensive model and hope it notices the tool.</span>
+              </button>
+              <button class="quiz-option" data-value="opt-b" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>Delete the tool and add it again with a different name.</span>
+              </button>
+              <button class="quiz-option" data-value="opt-c" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>Improve the function's docstring so the model clearly understands when to use it.</span>
+              </button>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+
+          <div class="quiz-question-block"
+               data-correct="opt-a"
+               data-explanation-right="Exactly. An abstraction hides the differences between providers behind one interface, so your code doesn't care which one is underneath — and you avoid vendor lock-in."
+               data-explanation-wrong="Not quite. An abstraction isn't about making code run faster or look prettier — it's about hiding messy differences behind one clean interface so your code is free to swap what's underneath.">
+            <h3 class="quiz-question">Why is wrapping every provider behind one <code>Model</code> class called an "abstraction," and how does it help you?</h3>
+            <div class="quiz-options">
+              <button class="quiz-option" data-value="opt-a" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>It hides the differences between providers behind one interface, so your code doesn't care which one you use — and you avoid lock-in.</span>
+              </button>
+              <button class="quiz-option" data-value="opt-b" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>It makes the AI model think faster by removing extra code.</span>
+              </button>
+              <button class="quiz-option" data-value="opt-c" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>It encrypts your data so providers can't read your prompts.</span>
+              </button>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+
+          <button class="quiz-check-btn" onclick="checkQuiz('quiz-module3')">Check Answers</button>
+          <button class="quiz-reset-btn" onclick="resetQuiz('quiz-module3')">Try Again</button>
+        </div>
+      </section>
+
+      <!-- SCREEN 9: Recap + tease -->
+      <section class="screen animate-in">
+        <h2 class="screen-heading">The cast is assembled</h2>
+        <p>You've met all three characters: the <strong style="color: var(--color-actor-1)">Agent</strong> coordinates, the <strong style="color: var(--color-actor-2)">Model</strong> thinks, and the <strong style="color: var(--color-actor-3)">Tool</strong> acts — each one swappable thanks to the universal-adapter design.</p>
+
+        <div class="callout callout-info">
+          <div class="callout-icon">📚</div>
+          <div class="callout-content">
+            <strong class="callout-title">Next up: Memory &amp; Knowledge</strong>
+            <p>Our cast can think and act — but so far they forget everything the moment a conversation ends. Next, we'll see how Agno gives agents a memory and a library, so they can remember you and consult real documents.</p>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+</section>

@@ -1,0 +1,375 @@
+<section class="module" id="module-1" style="background: var(--color-bg-warm)">
+  <div class="module-content">
+    <header class="module-header animate-in">
+      <span class="module-number">01</span>
+      <h1 class="module-title">What Agno Is &amp; Your First Agent</h1>
+      <p class="module-subtitle">A behind-the-scenes tour of how 15 lines of code turn a raw AI brain into a colleague that gets things done.</p>
+    </header>
+
+    <div class="module-body">
+
+      <!-- SCREEN 1 — What Agno is -->
+      <section class="screen animate-in">
+        <h2 class="screen-heading">First, what is Agno?</h2>
+        <p>
+          <span class="term" data-definition="Agno is an open-source toolkit (anyone can read and use the code for free) for building and running AI agents in production — real apps people actually use, not just demos.">Agno</span>
+          is an open-source
+          <span class="term" data-definition="An SDK (Software Development Kit) is a toolkit of pre-written code you build on top of, so you do not have to write the hard parts yourself. Like buying a cake mix instead of milling your own flour.">SDK</span>
+          for building
+          <span class="term" data-definition="An AI agent is a language model wrapped with a job to do and tools to do it with — so instead of just chatting, it can take actions like looking up data or sending an email.">AI agents</span>.
+          It handles the messy plumbing so you can write a few lines and let Agno run the machinery.
+        </p>
+
+        <div class="callout callout-info">
+          <div class="callout-icon">🏷️</div>
+          <div class="callout-content">
+            <strong class="callout-title">The repo&rsquo;s own tagline</strong>
+            <p>&ldquo;Build, run, and manage agent platforms.&rdquo; It talks to 30+ AI providers, gives agents tools and memory, and can serve them as a live web service.</p>
+          </div>
+        </div>
+
+        <div class="icon-rows stagger-children">
+          <div class="icon-row animate-in">
+            <div class="icon-circle" style="background: var(--color-actor-2)">🧠</div>
+            <div>
+              <strong>It speaks to 30+ AI brains</strong>
+              <p>Swap between providers like Google, OpenAI, or Anthropic without rewriting your app.</p>
+            </div>
+          </div>
+          <div class="icon-row animate-in">
+            <div class="icon-circle" style="background: var(--color-actor-3)">🛠️</div>
+            <div>
+              <strong>It hands agents tools &amp; memory</strong>
+              <p>So they can fetch real data and remember past conversations.</p>
+            </div>
+          </div>
+          <div class="icon-row animate-in">
+            <div class="icon-circle" style="background: var(--color-actor-1)">🌐</div>
+            <div>
+              <strong>It serves them in production</strong>
+              <p>Turn your agent into a real web service that other apps can talk to.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCREEN 2 — The hook -->
+      <section class="screen animate-in">
+        <h2 class="screen-heading">The hook: one question, a live answer</h2>
+        <p>
+          You type <em>&ldquo;Give me a quick investment brief on NVIDIA&rdquo;</em> &mdash; and seconds later you get live stock numbers and real analysis. You wrote about 15 lines of code to make that happen.
+        </p>
+        <p>
+          The rest of this module is the behind-the-scenes tour of those 15 lines.
+        </p>
+
+        <div class="callout callout-accent">
+          <div class="callout-icon">💡</div>
+          <div class="callout-content">
+            <strong class="callout-title">The whole idea in one sentence</strong>
+            <p>An agent is just three things bundled together: a brain (the model), a job description (the instructions), and hands (the tools). Agno&rsquo;s job is to bundle them and run the back-and-forth between them.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCREEN 3 — The new hire metaphor -->
+      <section class="screen animate-in">
+        <h2 class="screen-heading">Think of it like onboarding a new hire</h2>
+        <p>
+          Imagine a new colleague on their first day. To make them useful, you hand them three things. An agent is the exact same kit &mdash; Agno is the onboarding that turns a raw brain into a coworker.
+        </p>
+
+        <div class="step-cards stagger-children">
+          <div class="step-card animate-in">
+            <div class="step-num">1</div>
+            <div class="step-body">
+              <strong>A brain &mdash; the model</strong>
+              <p>The reasoning power. This is the
+                <span class="term" data-definition="A language model (or LLM, Large Language Model) is the AI trained on huge amounts of text that can read and write language. It is the part that actually reasons and produces words.">language model</span>
+                that reads, thinks, and writes.</p>
+            </div>
+          </div>
+          <div class="step-card animate-in">
+            <div class="step-num">2</div>
+            <div class="step-body">
+              <strong>A job description &mdash; the instructions</strong>
+              <p>Plain-English direction for what their role is and how to behave.</p>
+            </div>
+          </div>
+          <div class="step-card animate-in">
+            <div class="step-num">3</div>
+            <div class="step-body">
+              <strong>A phone &amp; logins &mdash; the tools</strong>
+              <p>The
+                <span class="term" data-definition="A tool is an ability you give an agent to take a real action — like looking up a stock price, searching the web, or sending an email. Without tools, an agent can only talk.">tools</span>
+                that let them actually do things in the real world, like pulling live data.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCREEN 4 — Code <-> English centerpiece (Snippet A) -->
+      <section class="screen animate-in">
+        <h2 class="screen-heading">The whole first agent, line by line</h2>
+        <p>
+          Here is the real code from Agno&rsquo;s quickstart. On the left is the actual code; on the right is what each part is really saying. Notice how the three ingredients show up exactly where you would expect.
+        </p>
+
+        <div class="translation-block animate-in">
+          <div class="translation-code">
+            <span class="translation-label">CODE</span>
+            <pre><code><span class="code-line"><span class="code-keyword">from</span> agno.agent <span class="code-keyword">import</span> <span class="code-function">Agent</span></span>
+<span class="code-line"><span class="code-keyword">from</span> agno.models.google <span class="code-keyword">import</span> <span class="code-function">Gemini</span></span>
+<span class="code-line"><span class="code-keyword">from</span> agno.tools.yfinance <span class="code-keyword">import</span> <span class="code-function">YFinanceTools</span></span>
+<span class="code-line"></span>
+<span class="code-line">agent_with_tools = <span class="code-function">Agent</span>(</span>
+<span class="code-line">    <span class="code-property">name</span>=<span class="code-string">"Agent with Tools"</span>,</span>
+<span class="code-line">    <span class="code-property">model</span>=<span class="code-function">Gemini</span>(<span class="code-property">id</span>=<span class="code-string">"gemini-3.5-flash"</span>),</span>
+<span class="code-line">    <span class="code-property">instructions</span>=instructions,</span>
+<span class="code-line">    <span class="code-property">tools</span>=[<span class="code-function">YFinanceTools</span>(<span class="code-property">all</span>=<span class="code-keyword">True</span>)],</span>
+<span class="code-line">    <span class="code-property">add_datetime_to_context</span>=<span class="code-keyword">True</span>,</span>
+<span class="code-line">    <span class="code-property">markdown</span>=<span class="code-keyword">True</span>,</span>
+<span class="code-line">)</span>
+<span class="code-line"></span>
+<span class="code-line">agent_with_tools.<span class="code-function">print_response</span>(</span>
+<span class="code-line">    <span class="code-string">"Give me a quick investment brief on NVIDIA"</span>, <span class="code-property">stream</span>=<span class="code-keyword">True</span></span>
+<span class="code-line">)</span>
+</code></pre>
+          </div>
+          <div class="translation-english">
+            <span class="translation-label">PLAIN ENGLISH</span>
+            <div class="translation-lines">
+              <p class="tl">Grab the three building blocks we need: the Agent itself, Google&rsquo;s Gemini brain, and a stock-data tool.</p>
+              <p class="tl">Start assembling the new hire by calling <strong>Agent(...)</strong>.</p>
+              <p class="tl">Give it a name &mdash; handy for logs and dashboards later.</p>
+              <p class="tl">Pick which brain does the thinking: here, Google&rsquo;s Gemini model.</p>
+              <p class="tl">Hand it the job description &mdash; the plain-English instructions from the next snippet.</p>
+              <p class="tl">Give it hands: a tool that can fetch live stock data.</p>
+              <p class="tl">Tell it today&rsquo;s date and to format answers nicely. Small comforts.</p>
+              <p class="tl">Now actually ask it a question and print the reply &mdash; showing the words as they arrive, like watching someone type.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="badge-list" style="margin-top: var(--space-6)">
+          <div class="badge-item">
+            <code class="badge-code">from ... import</code>
+            <span class="badge-desc">An
+              <span class="term" data-definition="To import is to pull in pre-written code from somewhere else so you can use it. Like grabbing a pre-built tool off a shelf instead of forging it yourself.">import</span>
+              pulls in a piece of a
+              <span class="term" data-definition="A library is a published bundle of reusable code other people wrote. Agno is a library you install once and then import pieces from.">library</span>
+              so your
+              <span class="term" data-definition="Python is a popular, beginner-friendly programming language. Agno is written in Python, so you write your agents in Python too.">Python</span>
+              code can use it.</span>
+          </div>
+          <div class="badge-item">
+            <code class="badge-code">model=...</code>
+            <span class="badge-desc">A
+              <span class="term" data-definition="A parameter is a labeled input you pass into a piece of code to configure it — like filling in a form field. Here, model=, tools=, and instructions= are all parameters.">parameter</span>
+              that decides which AI
+              <span class="term" data-definition="A model is a specific AI brain you can plug in, like gemini-3.5-flash. Different models have different strengths, speeds, and costs — and Agno lets you swap them.">model</span>
+              does the reasoning &mdash; and you can swap it for another anytime.</span>
+          </div>
+          <div class="badge-item">
+            <code class="badge-code">stream=True</code>
+            <span class="badge-desc">Turns on
+              <span class="term" data-definition="Streaming means showing the answer word-by-word as the model produces it, instead of waiting for the whole thing. It is why ChatGPT looks like it is typing.">streaming</span>
+              so the answer appears word-by-word instead of all at once.</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCREEN 5 — Snippet B, instructions are plain English -->
+      <section class="screen animate-in">
+        <h2 class="screen-heading">Instructions are just plain English</h2>
+        <p>
+          Here is what got passed into
+          <span class="term" data-definition="Instructions (also called a prompt) are the plain-English directions you give an agent about its role and how to behave. This is your single biggest lever over what the agent does.">instructions</span>.
+          No special syntax &mdash; you literally write English describing the job.
+        </p>
+
+        <div class="translation-block animate-in">
+          <div class="translation-code">
+            <span class="translation-label">CODE</span>
+            <pre><code><span class="code-line">instructions = <span class="code-string">"""\</span></span>
+<span class="code-line"><span class="code-string">You are a Finance Agent — a data-driven analyst who retrieves market data,</span></span>
+<span class="code-line"><span class="code-string">computes key ratios, and produces concise, decision-ready insights.</span></span>
+<span class="code-line"><span class="code-string">"""</span></span>
+</code></pre>
+          </div>
+          <div class="translation-english">
+            <span class="translation-label">PLAIN ENGLISH</span>
+            <div class="translation-lines">
+              <p class="tl">Open a block of text to hold the job description.</p>
+              <p class="tl">Tell the agent who it is and what it values: a data-driven finance analyst.</p>
+              <p class="tl">Spell out the deliverable: fetch data, compute ratios, give concise, decision-ready answers.</p>
+              <p class="tl">Close the text block. That is it &mdash; that is the whole &ldquo;personality.&rdquo;</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="callout callout-accent">
+          <div class="callout-icon">🎚️</div>
+          <div class="callout-content">
+            <strong class="callout-title">This is your biggest lever</strong>
+            <p>Want a formal British tone? A focus on risk? Shorter answers? You change the instructions. It is the single most powerful dial you have over how an agent behaves.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCREEN 6 — Data flow animation (hero visual) -->
+      <section class="screen animate-in">
+        <h2 class="screen-heading">Watch the question travel</h2>
+        <p>
+          When you hit enter, your question takes a journey. Click <strong>Next Step</strong> to follow it from you, to the agent, to the brain, out to the tool for live data, and back to you.
+        </p>
+
+        <div class="flow-animation" data-steps='[
+          {"highlight":"flow-actor-1","label":"You ask: give me a brief on NVIDIA"},
+          {"highlight":"flow-actor-1","label":"Your question goes to the Agent","packet":true,"from":"actor-1","to":"actor-2"},
+          {"highlight":"flow-actor-2","label":"The Agent bundles your question with its instructions and sends it to the model","packet":true,"from":"actor-2","to":"actor-3"},
+          {"highlight":"flow-actor-3","label":"The model thinks and says: I need live stock data first","packet":true,"from":"actor-3","to":"actor-2"},
+          {"highlight":"flow-actor-2","label":"The Agent calls the YFinance tool to fetch NVIDIA numbers","packet":true,"from":"actor-2","to":"actor-4"},
+          {"highlight":"flow-actor-4","label":"The tool returns the real market data","packet":true,"from":"actor-4","to":"actor-2"},
+          {"highlight":"flow-actor-3","label":"The model writes the final brief using the data","packet":true,"from":"actor-2","to":"actor-3"},
+          {"highlight":"flow-actor-1","label":"You get a clean, data-backed answer","packet":true,"from":"actor-2","to":"actor-1"}
+        ]'>
+          <div class="flow-actors">
+            <div class="flow-actor" id="flow-actor-1">
+              <div class="flow-actor-icon" style="background: var(--color-text-secondary)">👤</div>
+              <span>You</span>
+            </div>
+            <div class="flow-actor" id="flow-actor-2">
+              <div class="flow-actor-icon" style="background: var(--color-actor-1)">🤖</div>
+              <span>Agent</span>
+            </div>
+            <div class="flow-actor" id="flow-actor-3">
+              <div class="flow-actor-icon" style="background: var(--color-actor-2)">🧠</div>
+              <span>Model (Gemini)</span>
+            </div>
+            <div class="flow-actor" id="flow-actor-4">
+              <div class="flow-actor-icon" style="background: var(--color-actor-3)">📈</div>
+              <span>YFinance Tool</span>
+            </div>
+          </div>
+
+          <div class="flow-packet" id="flow-packet"></div>
+
+          <div class="flow-step-label" id="flow-label">Click &ldquo;Next Step&rdquo; to begin</div>
+
+          <div class="flow-controls">
+            <button class="btn flow-next-btn">Next Step</button>
+            <button class="btn flow-reset-btn">Restart</button>
+            <span class="flow-progress"></span>
+          </div>
+        </div>
+
+        <div class="callout callout-info">
+          <div class="callout-icon">🔌</div>
+          <div class="callout-content">
+            <strong class="callout-title">Not locked in</strong>
+            <p>That brain in the middle is swappable. Agno supports 30+ model providers, so you are never married to one company &mdash; change one line and a different
+              <span class="term" data-definition="A function is a named, reusable block of code you call to do a job, often with inputs. Gemini(...) and Agent(...) are functions you call to build pieces of your agent.">function</span>
+              like Gemini becomes OpenAI.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCREEN 7 — Quiz -->
+      <section class="screen animate-in">
+        <h2 class="screen-heading">Check your instinct</h2>
+        <p>
+          No memorizing &mdash; just think about the three ingredients (model, instructions, tools) and where each one lives.
+        </p>
+
+        <div class="quiz-container" id="quiz-module1">
+          <div class="quiz-question-block"
+               data-correct="tools"
+               data-explanation-right="Exactly. Generic, made-up-sounding answers with no real figures usually mean the agent has no way to fetch real data. Give it the right tool (like YFinanceTools) and the numbers become real."
+               data-explanation-wrong="Not quite. A better brain or sharper instructions will not invent live data out of thin air. If the agent cannot reach real numbers, it is missing its hands — the tools.">
+            <h3 class="quiz-question">Your agent keeps giving generic answers with no real numbers. Which of the three ingredients is most likely missing?</h3>
+            <div class="quiz-options">
+              <button class="quiz-option" data-value="model" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>The model &mdash; it needs a smarter brain</span>
+              </button>
+              <button class="quiz-option" data-value="instructions" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>The instructions &mdash; they are too vague</span>
+              </button>
+              <button class="quiz-option" data-value="tools" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>The tools &mdash; it has no way to fetch real data</span>
+              </button>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+
+          <div class="quiz-question-block"
+               data-correct="instructions"
+               data-explanation-right="Right. Tone, style, and behavior are all controlled by the plain-English instructions. Want a formal British analyst? Just say so in the instructions."
+               data-explanation-wrong="Not quite. The model and tools do not control tone — that lives in the instructions, your plain-English description of how the agent should behave.">
+            <h3 class="quiz-question">You want the agent to always answer in a formal British tone. Where do you change that?</h3>
+            <div class="quiz-options">
+              <button class="quiz-option" data-value="model" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>Swap to a British-made model</span>
+              </button>
+              <button class="quiz-option" data-value="instructions" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>The instructions</span>
+              </button>
+              <button class="quiz-option" data-value="tools" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>Add a &ldquo;British tone&rdquo; tool</span>
+              </button>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+
+          <div class="quiz-question-block"
+               data-correct="brain"
+               data-explanation-right="Exactly. model=Gemini(...) picks which AI brain does the reasoning — and because it is just one line, you can swap it for a different provider whenever you like."
+               data-explanation-wrong="Not quite. The model line does not set the tools or the wording of answers — it chooses which AI brain does the thinking, and lets you swap providers easily.">
+            <h3 class="quiz-question">What does <code>model=Gemini(...)</code> actually decide?</h3>
+            <div class="quiz-options">
+              <button class="quiz-option" data-value="brain" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>Which AI brain does the reasoning (and you can swap it)</span>
+              </button>
+              <button class="quiz-option" data-value="data" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>Which data sources the agent can reach</span>
+              </button>
+              <button class="quiz-option" data-value="wording" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>The exact wording of every answer</span>
+              </button>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+
+          <button class="quiz-check-btn" onclick="checkQuiz('quiz-module1')">Check Answers</button>
+          <button class="quiz-reset-btn" onclick="resetQuiz('quiz-module1')">Try Again</button>
+        </div>
+      </section>
+
+      <!-- SCREEN 8 — Recap + tease next -->
+      <section class="screen animate-in">
+        <h2 class="screen-heading">What you can now say out loud</h2>
+        <p>
+          When you tell an AI coding tool &ldquo;build me an agent that does X,&rdquo; you now know that really means: pick a model, write instructions, give it the right tools. And you can spot when one of the three is missing.
+        </p>
+
+        <div class="callout callout-accent">
+          <div class="callout-icon">➡️</div>
+          <div class="callout-content">
+            <strong class="callout-title">Next up: The Agentic Loop</strong>
+            <p>You saw the model pause to grab data mid-answer. That back-and-forth has a name &mdash; the agentic loop &mdash; and it is where the real magic is. Module 2 zooms right into it.</p>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+</section>

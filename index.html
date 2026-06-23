@@ -1,0 +1,2329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inside Agno — How AI Agents Actually Work</title>
+
+  <!-- Google Fonts: Bricolage Grotesque · DM Sans · JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400;1,9..40,500&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- Teal palette — calm, technical, distinctive for an AI-agent framework -->
+  <style>
+    :root {
+      --color-accent:       #2A7B9B;
+      --color-accent-hover: #1F6280;
+      --color-accent-light: #E4F2F7;
+      --color-accent-muted: #5A9DB8;
+    }
+  </style>
+
+  <script src="main.js" defer></script>
+</head>
+<body>
+
+  <nav class="nav" id="nav">
+    <div class="progress-bar" id="progress-bar" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+    <div class="nav-inner">
+      <span class="nav-title">Inside Agno</span>
+      <div class="nav-dots" id="nav-dots" role="tablist">
+        <button class="nav-dot" data-target="module-1" data-tooltip="What Agno Is &amp; Your First Agent" role="tab" aria-label="Module 1: What Agno Is and Your First Agent"></button>
+        <button class="nav-dot" data-target="module-2" data-tooltip="The Agentic Loop" role="tab" aria-label="Module 2: The Agentic Loop"></button>
+        <button class="nav-dot" data-target="module-3" data-tooltip="The Cast: Agent, Model, Tools" role="tab" aria-label="Module 3: The Cast — Agent, Model, Tools"></button>
+        <button class="nav-dot" data-target="module-4" data-tooltip="Memory &amp; Knowledge" role="tab" aria-label="Module 4: Memory and Knowledge"></button>
+        <button class="nav-dot" data-target="module-5" data-tooltip="Teams &amp; Workflows" role="tab" aria-label="Module 5: Teams and Workflows"></button>
+        <button class="nav-dot" data-target="module-6" data-tooltip="AgentOS: Going to Production" role="tab" aria-label="Module 6: AgentOS — Going to Production"></button>
+      </div>
+    </div>
+  </nav>
+
+  <main id="main">
+    <!-- modules/*.html content is assembled here by build.sh -->
+<section class="module" id="module-1" style="background: var(--color-bg-warm)">
+  <div class="module-content">
+    <header class="module-header animate-in">
+      <span class="module-number">01</span>
+      <h1 class="module-title">What Agno Is &amp; Your First Agent</h1>
+      <p class="module-subtitle">A behind-the-scenes tour of how 15 lines of code turn a raw AI brain into a colleague that gets things done.</p>
+    </header>
+
+    <div class="module-body">
+
+      <!-- SCREEN 1 — What Agno is -->
+      <section class="screen animate-in">
+        <h2 class="screen-heading">First, what is Agno?</h2>
+        <p>
+          <span class="term" data-definition="Agno is an open-source toolkit (anyone can read and use the code for free) for building and running AI agents in production — real apps people actually use, not just demos.">Agno</span>
+          is an open-source
+          <span class="term" data-definition="An SDK (Software Development Kit) is a toolkit of pre-written code you build on top of, so you do not have to write the hard parts yourself. Like buying a cake mix instead of milling your own flour.">SDK</span>
+          for building
+          <span class="term" data-definition="An AI agent is a language model wrapped with a job to do and tools to do it with — so instead of just chatting, it can take actions like looking up data or sending an email.">AI agents</span>.
+          It handles the messy plumbing so you can write a few lines and let Agno run the machinery.
+        </p>
+
+        <div class="callout callout-info">
+          <div class="callout-icon">🏷️</div>
+          <div class="callout-content">
+            <strong class="callout-title">The repo&rsquo;s own tagline</strong>
+            <p>&ldquo;Build, run, and manage agent platforms.&rdquo; It talks to 30+ AI providers, gives agents tools and memory, and can serve them as a live web service.</p>
+          </div>
+        </div>
+
+        <div class="icon-rows stagger-children">
+          <div class="icon-row animate-in">
+            <div class="icon-circle" style="background: var(--color-actor-2)">🧠</div>
+            <div>
+              <strong>It speaks to 30+ AI brains</strong>
+              <p>Swap between providers like Google, OpenAI, or Anthropic without rewriting your app.</p>
+            </div>
+          </div>
+          <div class="icon-row animate-in">
+            <div class="icon-circle" style="background: var(--color-actor-3)">🛠️</div>
+            <div>
+              <strong>It hands agents tools &amp; memory</strong>
+              <p>So they can fetch real data and remember past conversations.</p>
+            </div>
+          </div>
+          <div class="icon-row animate-in">
+            <div class="icon-circle" style="background: var(--color-actor-1)">🌐</div>
+            <div>
+              <strong>It serves them in production</strong>
+              <p>Turn your agent into a real web service that other apps can talk to.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCREEN 2 — The hook -->
+      <section class="screen animate-in">
+        <h2 class="screen-heading">The hook: one question, a live answer</h2>
+        <p>
+          You type <em>&ldquo;Give me a quick investment brief on NVIDIA&rdquo;</em> &mdash; and seconds later you get live stock numbers and real analysis. You wrote about 15 lines of code to make that happen.
+        </p>
+        <p>
+          The rest of this module is the behind-the-scenes tour of those 15 lines.
+        </p>
+
+        <div class="callout callout-accent">
+          <div class="callout-icon">💡</div>
+          <div class="callout-content">
+            <strong class="callout-title">The whole idea in one sentence</strong>
+            <p>An agent is just three things bundled together: a brain (the model), a job description (the instructions), and hands (the tools). Agno&rsquo;s job is to bundle them and run the back-and-forth between them.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCREEN 3 — The new hire metaphor -->
+      <section class="screen animate-in">
+        <h2 class="screen-heading">Think of it like onboarding a new hire</h2>
+        <p>
+          Imagine a new colleague on their first day. To make them useful, you hand them three things. An agent is the exact same kit &mdash; Agno is the onboarding that turns a raw brain into a coworker.
+        </p>
+
+        <div class="step-cards stagger-children">
+          <div class="step-card animate-in">
+            <div class="step-num">1</div>
+            <div class="step-body">
+              <strong>A brain &mdash; the model</strong>
+              <p>The reasoning power. This is the
+                <span class="term" data-definition="A language model (or LLM, Large Language Model) is the AI trained on huge amounts of text that can read and write language. It is the part that actually reasons and produces words.">language model</span>
+                that reads, thinks, and writes.</p>
+            </div>
+          </div>
+          <div class="step-card animate-in">
+            <div class="step-num">2</div>
+            <div class="step-body">
+              <strong>A job description &mdash; the instructions</strong>
+              <p>Plain-English direction for what their role is and how to behave.</p>
+            </div>
+          </div>
+          <div class="step-card animate-in">
+            <div class="step-num">3</div>
+            <div class="step-body">
+              <strong>A phone &amp; logins &mdash; the tools</strong>
+              <p>The
+                <span class="term" data-definition="A tool is an ability you give an agent to take a real action — like looking up a stock price, searching the web, or sending an email. Without tools, an agent can only talk.">tools</span>
+                that let them actually do things in the real world, like pulling live data.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCREEN 4 — Code <-> English centerpiece (Snippet A) -->
+      <section class="screen animate-in">
+        <h2 class="screen-heading">The whole first agent, line by line</h2>
+        <p>
+          Here is the real code from Agno&rsquo;s quickstart. On the left is the actual code; on the right is what each part is really saying. Notice how the three ingredients show up exactly where you would expect.
+        </p>
+
+        <div class="translation-block animate-in">
+          <div class="translation-code">
+            <span class="translation-label">CODE</span>
+            <pre><code><span class="code-line"><span class="code-keyword">from</span> agno.agent <span class="code-keyword">import</span> <span class="code-function">Agent</span></span>
+<span class="code-line"><span class="code-keyword">from</span> agno.models.google <span class="code-keyword">import</span> <span class="code-function">Gemini</span></span>
+<span class="code-line"><span class="code-keyword">from</span> agno.tools.yfinance <span class="code-keyword">import</span> <span class="code-function">YFinanceTools</span></span>
+<span class="code-line"></span>
+<span class="code-line">agent_with_tools = <span class="code-function">Agent</span>(</span>
+<span class="code-line">    <span class="code-property">name</span>=<span class="code-string">"Agent with Tools"</span>,</span>
+<span class="code-line">    <span class="code-property">model</span>=<span class="code-function">Gemini</span>(<span class="code-property">id</span>=<span class="code-string">"gemini-3.5-flash"</span>),</span>
+<span class="code-line">    <span class="code-property">instructions</span>=instructions,</span>
+<span class="code-line">    <span class="code-property">tools</span>=[<span class="code-function">YFinanceTools</span>(<span class="code-property">all</span>=<span class="code-keyword">True</span>)],</span>
+<span class="code-line">    <span class="code-property">add_datetime_to_context</span>=<span class="code-keyword">True</span>,</span>
+<span class="code-line">    <span class="code-property">markdown</span>=<span class="code-keyword">True</span>,</span>
+<span class="code-line">)</span>
+<span class="code-line"></span>
+<span class="code-line">agent_with_tools.<span class="code-function">print_response</span>(</span>
+<span class="code-line">    <span class="code-string">"Give me a quick investment brief on NVIDIA"</span>, <span class="code-property">stream</span>=<span class="code-keyword">True</span></span>
+<span class="code-line">)</span>
+</code></pre>
+          </div>
+          <div class="translation-english">
+            <span class="translation-label">PLAIN ENGLISH</span>
+            <div class="translation-lines">
+              <p class="tl">Grab the three building blocks we need: the Agent itself, Google&rsquo;s Gemini brain, and a stock-data tool.</p>
+              <p class="tl">Start assembling the new hire by calling <strong>Agent(...)</strong>.</p>
+              <p class="tl">Give it a name &mdash; handy for logs and dashboards later.</p>
+              <p class="tl">Pick which brain does the thinking: here, Google&rsquo;s Gemini model.</p>
+              <p class="tl">Hand it the job description &mdash; the plain-English instructions from the next snippet.</p>
+              <p class="tl">Give it hands: a tool that can fetch live stock data.</p>
+              <p class="tl">Tell it today&rsquo;s date and to format answers nicely. Small comforts.</p>
+              <p class="tl">Now actually ask it a question and print the reply &mdash; showing the words as they arrive, like watching someone type.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="badge-list" style="margin-top: var(--space-6)">
+          <div class="badge-item">
+            <code class="badge-code">from ... import</code>
+            <span class="badge-desc">An
+              <span class="term" data-definition="To import is to pull in pre-written code from somewhere else so you can use it. Like grabbing a pre-built tool off a shelf instead of forging it yourself.">import</span>
+              pulls in a piece of a
+              <span class="term" data-definition="A library is a published bundle of reusable code other people wrote. Agno is a library you install once and then import pieces from.">library</span>
+              so your
+              <span class="term" data-definition="Python is a popular, beginner-friendly programming language. Agno is written in Python, so you write your agents in Python too.">Python</span>
+              code can use it.</span>
+          </div>
+          <div class="badge-item">
+            <code class="badge-code">model=...</code>
+            <span class="badge-desc">A
+              <span class="term" data-definition="A parameter is a labeled input you pass into a piece of code to configure it — like filling in a form field. Here, model=, tools=, and instructions= are all parameters.">parameter</span>
+              that decides which AI
+              <span class="term" data-definition="A model is a specific AI brain you can plug in, like gemini-3.5-flash. Different models have different strengths, speeds, and costs — and Agno lets you swap them.">model</span>
+              does the reasoning &mdash; and you can swap it for another anytime.</span>
+          </div>
+          <div class="badge-item">
+            <code class="badge-code">stream=True</code>
+            <span class="badge-desc">Turns on
+              <span class="term" data-definition="Streaming means showing the answer word-by-word as the model produces it, instead of waiting for the whole thing. It is why ChatGPT looks like it is typing.">streaming</span>
+              so the answer appears word-by-word instead of all at once.</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCREEN 5 — Snippet B, instructions are plain English -->
+      <section class="screen animate-in">
+        <h2 class="screen-heading">Instructions are just plain English</h2>
+        <p>
+          Here is what got passed into
+          <span class="term" data-definition="Instructions (also called a prompt) are the plain-English directions you give an agent about its role and how to behave. This is your single biggest lever over what the agent does.">instructions</span>.
+          No special syntax &mdash; you literally write English describing the job.
+        </p>
+
+        <div class="translation-block animate-in">
+          <div class="translation-code">
+            <span class="translation-label">CODE</span>
+            <pre><code><span class="code-line">instructions = <span class="code-string">"""\</span></span>
+<span class="code-line"><span class="code-string">You are a Finance Agent — a data-driven analyst who retrieves market data,</span></span>
+<span class="code-line"><span class="code-string">computes key ratios, and produces concise, decision-ready insights.</span></span>
+<span class="code-line"><span class="code-string">"""</span></span>
+</code></pre>
+          </div>
+          <div class="translation-english">
+            <span class="translation-label">PLAIN ENGLISH</span>
+            <div class="translation-lines">
+              <p class="tl">Open a block of text to hold the job description.</p>
+              <p class="tl">Tell the agent who it is and what it values: a data-driven finance analyst.</p>
+              <p class="tl">Spell out the deliverable: fetch data, compute ratios, give concise, decision-ready answers.</p>
+              <p class="tl">Close the text block. That is it &mdash; that is the whole &ldquo;personality.&rdquo;</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="callout callout-accent">
+          <div class="callout-icon">🎚️</div>
+          <div class="callout-content">
+            <strong class="callout-title">This is your biggest lever</strong>
+            <p>Want a formal British tone? A focus on risk? Shorter answers? You change the instructions. It is the single most powerful dial you have over how an agent behaves.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCREEN 6 — Data flow animation (hero visual) -->
+      <section class="screen animate-in">
+        <h2 class="screen-heading">Watch the question travel</h2>
+        <p>
+          When you hit enter, your question takes a journey. Click <strong>Next Step</strong> to follow it from you, to the agent, to the brain, out to the tool for live data, and back to you.
+        </p>
+
+        <div class="flow-animation" data-steps='[
+          {"highlight":"flow-actor-1","label":"You ask: give me a brief on NVIDIA"},
+          {"highlight":"flow-actor-1","label":"Your question goes to the Agent","packet":true,"from":"actor-1","to":"actor-2"},
+          {"highlight":"flow-actor-2","label":"The Agent bundles your question with its instructions and sends it to the model","packet":true,"from":"actor-2","to":"actor-3"},
+          {"highlight":"flow-actor-3","label":"The model thinks and says: I need live stock data first","packet":true,"from":"actor-3","to":"actor-2"},
+          {"highlight":"flow-actor-2","label":"The Agent calls the YFinance tool to fetch NVIDIA numbers","packet":true,"from":"actor-2","to":"actor-4"},
+          {"highlight":"flow-actor-4","label":"The tool returns the real market data","packet":true,"from":"actor-4","to":"actor-2"},
+          {"highlight":"flow-actor-3","label":"The model writes the final brief using the data","packet":true,"from":"actor-2","to":"actor-3"},
+          {"highlight":"flow-actor-1","label":"You get a clean, data-backed answer","packet":true,"from":"actor-2","to":"actor-1"}
+        ]'>
+          <div class="flow-actors">
+            <div class="flow-actor" id="flow-actor-1">
+              <div class="flow-actor-icon" style="background: var(--color-text-secondary)">👤</div>
+              <span>You</span>
+            </div>
+            <div class="flow-actor" id="flow-actor-2">
+              <div class="flow-actor-icon" style="background: var(--color-actor-1)">🤖</div>
+              <span>Agent</span>
+            </div>
+            <div class="flow-actor" id="flow-actor-3">
+              <div class="flow-actor-icon" style="background: var(--color-actor-2)">🧠</div>
+              <span>Model (Gemini)</span>
+            </div>
+            <div class="flow-actor" id="flow-actor-4">
+              <div class="flow-actor-icon" style="background: var(--color-actor-3)">📈</div>
+              <span>YFinance Tool</span>
+            </div>
+          </div>
+
+          <div class="flow-packet" id="flow-packet"></div>
+
+          <div class="flow-step-label" id="flow-label">Click &ldquo;Next Step&rdquo; to begin</div>
+
+          <div class="flow-controls">
+            <button class="btn flow-next-btn">Next Step</button>
+            <button class="btn flow-reset-btn">Restart</button>
+            <span class="flow-progress"></span>
+          </div>
+        </div>
+
+        <div class="callout callout-info">
+          <div class="callout-icon">🔌</div>
+          <div class="callout-content">
+            <strong class="callout-title">Not locked in</strong>
+            <p>That brain in the middle is swappable. Agno supports 30+ model providers, so you are never married to one company &mdash; change one line and a different
+              <span class="term" data-definition="A function is a named, reusable block of code you call to do a job, often with inputs. Gemini(...) and Agent(...) are functions you call to build pieces of your agent.">function</span>
+              like Gemini becomes OpenAI.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCREEN 7 — Quiz -->
+      <section class="screen animate-in">
+        <h2 class="screen-heading">Check your instinct</h2>
+        <p>
+          No memorizing &mdash; just think about the three ingredients (model, instructions, tools) and where each one lives.
+        </p>
+
+        <div class="quiz-container" id="quiz-module1">
+          <div class="quiz-question-block"
+               data-correct="tools"
+               data-explanation-right="Exactly. Generic, made-up-sounding answers with no real figures usually mean the agent has no way to fetch real data. Give it the right tool (like YFinanceTools) and the numbers become real."
+               data-explanation-wrong="Not quite. A better brain or sharper instructions will not invent live data out of thin air. If the agent cannot reach real numbers, it is missing its hands — the tools.">
+            <h3 class="quiz-question">Your agent keeps giving generic answers with no real numbers. Which of the three ingredients is most likely missing?</h3>
+            <div class="quiz-options">
+              <button class="quiz-option" data-value="model" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>The model &mdash; it needs a smarter brain</span>
+              </button>
+              <button class="quiz-option" data-value="instructions" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>The instructions &mdash; they are too vague</span>
+              </button>
+              <button class="quiz-option" data-value="tools" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>The tools &mdash; it has no way to fetch real data</span>
+              </button>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+
+          <div class="quiz-question-block"
+               data-correct="instructions"
+               data-explanation-right="Right. Tone, style, and behavior are all controlled by the plain-English instructions. Want a formal British analyst? Just say so in the instructions."
+               data-explanation-wrong="Not quite. The model and tools do not control tone — that lives in the instructions, your plain-English description of how the agent should behave.">
+            <h3 class="quiz-question">You want the agent to always answer in a formal British tone. Where do you change that?</h3>
+            <div class="quiz-options">
+              <button class="quiz-option" data-value="model" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>Swap to a British-made model</span>
+              </button>
+              <button class="quiz-option" data-value="instructions" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>The instructions</span>
+              </button>
+              <button class="quiz-option" data-value="tools" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>Add a &ldquo;British tone&rdquo; tool</span>
+              </button>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+
+          <div class="quiz-question-block"
+               data-correct="brain"
+               data-explanation-right="Exactly. model=Gemini(...) picks which AI brain does the reasoning — and because it is just one line, you can swap it for a different provider whenever you like."
+               data-explanation-wrong="Not quite. The model line does not set the tools or the wording of answers — it chooses which AI brain does the thinking, and lets you swap providers easily.">
+            <h3 class="quiz-question">What does <code>model=Gemini(...)</code> actually decide?</h3>
+            <div class="quiz-options">
+              <button class="quiz-option" data-value="brain" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>Which AI brain does the reasoning (and you can swap it)</span>
+              </button>
+              <button class="quiz-option" data-value="data" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>Which data sources the agent can reach</span>
+              </button>
+              <button class="quiz-option" data-value="wording" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>The exact wording of every answer</span>
+              </button>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+
+          <button class="quiz-check-btn" onclick="checkQuiz('quiz-module1')">Check Answers</button>
+          <button class="quiz-reset-btn" onclick="resetQuiz('quiz-module1')">Try Again</button>
+        </div>
+      </section>
+
+      <!-- SCREEN 8 — Recap + tease next -->
+      <section class="screen animate-in">
+        <h2 class="screen-heading">What you can now say out loud</h2>
+        <p>
+          When you tell an AI coding tool &ldquo;build me an agent that does X,&rdquo; you now know that really means: pick a model, write instructions, give it the right tools. And you can spot when one of the three is missing.
+        </p>
+
+        <div class="callout callout-accent">
+          <div class="callout-icon">➡️</div>
+          <div class="callout-content">
+            <strong class="callout-title">Next up: The Agentic Loop</strong>
+            <p>You saw the model pause to grab data mid-answer. That back-and-forth has a name &mdash; the agentic loop &mdash; and it is where the real magic is. Module 2 zooms right into it.</p>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+</section>
+<section class="module" id="module-2" style="background: var(--color-bg)">
+  <div class="module-content">
+    <header class="module-header animate-in">
+      <span class="module-number">02</span>
+      <h1 class="module-title">The Agentic Loop</h1>
+      <p class="module-subtitle">The single most important idea in agents: think, act, observe, repeat.</p>
+    </header>
+
+    <div class="module-body">
+
+      <!-- SCREEN 1: Hook -->
+      <section class="screen animate-in">
+        <h2 class="screen-heading">A detective doesn't solve the case in one thought</h2>
+        <p>In module 1 you saw the
+          <span class="term" data-definition="A model is the AI brain — the thing trained on huge amounts of text that can read your question and produce an answer. On its own, it can only output text; it can't look anything up.">model</span>
+          pause mid-answer to fetch stock data. It didn't do that once — it can do it over and over, in a loop, until it has everything it needs.</p>
+        <p>Think of a detective working a case. They form a theory, go gather a clue, come back, rethink, gather another clue, and only declare the answer when they have enough.</p>
+
+        <div class="step-cards stagger-children">
+          <div class="step-card animate-in">
+            <div class="step-num">1</div>
+            <div class="step-body">
+              <strong>Form a theory</strong>
+              <p>The detective looks at what they know and decides what to check next.</p>
+            </div>
+          </div>
+          <div class="step-card animate-in">
+            <div class="step-num">2</div>
+            <div class="step-body">
+              <strong>Go gather a clue</strong>
+              <p>Interview a witness, pull a record — take one concrete action.</p>
+            </div>
+          </div>
+          <div class="step-card animate-in">
+            <div class="step-num">3</div>
+            <div class="step-body">
+              <strong>Come back and rethink</strong>
+              <p>The new clue changes the picture. Repeat until the case is solved.</p>
+            </div>
+          </div>
+        </div>
+
+        <p>The
+          <span class="term" data-definition="The agentic loop is the cycle an agent runs: the model thinks, asks to take an action (like calling a tool), sees the result, then thinks again — repeating until it has a final answer. This loop is what turns a text generator into an agent.">agentic loop</span>
+          is exactly this: think &rarr; act &rarr; observe &rarr; think again &rarr; ... &rarr; answer.</p>
+      </section>
+
+      <!-- SCREEN 2: Key insight + flow -->
+      <section class="screen animate-in">
+        <h2 class="screen-heading">The model proposes; the loop disposes</h2>
+        <p>A model on its own can only produce text. What makes it an
+          <span class="term" data-definition="An agent is a model wrapped in a loop that lets it take real actions — call tools, read results, and keep going until the job is done. The loop is the difference between a chatbot and an agent.">agent</span>
+          is the loop wrapped around it: the model can ask to run a
+          <span class="term" data-definition="A tool is a real function the agent can run to do something in the outside world — fetch live data, search the web, send an email. The model can't run it directly; it asks, and the framework runs it.">tool</span>,
+          Agno runs it, feeds the result back, and asks the model again — repeating until the model says &ldquo;I'm done.&rdquo;</p>
+
+        <div class="flow-steps">
+          <div class="flow-step">
+            <div class="flow-step-num">1</div>
+            <p>Model reads the question + the tools it's allowed to use</p>
+          </div>
+          <div class="flow-arrow">&rarr;</div>
+          <div class="flow-step">
+            <div class="flow-step-num">2</div>
+            <p>Model replies with either an answer OR a tool request</p>
+          </div>
+          <div class="flow-arrow">&rarr;</div>
+          <div class="flow-step">
+            <div class="flow-step-num">3</div>
+            <p>If tool request &rarr; Agno runs the tool, adds the result to the conversation</p>
+          </div>
+          <div class="flow-arrow">&rarr;</div>
+          <div class="flow-step">
+            <div class="flow-step-num">4</div>
+            <p>Loop back to step 1 with the new info</p>
+          </div>
+        </div>
+
+        <div class="callout callout-accent">
+          <div class="callout-icon">&#128161;</div>
+          <div class="callout-content">
+            <strong class="callout-title">The model proposes, the loop disposes</strong>
+            <p>The model can only <em>ask</em> to use a tool — it can't run anything itself. Agno is what actually runs the tool and decides when to stop. The model drives; Agno keeps handing it what it asked for.</p>
+          </div>
+        </div>
+
+        <p>The loop exits the moment the model returns a plain answer with no more tool requests.
+          <span class="term" data-definition="An exit condition is the rule that tells a loop when to stop. Here, the loop stops as soon as the model replies with a plain answer instead of another tool request.">Exit condition</span>
+          met.</p>
+      </section>
+
+      <!-- SCREEN 3: Group chat animation -->
+      <section class="screen animate-in">
+        <h2 class="screen-heading">Watch one loop play out</h2>
+        <p>Here's a single run, message by message. Three characters: the
+          <span class="term" data-definition="The Agent is the coordinator — it holds the question, the instructions, and the list of available tools, and runs the loop that keeps the model fed.">Agent</span>
+          (A), the Model (M), and a Tool (T). Press <strong>Next Message</strong> to step through it.</p>
+
+        <div class="chat-window" id="chat-loop">
+          <div class="chat-messages">
+
+            <div class="chat-message" data-msg="0" data-sender="actor-1" style="display:none">
+              <div class="chat-avatar" style="background: var(--color-actor-1)">A</div>
+              <div class="chat-bubble">
+                <span class="chat-sender" style="color: var(--color-actor-1)">Agent</span>
+                <p>Question from the user: What is NVIDIA's P/E ratio right now? Here are the tools you can use.</p>
+              </div>
+            </div>
+
+            <div class="chat-message" data-msg="1" data-sender="actor-2" style="display:none">
+              <div class="chat-avatar" style="background: var(--color-actor-2)">M</div>
+              <div class="chat-bubble">
+                <span class="chat-sender" style="color: var(--color-actor-2)">Model</span>
+                <p>I don't have live prices. I'll call get_stock_data for NVDA.</p>
+              </div>
+            </div>
+
+            <div class="chat-message" data-msg="2" data-sender="actor-3" style="display:none">
+              <div class="chat-avatar" style="background: var(--color-actor-3)">T</div>
+              <div class="chat-bubble">
+                <span class="chat-sender" style="color: var(--color-actor-3)">Tool</span>
+                <p>get_stock_data(NVDA) &rarr; price 920.50, P/E 68.3, market cap 2.3T</p>
+              </div>
+            </div>
+
+            <div class="chat-message" data-msg="3" data-sender="actor-2" style="display:none">
+              <div class="chat-avatar" style="background: var(--color-actor-2)">M</div>
+              <div class="chat-bubble">
+                <span class="chat-sender" style="color: var(--color-actor-2)">Model</span>
+                <p>Great, now I have real numbers. NVIDIA's P/E is 68.3 — high, signalling strong growth expectations.</p>
+              </div>
+            </div>
+
+            <div class="chat-message" data-msg="4" data-sender="actor-1" style="display:none">
+              <div class="chat-avatar" style="background: var(--color-actor-1)">A</div>
+              <div class="chat-bubble">
+                <span class="chat-sender" style="color: var(--color-actor-1)">Agent</span>
+                <p>The model returned a plain answer, no more tool requests. Loop done — sending to the user.</p>
+              </div>
+            </div>
+
+          </div>
+
+          <div class="chat-typing" id="chat-loop-typing" style="display:none">
+            <div class="chat-avatar" id="chat-loop-typing-avatar">?</div>
+            <div class="chat-typing-dots">
+              <span class="typing-dot"></span>
+              <span class="typing-dot"></span>
+              <span class="typing-dot"></span>
+            </div>
+          </div>
+
+          <div class="chat-controls">
+            <button class="btn chat-next-btn">Next Message</button>
+            <button class="btn chat-all-btn">Play All</button>
+            <button class="btn chat-reset-btn">Replay</button>
+            <span class="chat-progress"></span>
+          </div>
+        </div>
+
+        <p>Notice the shape: the model asked once (message 1), saw the
+          <span class="term" data-definition="A function call (also called a tool call) is the model's request to run a specific tool with specific inputs — like asking 'run get_stock_data for NVDA.' The framework carries it out and returns the result.">function call</span>
+          result (message 2), then answered (message 3). That was one trip around the loop. Some questions need several.</p>
+      </section>
+
+      <!-- SCREEN 4: Code <-> English translation -->
+      <section class="screen animate-in">
+        <h2 class="screen-heading">The real checklist Agno runs every time</h2>
+        <p>Every agent run follows a numbered checklist, written right into the code as a
+          <span class="term" data-definition="A docstring is a block of text inside the code that documents what a piece of code does. It's written for humans, not the computer — like a note left for the next person to read the file.">docstring</span>
+          (a human-readable note in the file <code>libs/agno/agno/agent/_run.py</code>). The whole loop hides inside one innocent parenthetical on step 9.</p>
+
+        <div class="translation-block animate-in">
+          <div class="translation-code">
+            <span class="translation-label">CODE</span>
+            <pre><code><span class="code-line"><span class="code-comment">"""Run the Agent and return the RunOutput.</span></span>
+<span class="code-line"></span>
+<span class="code-line"><span class="code-comment">Steps:</span></span>
+<span class="code-line"><span class="code-comment">1. Read or create session</span></span>
+<span class="code-line"><span class="code-comment">2. Update metadata and session state</span></span>
+<span class="code-line"><span class="code-comment">3. Resolve dependencies</span></span>
+<span class="code-line"><span class="code-comment">4. Execute pre-hooks</span></span>
+<span class="code-line"><span class="code-comment">5. Determine tools for model</span></span>
+<span class="code-line"><span class="code-comment">6. Prepare run messages</span></span>
+<span class="code-line"><span class="code-comment">7. Start memory creation in background thread</span></span>
+<span class="code-line"><span class="code-comment">8. Reason about the task if reasoning is enabled</span></span>
+<span class="code-line"><span class="code-comment">9. Generate a response from the Model (includes running function calls)</span></span>
+<span class="code-line"><span class="code-comment">10. Update the RunOutput with the model response</span></span>
+<span class="code-line"><span class="code-comment">...</span></span>
+<span class="code-line"><span class="code-comment">"""</span></span></code></pre>
+          </div>
+          <div class="translation-english">
+            <span class="translation-label">PLAIN ENGLISH</span>
+            <div class="translation-lines">
+              <p class="tl"><strong>Steps 1-2:</strong> Find this conversation (or start a new one) and load what we already know about it.</p>
+              <p class="tl"><strong>Step 3:</strong> Gather any extra info the agent was told to plug in.</p>
+              <p class="tl"><strong>Step 4:</strong> Run any
+                <span class="term" data-definition="A hook is a spot where you can plug in your own code to run automatically at a certain moment — here, just before the agent starts. Like a checkpoint that lets you check or change things in flight.">hooks</span>
+                set to run before the agent starts.</p>
+              <p class="tl"><strong>Step 5:</strong> Decide which tools the model is allowed to use this run.</p>
+              <p class="tl"><strong>Step 6:</strong> Assemble the
+                <span class="term" data-definition="Context (or conversation history) is everything the model can currently see: the question, earlier messages, and any tool results so far. The model only knows what's in the context right now.">conversation history</span>
+                to hand the model.</p>
+              <p class="tl"><strong>Step 7:</strong> In the background, start saving things worth remembering later.</p>
+              <p class="tl"><strong>Step 8:</strong> If
+                <span class="term" data-definition="Reasoning is an optional mode where the model works through a problem step by step before answering, instead of replying instantly. It often produces better answers on hard questions.">reasoning</span>
+                is on, let the model think the problem through first.</p>
+              <p class="tl"><strong>Step 9 &mdash; the whole loop:</strong> Run the model AND run any tools it asks for — possibly several rounds — until it returns a plain answer.</p>
+              <p class="tl"><strong>Step 10:</strong> Save the final answer to send back.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="callout callout-warning">
+          <div class="callout-icon">&#9888;&#65039;</div>
+          <div class="callout-content">
+            <strong class="callout-title">A common failure: the model never calls the tool</strong>
+            <p>If a tool's description is vague, the model won't realize it should call it — so it guesses, and
+              <span class="term" data-definition="To hallucinate is when a model confidently makes up an answer that sounds right but isn't grounded in real data. It happens when the model answers from memory instead of calling a tool to check.">hallucinates</span>
+              an answer instead of looking it up. Clear tool descriptions are how you keep the loop honest.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCREEN 5: Quiz -->
+      <section class="screen animate-in">
+        <h2 class="screen-heading">Debug the loop</h2>
+        <p>You don't need to memorize anything — just reason about which part of the loop broke in each scenario.</p>
+
+        <div class="quiz-container" id="quiz-module2">
+
+          <div class="quiz-question-block"
+               data-correct="opt-choose"
+               data-explanation-right="Exactly — step 9 is where the model decides whether to call a tool. If it answered from memory, it never *chose* to call the weather tool. The usual culprits: weak instructions or a tool whose description is too vague for the model to recognize it's the right one."
+               data-explanation-wrong="Not quite. The tool never ran at all here — so nothing downstream could have failed. Think about the moment the model *decides* whether to call a tool. If it answered from memory, that decision step is where things went wrong.">
+            <h3 class="quiz-question">An agent answers a &ldquo;what's the weather&rdquo; question with made-up data instead of calling the weather tool. Which part of the loop most likely failed?</h3>
+            <div class="quiz-options">
+              <button class="quiz-option" data-value="opt-choose" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>The model never <em>chose</em> to call the tool — so it guessed instead</span>
+              </button>
+              <button class="quiz-option" data-value="opt-run" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>Agno ran the tool but lost the result before feeding it back</span>
+              </button>
+              <button class="quiz-option" data-value="opt-exit" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>The loop's exit condition fired too early</span>
+              </button>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+
+          <div class="quiz-question-block"
+               data-correct="opt-noexit"
+               data-explanation-right="Right. The model keeps re-entering step 9 because it never decides it has enough — so it requests the same tool again and again. The exit condition (a plain answer, no tool request) is never met, and the loop runs forever."
+               data-explanation-wrong="Not quite. A forever-loop means the model keeps *requesting* tools — the loop never reaches its exit. Think about what has to happen for the loop to stop, and what's preventing it here.">
+            <h3 class="quiz-question">An agent runs forever, calling the same tool again and again. In loop terms, what's happening?</h3>
+            <div class="quiz-options">
+              <button class="quiz-option" data-value="opt-noexit" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>The model never decides it has enough, so the exit condition is never met</span>
+              </button>
+              <button class="quiz-option" data-value="opt-tooslow" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>The tool is running too slowly for the model to keep up</span>
+              </button>
+              <button class="quiz-option" data-value="opt-nocontext" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>The model forgot the original question</span>
+              </button>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+
+          <div class="quiz-question-block"
+               data-correct="opt-order2"
+               data-explanation-right="That's the loop exactly: the model requests a tool, Agno runs it, Agno feeds the result back, and only then does the model answer. The result has to come back before the model can use it."
+               data-explanation-wrong="Not quite. The model can't answer until it has seen the tool's result — so the answer comes last. Trace it: who asks, who runs, who reports back, who concludes?">
+            <h3 class="quiz-question">Put these in the order they happen in one trip around the loop: (a) model answers, (b) model requests a tool, (c) Agno runs the tool, (d) Agno feeds the result back.</h3>
+            <div class="quiz-options">
+              <button class="quiz-option" data-value="opt-order2" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>b &rarr; c &rarr; d &rarr; a</span>
+              </button>
+              <button class="quiz-option" data-value="opt-order1" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>a &rarr; b &rarr; c &rarr; d</span>
+              </button>
+              <button class="quiz-option" data-value="opt-order3" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>b &rarr; d &rarr; c &rarr; a</span>
+              </button>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+
+          <div class="quiz-question-block"
+               data-correct="opt-textonly"
+               data-explanation-right="Exactly. A raw model only outputs text — it has no way to reach the outside world. The loop plus tools are what connect it to live data; without them, it can only answer from what it was trained on."
+               data-explanation-wrong="Not quite. The issue isn't speed or training freshness — it's that a raw model can only produce text. It physically can't reach out and fetch anything; the loop and tools are what give it hands.">
+            <h3 class="quiz-question">Why can't a raw language model &ldquo;check live data&rdquo; all by itself?</h3>
+            <div class="quiz-options">
+              <button class="quiz-option" data-value="opt-textonly" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>It can only output text — the loop and tools are what connect it to the outside world</span>
+              </button>
+              <button class="quiz-option" data-value="opt-slow" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>It's too slow to fetch data in real time</span>
+              </button>
+              <button class="quiz-option" data-value="opt-old" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>Its training data is always a few days out of date</span>
+              </button>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+
+          <button class="quiz-check-btn" onclick="checkQuiz('quiz-module2')">Check Answers</button>
+          <button class="quiz-reset-btn" onclick="resetQuiz('quiz-module2')">Try Again</button>
+        </div>
+      </section>
+
+      <!-- SCREEN 6: Recap + tease -->
+      <section class="screen animate-in">
+        <h2 class="screen-heading">You've met the loop</h2>
+        <p>You now have THE mental model for debugging agents. When one &ldquo;gets stuck,&rdquo; &ldquo;loops forever,&rdquo; &ldquo;never calls the tool,&rdquo; or &ldquo;makes up an answer,&rdquo; you can point to exactly which part of the loop broke — and say it precisely to an AI assistant.</p>
+
+        <div class="callout callout-info">
+          <div class="callout-icon">&#128073;</div>
+          <div class="callout-content">
+            <strong class="callout-title">Next: The Cast — Agent, Model, Tools</strong>
+            <p>You've met the loop. Next, meet the three characters running inside it — including the clever trick that lets one Agent talk to 30+ different AI brands through a single interface, and how any plain Python function becomes a tool.</p>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+</section>
+<section class="module" id="module-3" style="background: var(--color-bg-warm)">
+  <div class="module-content">
+    <header class="module-header animate-in">
+      <span class="module-number">03</span>
+      <h1 class="module-title">The Cast: Agent, Model &amp; Tools</h1>
+      <p class="module-subtitle">Meet the three characters in every Agno app — and the clever trick that lets you swap the brain in one line.</p>
+    </header>
+
+    <div class="module-body">
+
+      <!-- SCREEN 1: Opening hook -->
+      <section class="screen animate-in">
+        <h2 class="screen-heading">One line. Any brain.</h2>
+        <p>Back in module 1 we wrote <code>model=Gemini(...)</code>. Want to use OpenAI instead? Or a model running on your own laptop? You change <strong>one line</strong> and everything else keeps working.</p>
+        <p>Here is the engineering trick that makes that possible — and why it matters for your wallet and your independence.</p>
+
+        <div class="callout callout-accent">
+          <div class="callout-icon">🔌</div>
+          <div class="callout-content">
+            <strong class="callout-title">The metaphor for this module: a universal travel adapter</strong>
+            <p>Every country has a different wall socket. But you carry one adapter, and your laptop charges anywhere. Agno's <span class="term" data-definition="A base class is a template that other things copy and customize. The Model base class defines the shape every provider must follow, so your code can treat them all the same way.">Model base class</span> is that adapter: your agent code stays identical while the plug behind it changes.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCREEN 2: Meet the three actors -->
+      <section class="screen animate-in">
+        <h2 class="screen-heading">Three characters, three jobs</h2>
+        <p>In module 2 you watched the <span class="term" data-definition="The back-and-forth cycle where the model proposes an action, a tool runs it, the result comes back, and the model decides what to do next — repeating until the task is done.">agentic loop</span> run. Now let's meet each character properly.</p>
+
+        <div class="icon-rows stagger-children">
+          <div class="icon-row animate-in">
+            <div class="icon-circle" style="background: var(--color-actor-1)">🎬</div>
+            <div>
+              <strong>The Agent — the coordinator</strong>
+              <p>Bundles your question, runs the loop, and holds the instructions. It directs the show but doesn't do the thinking itself.</p>
+            </div>
+          </div>
+          <div class="icon-row animate-in">
+            <div class="icon-circle" style="background: var(--color-actor-2)">🧠</div>
+            <div>
+              <strong>The Model — the brain</strong>
+              <p>The <span class="term" data-definition="Large Language Model — the AI that predicts text. It is the reasoning engine behind a chatbot like ChatGPT or Gemini.">LLM</span> that does the reasoning, decides what to do next, and writes the words. This is the part you can swap.</p>
+            </div>
+          </div>
+          <div class="icon-row animate-in">
+            <div class="icon-circle" style="background: var(--color-actor-3)">🤚</div>
+            <div>
+              <strong>The Tool — the hands</strong>
+              <p>A <span class="term" data-definition="A function is a named, reusable block of code that takes some inputs and gives back a result — like a recipe you can run whenever you need it.">function</span> that reaches out to do something real: fetch data, save a note, search the web. The brain can't act on its own; it needs hands.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCREEN 3: Drag and drop matching -->
+      <section class="screen animate-in">
+        <h2 class="screen-heading">Match each actor to its job</h2>
+        <p>Drag each character onto the description that fits. (On a phone, press and drag with your finger.)</p>
+
+        <div class="dnd-container">
+          <div class="dnd-chips">
+            <div class="dnd-chip" draggable="true" data-answer="agent">Agent</div>
+            <div class="dnd-chip" draggable="true" data-answer="model">Model</div>
+            <div class="dnd-chip" draggable="true" data-answer="tool">Tool</div>
+          </div>
+          <div class="dnd-zones">
+            <div class="dnd-zone" data-correct="agent">
+              <p class="dnd-zone-label">The coordinator — bundles the question, runs the loop, holds the instructions.</p>
+              <div class="dnd-zone-target">Drop here</div>
+            </div>
+            <div class="dnd-zone" data-correct="model">
+              <p class="dnd-zone-label">The brain — does the reasoning, decides what to do next, writes the words.</p>
+              <div class="dnd-zone-target">Drop here</div>
+            </div>
+            <div class="dnd-zone" data-correct="tool">
+              <p class="dnd-zone-label">The hands — a function that reaches out to do something real (fetch data, save a note, search the web).</p>
+              <div class="dnd-zone-target">Drop here</div>
+            </div>
+          </div>
+          <button class="btn" onclick="checkDnD()">Check Matches</button>
+          <button class="btn" onclick="resetDnD()">Reset</button>
+        </div>
+      </section>
+
+      <!-- SCREEN 4: Swap the brain (model comparison) -->
+      <section class="screen animate-in">
+        <h2 class="screen-heading">Swapping the brain is one line</h2>
+        <p>Same <code>Agent(...)</code>, different plug. The only thing that changes is which <span class="term" data-definition="A company that runs an AI model you can call over the internet — like OpenAI, Google, or Anthropic. Each one has its own slightly different way of being called.">provider</span> you import and create.</p>
+
+        <div class="pattern-cards" style="grid-template-columns: 1fr 1fr;">
+          <div class="pattern-card" style="border-top: 3px solid var(--color-actor-2)">
+            <div class="pattern-icon" style="background: var(--color-actor-2)">🇬</div>
+            <h4 class="pattern-title">Plug A — Google Gemini</h4>
+            <pre style="background: var(--color-bg-code); border-radius: var(--radius-sm); padding: var(--space-4); margin-top: var(--space-3);"><code><span class="code-keyword">from</span> agno.models.google <span class="code-keyword">import</span> <span class="code-function">Gemini</span>
+model=<span class="code-function">Gemini</span>(id=<span class="code-string">"gemini-3.5-flash"</span>)</code></pre>
+          </div>
+          <div class="pattern-card" style="border-top: 3px solid var(--color-actor-1)">
+            <div class="pattern-icon" style="background: var(--color-actor-1)">🇴</div>
+            <h4 class="pattern-title">Plug B — OpenAI</h4>
+            <pre style="background: var(--color-bg-code); border-radius: var(--radius-sm); padding: var(--space-4); margin-top: var(--space-3);"><code><span class="code-keyword">from</span> agno.models.openai <span class="code-keyword">import</span> <span class="code-function">OpenAIResponses</span>
+model=<span class="code-function">OpenAIResponses</span>(id=<span class="code-string">"gpt-5.5"</span>)</code></pre>
+          </div>
+        </div>
+
+        <div class="callout callout-accent">
+          <div class="callout-icon">💡</div>
+          <div class="callout-content">
+            <strong class="callout-title">This is an abstraction</strong>
+            <p>An <span class="term" data-definition="Hiding many messy, different things behind one clean, identical interface — so the code using it doesn't have to know or care about the differences underneath.">abstraction</span> is one clean front door for many messy rooms. Agno wraps 30+ different provider APIs behind one identical <span class="term" data-definition="The agreed-upon set of commands something responds to — the 'shape' of how you talk to it. If two things share an interface, you can swap one for the other.">interface</span>, so your code never has to care which one you picked. Engineers do this everywhere — spotting it helps you ask an AI assistant for the right thing.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCREEN 5: The centerpiece — custom tool docstring translation -->
+      <section class="screen animate-in">
+        <h2 class="screen-heading">A tool is just a function with good instructions</h2>
+        <p>Here's the part that surprises people: a custom tool is <strong>literally a Python function</strong>. The magic is in the <span class="term" data-definition="The triple-quoted text right under a function's name that describes what it does. In an Agno tool, the model reads this to decide when and how to use the function.">docstring</span> — the description the model reads to decide when to call it.</p>
+
+        <div class="translation-block animate-in">
+          <div class="translation-code">
+            <span class="translation-label">CODE</span>
+<pre><code><span class="code-line"><span class="code-keyword">def</span> <span class="code-function">save_learning</span>(title: <span class="code-keyword">str</span>, learning: <span class="code-keyword">str</span>) -&gt; <span class="code-keyword">str</span>:</span>
+<span class="code-line">    <span class="code-string">"""</span></span>
+<span class="code-line"><span class="code-string">    Save a reusable insight to the knowledge base for future reference.</span></span>
+<span class="code-line"></span>
+<span class="code-line"><span class="code-string">    Args:</span></span>
+<span class="code-line"><span class="code-string">        title: Short descriptive title (e.g., "Tech stock P/E benchmarks")</span></span>
+<span class="code-line"><span class="code-string">        learning: The insight to save — be specific and actionable</span></span>
+<span class="code-line"></span>
+<span class="code-line"><span class="code-string">    Returns:</span></span>
+<span class="code-line"><span class="code-string">        Confirmation message</span></span>
+<span class="code-line"><span class="code-string">    """</span></span></code></pre>
+          </div>
+          <div class="translation-english">
+            <span class="translation-label">PLAIN ENGLISH</span>
+            <div class="translation-lines">
+              <p class="tl">Define a tool named <code>save_learning</code>. It takes two pieces of text in (<span class="term" data-definition="The named inputs a function expects. 'argument' and 'parameter' mean roughly the same thing — the values you hand the function to work with.">arguments</span>) and hands one piece of text back. The <code>: str</code> and <code>-&gt; str</code> are <span class="term" data-definition="A small note in the code saying what kind of value goes where — here, 'str' means text (a string). It helps both the model and other developers know what to pass.">type hints</span>: they say 'these are text.'</p>
+              <p class="tl">Everything between the triple quotes is the docstring — the tool's instruction manual.</p>
+              <p class="tl">The first line tells the model <em>what the tool does</em>, so it knows when to reach for it.</p>
+              <p class="tl">The <code>Args:</code> section explains each input in plain language, even giving an example. This is how the model knows what to put in each slot.</p>
+              <p class="tl">The <code>Returns:</code> section says what comes back — the <span class="term" data-definition="The value a function gives back when it finishes — the answer it hands to whoever called it.">return value</span>. Vague here, and the model misuses or ignores the tool.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="callout callout-warning">
+          <div class="callout-icon">⚠️</div>
+          <div class="callout-content">
+            <strong class="callout-title">Remember the hallucination warning from module 2?</strong>
+            <p>The model only knows what the docstring tells it. A vague description is the #1 reason an agent ignores a tool you built — or worse, calls it wrong. When you ask an AI to "add a tool that does X," you can now judge whether the description is clear enough for the model to actually use it.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCREEN 6: The abstraction payoff (pattern cards) -->
+      <section class="screen animate-in">
+        <h2 class="screen-heading">Why one interface is such a big deal</h2>
+        <p>Because every brain hides behind one <code>Model</code> and every tool is just a described function, you can mix and match freely. Here's the payoff.</p>
+
+        <div class="pattern-cards stagger-children">
+          <div class="pattern-card animate-in" style="border-top: 3px solid var(--color-actor-2)">
+            <div class="pattern-icon" style="background: var(--color-actor-2)">🔌</div>
+            <h4 class="pattern-title">30+ models, one interface</h4>
+            <p class="pattern-desc">Anthropic, OpenAI, Google, Groq, Mistral, Cohere, Bedrock and more — all wrapped behind the same <code>Model</code> base class.</p>
+          </div>
+          <div class="pattern-card animate-in" style="border-top: 3px solid var(--color-actor-3)">
+            <div class="pattern-icon" style="background: var(--color-actor-3)">🧰</div>
+            <h4 class="pattern-title">100+ tools, or write your own</h4>
+            <p class="pattern-desc">Around 137 pre-built toolkits — web search, finance, databases, Slack — plus your own functions, like <code>save_learning</code>.</p>
+          </div>
+          <div class="pattern-card animate-in" style="border-top: 3px solid var(--color-actor-1)">
+            <div class="pattern-icon" style="background: var(--color-actor-1)">↔️</div>
+            <h4 class="pattern-title">Swap in one line</h4>
+            <p class="pattern-desc">Change the <code>model=</code> line to switch providers. The rest of your app — instructions, tools, loop — stays exactly the same.</p>
+          </div>
+          <div class="pattern-card animate-in" style="border-top: 3px solid var(--color-actor-5)">
+            <div class="pattern-icon" style="background: var(--color-actor-5)">💻</div>
+            <h4 class="pattern-title">Run it on your own machine</h4>
+            <p class="pattern-desc">With <span class="term" data-definition="Free software that runs AI models directly on your own computer, instead of calling a company's servers over the internet.">Ollama</span> you can run a <span class="term" data-definition="An AI model that runs on your own hardware rather than in the cloud — nothing leaves your machine, which is good for privacy and avoids per-call fees.">local model</span> — no internet, no per-call bill.</p>
+          </div>
+        </div>
+
+        <div class="callout callout-info">
+          <div class="callout-icon">🔒</div>
+          <div class="callout-content">
+            <strong class="callout-title">Good to know: privacy and cost</strong>
+            <p>Because of this design, you can point your agent at a model running locally with Ollama. Sensitive data never leaves your laptop, and you pay nothing per request — handy for prototyping or private documents.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCREEN 7: Vendor lock-in framing -->
+      <section class="screen animate-in">
+        <h2 class="screen-heading">Your independence, in one design choice</h2>
+        <p>If your AI bills spike on one provider, or that provider has an outage, you're not trapped. This freedom has a name.</p>
+
+        <div class="badge-list">
+          <div class="badge-item">
+            <code class="badge-code">avoid lock-in</code>
+            <span class="badge-desc">No <span class="term" data-definition="When switching away from a vendor is so painful that you feel stuck paying them. Good abstractions free you from it.">vendor lock-in</span> — switch providers to cut cost or dodge an outage without rewriting your app.</span>
+          </div>
+          <div class="badge-item">
+            <code class="badge-code">one base class</code>
+            <span class="badge-desc">Everything routes through two templates: <code>Model</code> for brains and <code>Toolkit</code> / <code>Function</code> for hands.</span>
+          </div>
+          <div class="badge-item">
+            <code class="badge-code">your choice</code>
+            <span class="badge-desc">Speed, price, privacy, or quality — you pick the trade-off, and change your mind anytime.</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCREEN 8: Quiz -->
+      <section class="screen animate-in">
+        <h2 class="screen-heading">Check your understanding</h2>
+        <p>No scores, no pressure — just a few scenarios to make the ideas stick.</p>
+
+        <div class="quiz-container" id="quiz-module3">
+          <div class="quiz-question-block"
+               data-correct="opt-b"
+               data-explanation-right="Exactly — this is the whole payoff of the Model abstraction. The provider lives behind one interface, so swapping it doesn't ripple through your instructions, tools, or loop."
+               data-explanation-wrong="Not quite. Because every provider hides behind the same Model interface, you don't need to rebuild anything — you only change which model you plug in.">
+            <h3 class="quiz-question">Your AI bills are too high on provider X. What does Agno's design let you do, and what code changes?</h3>
+            <div class="quiz-options">
+              <button class="quiz-option" data-value="opt-a" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>Rewrite your agent, tools, and instructions for the new provider's API.</span>
+              </button>
+              <button class="quiz-option" data-value="opt-b" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>Switch to a cheaper provider by changing only the <code>model=</code> line — everything else stays the same.</span>
+              </button>
+              <button class="quiz-option" data-value="opt-c" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>Nothing — once you pick a provider you're locked in for the life of the app.</span>
+              </button>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+
+          <div class="quiz-question-block"
+               data-correct="opt-c"
+               data-explanation-right="Right. The model only knows what the docstring says. If it never calls your tool, the description probably doesn't make clear when or how to use it — so improve it."
+               data-explanation-wrong="That's a guess at the symptom, not the cause. The model decides whether to call a tool based on its docstring. A vague or unclear description is the usual culprit — sharpen it first.">
+            <h3 class="quiz-question">You wrote a tool but the agent never calls it. What's the best first fix?</h3>
+            <div class="quiz-options">
+              <button class="quiz-option" data-value="opt-a" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>Switch to a more expensive model and hope it notices the tool.</span>
+              </button>
+              <button class="quiz-option" data-value="opt-b" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>Delete the tool and add it again with a different name.</span>
+              </button>
+              <button class="quiz-option" data-value="opt-c" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>Improve the function's docstring so the model clearly understands when to use it.</span>
+              </button>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+
+          <div class="quiz-question-block"
+               data-correct="opt-a"
+               data-explanation-right="Exactly. An abstraction hides the differences between providers behind one interface, so your code doesn't care which one is underneath — and you avoid vendor lock-in."
+               data-explanation-wrong="Not quite. An abstraction isn't about making code run faster or look prettier — it's about hiding messy differences behind one clean interface so your code is free to swap what's underneath.">
+            <h3 class="quiz-question">Why is wrapping every provider behind one <code>Model</code> class called an "abstraction," and how does it help you?</h3>
+            <div class="quiz-options">
+              <button class="quiz-option" data-value="opt-a" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>It hides the differences between providers behind one interface, so your code doesn't care which one you use — and you avoid lock-in.</span>
+              </button>
+              <button class="quiz-option" data-value="opt-b" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>It makes the AI model think faster by removing extra code.</span>
+              </button>
+              <button class="quiz-option" data-value="opt-c" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>It encrypts your data so providers can't read your prompts.</span>
+              </button>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+
+          <button class="quiz-check-btn" onclick="checkQuiz('quiz-module3')">Check Answers</button>
+          <button class="quiz-reset-btn" onclick="resetQuiz('quiz-module3')">Try Again</button>
+        </div>
+      </section>
+
+      <!-- SCREEN 9: Recap + tease -->
+      <section class="screen animate-in">
+        <h2 class="screen-heading">The cast is assembled</h2>
+        <p>You've met all three characters: the <strong style="color: var(--color-actor-1)">Agent</strong> coordinates, the <strong style="color: var(--color-actor-2)">Model</strong> thinks, and the <strong style="color: var(--color-actor-3)">Tool</strong> acts — each one swappable thanks to the universal-adapter design.</p>
+
+        <div class="callout callout-info">
+          <div class="callout-icon">📚</div>
+          <div class="callout-content">
+            <strong class="callout-title">Next up: Memory &amp; Knowledge</strong>
+            <p>Our cast can think and act — but so far they forget everything the moment a conversation ends. Next, we'll see how Agno gives agents a memory and a library, so they can remember you and consult real documents.</p>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+</section>
+<section class="module" id="module-4" style="background: var(--color-bg)">
+  <div class="module-content">
+    <header class="module-header animate-in">
+      <span class="module-number">04</span>
+      <h1 class="module-title">Memory &amp; Knowledge: How Agents Remember and Learn</h1>
+      <p class="module-subtitle">The difference between an agent that remembers <em>you</em> and one that just remembers the <em>chat</em> — and how it can answer questions about your documents.</p>
+    </header>
+
+    <div class="module-body">
+
+      <!-- SCREEN 1: Opening hook -->
+      <section class="screen animate-in">
+        <h2 class="screen-heading">It remembers you like chips</h2>
+        <p>Tell an Agno <span class="term" data-definition="An AI program that takes your request, decides what to do, can call tools, and replies. The main character of the whole course — see module 1.">agent</span> &ldquo;I like AI and semiconductor stocks,&rdquo; close the app, and come back tomorrow on a brand-new conversation. Ask &ldquo;what should I buy?&rdquo; — and it still knows you like chips.</p>
+        <p>That only works because Agno separates three things most people lump together. Get them straight and you will never file a confused &ldquo;my agent forgot&rdquo; bug again.</p>
+
+        <div class="callout callout-accent">
+          <div class="callout-icon">🧠</div>
+          <div class="callout-content">
+            <strong class="callout-title">The metaphor for this module: three ways a person knows things</strong>
+            <p>A <strong>diary</strong> records every conversation word-for-word. The <strong>facts you carry about a friend</strong> (&ldquo;she&rsquo;s vegetarian, hates surprises&rdquo;) are distilled, not the whole transcript. A <strong>reference library</strong> is somewhere you walk over to and look something up. Three kinds of remembering — and Agno gives you one tool for each.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCREEN 2: The three kinds, as cards -->
+      <section class="screen animate-in">
+        <h2 class="screen-heading">Three kinds of remembering</h2>
+        <p>These solve different problems and you turn them on <strong>independently</strong>. Storage and Memory both live in a <span class="term" data-definition="A database is an organized place that saves information so it survives even after you close the app — like a filing cabinet your program can read from and write to.">database</span> (shown in gold); Knowledge is its own thing (shown in green).</p>
+
+        <div class="pattern-cards stagger-children">
+          <div class="pattern-card animate-in" style="border-top: 3px solid var(--color-actor-4)">
+            <div class="pattern-icon" style="background: var(--color-actor-4)">📔</div>
+            <h4 class="pattern-title">Storage</h4>
+            <p class="pattern-desc"><strong>The diary.</strong> The literal, word-for-word transcript of a conversation.</p>
+            <p class="pattern-desc"><em>Answers:</em> &ldquo;What did we discuss?&rdquo;</p>
+            <p class="pattern-desc"><em>Use it when:</em> the agent needs to recall what was just said in <span class="term" data-definition="A session is one continuous conversation — like a single chat thread. Close it and start fresh tomorrow, and that is a new session.">this conversation</span>.</p>
+          </div>
+          <div class="pattern-card animate-in" style="border-top: 3px solid var(--color-actor-4)">
+            <div class="pattern-icon" style="background: var(--color-actor-4)">🧑‍🤝‍🧑</div>
+            <h4 class="pattern-title">Memory</h4>
+            <p class="pattern-desc"><strong>Facts about a friend.</strong> Distilled details about the user that persist <em>across</em> conversations.</p>
+            <p class="pattern-desc"><em>Answers:</em> &ldquo;What do you know about me?&rdquo;</p>
+            <p class="pattern-desc"><em>Use it when:</em> the agent should remember <em>you</em> tomorrow, on a brand-new chat.</p>
+          </div>
+          <div class="pattern-card animate-in" style="border-top: 3px solid var(--color-actor-5)">
+            <div class="pattern-icon" style="background: var(--color-actor-5)">📚</div>
+            <h4 class="pattern-title">Knowledge</h4>
+            <p class="pattern-desc"><strong>A reference library.</strong> A searchable collection of documents the agent can look things up in.</p>
+            <p class="pattern-desc"><em>Answers:</em> &ldquo;What do my documents say?&rdquo;</p>
+            <p class="pattern-desc"><em>Use it when:</em> answers must come from your PDFs, docs, or handbook.</p>
+          </div>
+        </div>
+
+        <div class="callout callout-warning">
+          <div class="callout-icon">⚠️</div>
+          <div class="callout-content">
+            <strong class="callout-title">The #1 source of &ldquo;my agent forgot&rdquo; bugs</strong>
+            <p>It is almost always a mix-up between <span class="term" data-definition="Storage saves the raw, word-for-word transcript of a conversation in a database — like a diary. It is per-conversation.">storage</span> and <span class="term" data-definition="Memory saves distilled facts about the user (preferences, details) that persist across different conversations — like what you remember about a friend.">memory</span>. They are <strong>different switches</strong>. History remembers the chat; memory remembers <em>you</em>.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCREEN 3: The two-line truth -->
+      <section class="screen animate-in">
+        <h2 class="screen-heading">The whole idea in two lines</h2>
+        <p>The Agno codebase says it best, right in the example file. This comment is the entire module:</p>
+
+        <div class="translation-block animate-in">
+          <div class="translation-code">
+            <span class="translation-label">CODE</span>
+            <pre><code><span class="code-line"><span class="code-comment"># Storage: "What did we discuss?" (conversation history)</span></span>
+<span class="code-line"><span class="code-comment"># Memory: "What do you know about me?" (user preferences)</span></span></code></pre>
+          </div>
+          <div class="translation-english">
+            <span class="translation-label">PLAIN ENGLISH</span>
+            <div class="translation-lines">
+              <p class="tl"><strong>Storage</strong> is the transcript of this chat. It is the diary.</p>
+              <p class="tl"><strong>Memory</strong> is the lasting facts about <em>you</em>, carried into every future chat. It is what a friend remembers about you.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCREEN 4: Snippet A — turning on memory (PRIMARY translation) -->
+      <section class="screen animate-in">
+        <h2 class="screen-heading">Turning on memory (and history)</h2>
+        <p>Here is a real agent from <code>cookbook/00_quickstart/agent_with_memory.py</code>. Notice that <strong>memory</strong> and <strong>history</strong> are two separate switches — that is the key.</p>
+
+        <div class="translation-block animate-in">
+          <div class="translation-code">
+            <span class="translation-label">CODE</span>
+            <pre><code><span class="code-line">agent_with_memory = <span class="code-function">Agent</span>(</span>
+<span class="code-line">    <span class="code-property">name</span>=<span class="code-string">"Agent with Memory"</span>,</span>
+<span class="code-line">    <span class="code-property">model</span>=<span class="code-function">Gemini</span>(<span class="code-property">id</span>=<span class="code-string">"gemini-3.5-flash"</span>),</span>
+<span class="code-line">    <span class="code-property">instructions</span>=instructions,</span>
+<span class="code-line">    <span class="code-property">tools</span>=[<span class="code-function">YFinanceTools</span>(<span class="code-property">all</span>=<span class="code-keyword">True</span>)],</span>
+<span class="code-line">    <span class="code-property">db</span>=agent_db,</span>
+<span class="code-line">    <span class="code-property">memory_manager</span>=memory_manager,</span>
+<span class="code-line">    <span class="code-property">enable_agentic_memory</span>=<span class="code-keyword">True</span>,</span>
+<span class="code-line">    <span class="code-property">add_datetime_to_context</span>=<span class="code-keyword">True</span>,</span>
+<span class="code-line">    <span class="code-property">add_history_to_context</span>=<span class="code-keyword">True</span>,</span>
+<span class="code-line">    <span class="code-property">num_history_runs</span>=<span class="code-number">5</span>,</span>
+<span class="code-line">    <span class="code-property">markdown</span>=<span class="code-keyword">True</span>,</span>
+<span class="code-line">)</span></code></pre>
+          </div>
+          <div class="translation-english">
+            <span class="translation-label">PLAIN ENGLISH</span>
+            <div class="translation-lines">
+              <p class="tl">Build an agent and give it a name.</p>
+              <p class="tl">Pick the brain (the <span class="term" data-definition="The AI model is the brain that does the reasoning and writing. The agent feeds it the question; the model decides what to say or do. See module 3.">model</span>) and the standing instructions.</p>
+              <p class="tl">Give it a stock-data tool to call when needed.</p>
+              <p class="tl"><strong><code>db=agent_db</code></strong> — where everything gets saved: one <span class="term" data-definition="A database is an organized place that saves information so it survives after the app closes. Here, both storage and memory are written to it.">database</span> file holding both storage and memory.</p>
+              <p class="tl"><strong><code>memory_manager</code></strong> — the helper that reads the chat and distills durable <em>facts about the user</em>.</p>
+              <p class="tl"><strong><code>enable_agentic_memory=True</code></strong> — let the agent <em>decide</em> when to save or recall a memory, by calling a memory tool inside its loop (callback to modules 2 &amp; 3!).</p>
+              <p class="tl">Tell it today&rsquo;s date so &ldquo;yesterday&rdquo; means something.</p>
+              <p class="tl"><strong><code>add_history_to_context=True</code></strong> — also paste in the recent transcript. <em>This is storage, the diary — a different switch from memory.</em></p>
+              <p class="tl"><strong><code>num_history_runs=5</code></strong> — include the last 5 turns of raw conversation.</p>
+              <p class="tl">Format replies nicely. Done.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="callout callout-accent">
+          <div class="callout-icon">🔁</div>
+          <div class="callout-content">
+            <strong class="callout-title">Memory is just another tool call</strong>
+            <p><code>enable_agentic_memory</code> works by handing the agent <strong>memory tools</strong> it can call during the loop you met in modules 2 and 3. Saving a fact about you is the same machinery as calling a stock-price tool — just pointed inward.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCREEN 5: Knowledge intro + RAG concept -->
+      <section class="screen animate-in">
+        <h2 class="screen-heading">Knowledge: looking it up, not memorizing it</h2>
+        <p>The third kind. A <span class="term" data-definition="A knowledge base is a searchable library of documents (PDFs, docs, web pages) the agent can look things up in to ground its answers.">knowledge base</span> lets an agent answer questions about <em>your</em> documents — even documents the AI model was never trained on. How? It looks them up at question time.</p>
+
+        <div class="callout callout-accent">
+          <div class="callout-icon">💡</div>
+          <div class="callout-content">
+            <strong class="callout-title">RAG in one sentence</strong>
+            <p>Don&rsquo;t make the model memorize your docs — let it <strong>look them up</strong>. This pattern (retrieve the relevant text, then let the model answer using it) is called <span class="term" data-definition="RAG = Retrieval-Augmented Generation. The agent first retrieves relevant text from your documents, then the model generates an answer grounded in that text instead of guessing.">RAG — Retrieval-Augmented Generation</span>.</p>
+          </div>
+        </div>
+
+        <p>But how does it find the <em>right</em> paragraph out of thousands in milliseconds? With a <span class="term" data-definition="A vector database stores each chunk of text as a long list of numbers (an embedding) that captures its meaning, so it can quickly find chunks whose meaning is closest to your question.">vector database</span> — let&rsquo;s trace exactly how.</p>
+      </section>
+
+      <!-- SCREEN 6: RAG data flow animation (MANDATORY) -->
+      <section class="screen animate-in">
+        <h2 class="screen-heading">Trace a knowledge lookup (RAG)</h2>
+        <p>You ask a question about the docs. Watch the journey from your words to a grounded answer. Click <strong>Next Step</strong>.</p>
+
+        <div class="flow-animation" data-steps='[
+          {"highlight":"flow-actor-1","label":"You ask: what is AgentOS?"},
+          {"highlight":"flow-actor-1","label":"The question is sent to the embedder","packet":true,"from":"actor-1","to":"actor-2"},
+          {"highlight":"flow-actor-2","label":"The embedder turns the question into a list of numbers that captures its meaning","packet":true,"from":"actor-2","to":"actor-3"},
+          {"highlight":"flow-actor-3","label":"The vector database finds the 5 closest-matching chunks of documentation","packet":true,"from":"actor-3","to":"actor-4"},
+          {"highlight":"flow-actor-4","label":"The model writes an answer grounded in those real chunks, not its guesses","packet":true,"from":"actor-4","to":"actor-1"}
+        ]'>
+          <div class="flow-actors">
+            <div class="flow-actor" id="flow-actor-1">
+              <div class="flow-actor-icon">❓</div>
+              <span>You / Question</span>
+            </div>
+            <div class="flow-actor" id="flow-actor-2">
+              <div class="flow-actor-icon">🔢</div>
+              <span>Embedder</span>
+            </div>
+            <div class="flow-actor" id="flow-actor-3">
+              <div class="flow-actor-icon">🗄️</div>
+              <span>Vector DB</span>
+            </div>
+            <div class="flow-actor" id="flow-actor-4">
+              <div class="flow-actor-icon">🤖</div>
+              <span>Agent / Model</span>
+            </div>
+          </div>
+
+          <div class="flow-packet" id="flow-packet"></div>
+
+          <div class="flow-step-label" id="flow-label">Click &ldquo;Next Step&rdquo; to begin</div>
+
+          <div class="flow-controls">
+            <button class="btn flow-next-btn">Next Step</button>
+            <button class="btn flow-reset-btn">Restart</button>
+            <span class="flow-progress"></span>
+          </div>
+        </div>
+
+        <div class="icon-rows stagger-children">
+          <div class="icon-row animate-in">
+            <div class="icon-circle" style="background: var(--color-actor-5)">🔢</div>
+            <div>
+              <strong>The <span class="term" data-definition="An embedder is the tool that turns a piece of text into a list of numbers (an embedding) capturing its meaning. The same tool turns both your documents and your question into numbers so they can be compared.">embedder</span> turns text into meaning-numbers</strong>
+              <p>Each chunk of text becomes a long list of numbers — an <span class="term" data-definition="An embedding is the list of numbers that represents the meaning of a piece of text. Texts with similar meaning get similar numbers.">embedding</span> — that captures what it <em>means</em>, not just its words.</p>
+            </div>
+          </div>
+          <div class="icon-row animate-in">
+            <div class="icon-circle" style="background: var(--color-actor-5)">🧲</div>
+            <div>
+              <strong>Closest numbers = closest meaning</strong>
+              <p>The question becomes numbers too. The vector database finds chunks whose numbers are nearest — so it catches a paragraph that <em>means</em> the same thing even in different words. That is <span class="term" data-definition="Semantic search finds text by meaning rather than exact words — so 'how do I quit my job' can match a doc titled 'resignation process'.">semantic search</span>.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCREEN 7: Snippet C — knowledge with hybrid search (SECOND translation) -->
+      <section class="screen animate-in">
+        <h2 class="screen-heading">A knowledge base in code</h2>
+        <p>From <code>cookbook/00_quickstart/agent_search_over_knowledge.py</code> — a library of the Agno docs, wired up with hybrid search.</p>
+
+        <div class="translation-block animate-in">
+          <div class="translation-code">
+            <span class="translation-label">CODE</span>
+            <pre><code><span class="code-line">knowledge = <span class="code-function">Knowledge</span>(</span>
+<span class="code-line">    <span class="code-property">name</span>=<span class="code-string">"Agno Documentation"</span>,</span>
+<span class="code-line">    <span class="code-property">vector_db</span>=<span class="code-function">ChromaDb</span>(</span>
+<span class="code-line">        <span class="code-property">name</span>=<span class="code-string">"agno_docs"</span>,</span>
+<span class="code-line">        <span class="code-property">collection</span>=<span class="code-string">"agno_docs"</span>,</span>
+<span class="code-line">        <span class="code-property">path</span>=<span class="code-string">"tmp/chromadb"</span>,</span>
+<span class="code-line">        <span class="code-property">persistent_client</span>=<span class="code-keyword">True</span>,</span>
+<span class="code-line">        <span class="code-property">search_type</span>=SearchType.hybrid,</span>
+<span class="code-line">        <span class="code-property">hybrid_rrf_k</span>=<span class="code-number">60</span>,</span>
+<span class="code-line">        <span class="code-property">embedder</span>=<span class="code-function">GeminiEmbedder</span>(<span class="code-property">id</span>=<span class="code-string">"gemini-embedding-001"</span>),</span>
+<span class="code-line">    ),</span>
+<span class="code-line">    <span class="code-property">max_results</span>=<span class="code-number">5</span>,</span>
+<span class="code-line">)</span></code></pre>
+          </div>
+          <div class="translation-english">
+            <span class="translation-label">PLAIN ENGLISH</span>
+            <div class="translation-lines">
+              <p class="tl">Make a knowledge base and give it a friendly name.</p>
+              <p class="tl">Back it with a <span class="term" data-definition="A vector database stores text as lists of numbers (embeddings) so it can find items by meaning, not just exact words.">vector database</span> — here, <span class="term" data-definition="ChromaDb is a popular open-source vector database. It stores your document chunks as embeddings and searches them fast.">ChromaDb</span>.</p>
+              <p class="tl">Name the collection and give it a folder to live in&hellip;</p>
+              <p class="tl">&hellip;and keep it on disk so it survives restarts.</p>
+              <p class="tl"><strong><code>search_type=hybrid</code></strong> — combine <span class="term" data-definition="Hybrid search runs both meaning-based (semantic) search and exact-word (keyword) search, then blends the results — catching both 'means the same' and exact term matches.">two kinds of search</span> at once.</p>
+              <p class="tl">A dial for blending the two (don&rsquo;t sweat the number).</p>
+              <p class="tl"><strong><code>embedder</code></strong> — the tool that turns text into meaning-numbers.</p>
+              <p class="tl"><strong><code>max_results=5</code></strong> — hand back the 5 best-matching chunks.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="badge-list animate-in">
+          <div class="badge-item">
+            <code class="badge-code">semantic search</code>
+            <span class="badge-desc">Finds text by <span class="term" data-definition="Semantic search matches by meaning, so different wording still matches if the idea is the same.">meaning</span> — &ldquo;quit my job&rdquo; matches a doc titled &ldquo;resignation.&rdquo;</span>
+          </div>
+          <div class="badge-item">
+            <code class="badge-code">keyword search</code>
+            <span class="badge-desc">Finds <span class="term" data-definition="Keyword search matches the exact words you typed — great for names, codes, and exact terms.">exact words</span> — perfect for product codes or precise names.</span>
+          </div>
+          <div class="badge-item">
+            <code class="badge-code">hybrid search</code>
+            <span class="badge-desc">Runs <span class="term" data-definition="Hybrid search blends semantic and keyword search so you get the best of both: meaning matches AND exact-term matches.">both</span> and blends the results — the best of both worlds.</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCREEN 8: Quiz -->
+      <section class="screen animate-in">
+        <h2 class="screen-heading">Check your instincts</h2>
+        <p>No memorizing — just think through each situation like you would on a real project.</p>
+
+        <div class="quiz-container" id="quiz-module4">
+          <div class="quiz-question-block"
+               data-correct="opt-memory"
+               data-explanation-right="Exactly. History (add_history_to_context) only carries the current conversation. To remember facts about the user across sessions, you need memory turned on — with a memory_manager and enable_agentic_memory."
+               data-explanation-wrong="Not quite. add_history_to_context only includes the recent transcript of THIS conversation. A name told last week is a durable fact about the user — that is what memory (a different switch) is for.">
+            <h3 class="quiz-question">A user complains: &ldquo;I told the agent my name last week and today it has no idea who I am.&rdquo; You only enabled <code>add_history_to_context</code>. What did you forget to turn on?</h3>
+            <div class="quiz-options">
+              <button class="quiz-option" data-value="opt-history" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>More history runs — bump <code>num_history_runs</code> higher</span>
+              </button>
+              <button class="quiz-option" data-value="opt-memory" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>Memory — facts about the user that persist across sessions</span>
+              </button>
+              <button class="quiz-option" data-value="opt-knowledge" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>Knowledge — a document library to search</span>
+              </button>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+
+          <div class="quiz-question-block"
+               data-correct="opt-knowledge"
+               data-explanation-right="Right. Answering strictly from your own PDFs is exactly what a Knowledge base (RAG) is for — it retrieves the relevant pages and hands them to the model."
+               data-explanation-wrong="Not quite. Storage and memory are about conversations and the user. To answer from your company handbook, you need Knowledge — a searchable document library (RAG).">
+            <h3 class="quiz-question">You want an agent that answers questions <strong>strictly</strong> from your company&rsquo;s PDF handbook. Which feature?</h3>
+            <div class="quiz-options">
+              <button class="quiz-option" data-value="opt-storage" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>Storage — keep the conversation transcript</span>
+              </button>
+              <button class="quiz-option" data-value="opt-memory" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>Memory — remember facts about the user</span>
+              </button>
+              <button class="quiz-option" data-value="opt-knowledge" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>Knowledge — a searchable document library (RAG)</span>
+              </button>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+
+          <div class="quiz-question-block"
+               data-correct="opt-retrieved"
+               data-explanation-right="Exactly. The relevant chunks are retrieved and handed to the model at question time, so it can answer using text it never saw during training. That is the whole point of RAG."
+               data-explanation-wrong="Not quite. The model was never retrained on your docs. Instead, the matching text is found and pasted into the model's context at question time — retrieval, then generation.">
+            <h3 class="quiz-question">Why can a knowledge-backed agent answer about a document the AI model was <strong>never trained on</strong>?</h3>
+            <div class="quiz-options">
+              <button class="quiz-option" data-value="opt-retrained" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>The model is secretly retrained on your documents first</span>
+              </button>
+              <button class="quiz-option" data-value="opt-retrieved" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>The relevant text is retrieved and handed to the model at question time</span>
+              </button>
+              <button class="quiz-option" data-value="opt-guess" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>The model just makes a good guess from general knowledge</span>
+              </button>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+
+          <div class="quiz-question-block"
+               data-correct="opt-storage"
+               data-explanation-right="Yes. Storage is the diary — the literal, word-for-word transcript of a conversation. Memory is the distilled facts about the user."
+               data-explanation-wrong="Not quite. Think diary vs. facts about a friend. The literal, word-for-word transcript is storage; memory is the distilled, lasting facts about the user.">
+            <h3 class="quiz-question">Storage vs. memory — which one stores the <strong>literal transcript</strong> of the conversation?</h3>
+            <div class="quiz-options">
+              <button class="quiz-option" data-value="opt-storage" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>Storage — the diary, word for word</span>
+              </button>
+              <button class="quiz-option" data-value="opt-memory" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>Memory — the distilled facts about the user</span>
+              </button>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+
+          <button class="quiz-check-btn" onclick="checkQuiz('quiz-module4')">Check Answers</button>
+          <button class="quiz-reset-btn" onclick="resetQuiz('quiz-module4')">Try Again</button>
+        </div>
+      </section>
+
+      <!-- SCREEN 9: Recap + tease module 5 -->
+      <section class="screen animate-in">
+        <h2 class="screen-heading">Where we landed</h2>
+        <p>Three kinds of remembering, three switches you flip independently:</p>
+
+        <div class="icon-rows stagger-children">
+          <div class="icon-row animate-in">
+            <div class="icon-circle" style="background: var(--color-actor-4)">📔</div>
+            <div>
+              <strong>Storage</strong>
+              <p>The diary — the raw transcript of one conversation.</p>
+            </div>
+          </div>
+          <div class="icon-row animate-in">
+            <div class="icon-circle" style="background: var(--color-actor-4)">🧑‍🤝‍🧑</div>
+            <div>
+              <strong>Memory</strong>
+              <p>Facts about you that persist across every conversation.</p>
+            </div>
+          </div>
+          <div class="icon-row animate-in">
+            <div class="icon-circle" style="background: var(--color-actor-5)">📚</div>
+            <div>
+              <strong>Knowledge</strong>
+              <p>A searchable document library the agent looks things up in (RAG).</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="callout callout-accent">
+          <div class="callout-icon">👉</div>
+          <div class="callout-content">
+            <strong class="callout-title">Next up: Teams &amp; Workflows</strong>
+            <p>One agent that can think, act, and remember is powerful. But some jobs need a whole team — or a strict assembly line. Next: how Agno coordinates many agents at once.</p>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+</section>
+<section class="module" id="module-5" style="background: var(--color-bg-warm)">
+  <div class="module-content">
+    <header class="module-header animate-in">
+      <span class="module-number">05</span>
+      <h1 class="module-title">Teams &amp; Workflows</h1>
+      <p class="module-subtitle">When one agent isn't enough: letting many agents improvise together, or marching them through fixed steps.</p>
+    </header>
+
+    <div class="module-body">
+
+      <!-- ===================== SCREEN 1: HOOK ===================== -->
+      <section class="screen animate-in">
+        <h2 class="screen-heading">One opinion isn't a desk</h2>
+        <p>You asked a single finance
+          <span class="term" data-definition="An agent is an AI model wrapped with instructions, tools, and memory so it can actually do tasks for you — not just chat. You met agents back in module 1.">agent</span>
+          for a stock opinion and it gave you one view. But a real investment desk has a bull, a bear, and a lead analyst who weighs both.</p>
+        <p>Agno lets you build exactly that — and choose between letting the analysts <strong>improvise</strong> or marching them through <strong>fixed steps</strong>.</p>
+
+        <div class="callout callout-info" style="margin-top: var(--space-8)">
+          <div class="callout-icon">🧠</div>
+          <div class="callout-content">
+            <strong class="callout-title">Picking up from Module 4</strong>
+            <p>You just learned each agent can <em>remember</em> things and <em>look things up</em>. Hold onto that — every analyst on the desk you're about to build can have its own memory, database, and tools.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== SCREEN 2: TWO METAPHORS ===================== -->
+      <section class="screen animate-in">
+        <h2 class="screen-heading">Two ways to organize people who work together</h2>
+        <p>When a job is too big for one agent, Agno gives you two coordination patterns. They're as different as a jazz band and a factory floor.</p>
+
+        <div class="pattern-cards" style="margin-top: var(--space-8)">
+          <div class="pattern-card" style="border-top: 3px solid var(--color-actor-5)">
+            <div class="pattern-icon" style="background: var(--color-actor-5)">🎷</div>
+            <h4 class="pattern-title">Team = Jazz Band</h4>
+            <p class="pattern-desc">A leader counts everyone in, but the players improvise and respond to each other in the moment. The exact order isn't scripted — it's <strong>flexible coordination</strong>.</p>
+          </div>
+          <div class="pattern-card" style="border-top: 3px solid var(--color-actor-2)">
+            <div class="pattern-icon" style="background: var(--color-actor-2)">🏭</div>
+            <h4 class="pattern-title">Workflow = Assembly Line</h4>
+            <p class="pattern-desc">Fixed stations, fixed order. Each station hands its output to the next. Predictable every single time — it's <strong>deterministic control</strong>.</p>
+          </div>
+        </div>
+
+        <div class="callout callout-accent" style="margin-top: var(--space-10)">
+          <div class="callout-icon">💡</div>
+          <div class="callout-content">
+            <strong class="callout-title">The framework says it best</strong>
+            <p>Straight from Agno's own code comments: a
+              <span class="term" data-definition="A team is a group of agents led by one leader agent that decides, on the fly, which members to consult and then blends their answers together.">Team</span>
+              lets agents collaborate <em>dynamically</em>, while a
+              <span class="term" data-definition="A workflow runs agents through explicit, ordered steps that you define in advance — so the path and data flow are the same every run.">Workflow</span>
+              gives you <em>explicit control over execution order and data flow</em>.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== SCREEN 3: TEAM CODE (Snippet A) ===================== -->
+      <section class="screen animate-in">
+        <h2 class="screen-heading">Building a team of specialists</h2>
+        <p>Each band member is just a normal agent with a
+          <span class="term" data-definition="A role is a short job description you give an agent — like 'make the case FOR a stock.' It tells the leader what that member is good at.">role</span>.
+          The team itself gets its own brain (the leader) and a list of members to call on.</p>
+
+        <div class="translation-block animate-in">
+          <div class="translation-code">
+            <span class="translation-label">CODE</span>
+<pre><code><span class="code-line">bull_agent = <span class="code-function">Agent</span>(</span>
+<span class="code-line">    <span class="code-property">name</span>=<span class="code-string">"Bull Analyst"</span>,</span>
+<span class="code-line">    <span class="code-property">role</span>=<span class="code-string">"Make the investment case FOR a stock"</span>,</span>
+<span class="code-line">    <span class="code-property">model</span>=<span class="code-function">Gemini</span>(<span class="code-property">id</span>=<span class="code-string">"gemini-3.5-flash"</span>),</span>
+<span class="code-line">    <span class="code-property">tools</span>=[<span class="code-function">YFinanceTools</span>(<span class="code-property">all</span>=<span class="code-keyword">True</span>)],</span>
+<span class="code-line">    <span class="code-property">db</span>=team_db,</span>
+<span class="code-line">    <span class="code-property">instructions</span>=<span class="code-string">"..."</span>,</span>
+<span class="code-line">)</span>
+<span class="code-line"></span>
+<span class="code-line">multi_agent_team = <span class="code-function">Team</span>(</span>
+<span class="code-line">    <span class="code-property">name</span>=<span class="code-string">"Multi-Agent Team"</span>,</span>
+<span class="code-line">    <span class="code-property">model</span>=<span class="code-function">Gemini</span>(<span class="code-property">id</span>=<span class="code-string">"gemini-3.5-flash"</span>),</span>
+<span class="code-line">    <span class="code-property">members</span>=[bull_agent, bear_agent],</span>
+<span class="code-line">    <span class="code-property">instructions</span>=<span class="code-string">"..."</span>,</span>
+<span class="code-line">    <span class="code-property">show_members_responses</span>=<span class="code-keyword">True</span>,</span>
+<span class="code-line">)</span></code></pre>
+          </div>
+          <div class="translation-english">
+            <span class="translation-label">PLAIN ENGLISH</span>
+            <div class="translation-lines">
+              <p class="tl">Start building one team member — the optimistic "Bull" analyst.</p>
+              <p class="tl">Give it a name so we can recognize it.</p>
+              <p class="tl">The <strong>role</strong> is its specialty: argue FOR the stock.</p>
+              <p class="tl">It gets its own AI brain (a Gemini model).</p>
+              <p class="tl">It gets its own tools — here, a tool for pulling live finance data.</p>
+              <p class="tl">It gets its own database to remember things (hello, module 4).</p>
+              <p class="tl">Detailed instructions — long in real life, shortened here.</p>
+              <p class="tl">That's one specialist done. (The "Bear" is built the same way.)</p>
+              <p class="tl">Now assemble the actual <strong>team</strong>.</p>
+              <p class="tl">Give the team a name too.</p>
+              <p class="tl">The team has its <em>own</em> brain — this is the leader who runs the show.</p>
+              <p class="tl">Hand the leader its roster: the bull and the bear.</p>
+              <p class="tl">Tell the leader how to coordinate them.</p>
+              <p class="tl">Show each member's answer, not just the leader's summary.</p>
+              <p class="tl">Done — a leader plus two specialists, ready to deliberate.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="callout callout-info" style="margin-top: var(--space-8)">
+          <div class="callout-icon">✅</div>
+          <div class="callout-content">
+            <strong class="callout-title">Team members are just Agents</strong>
+            <p>Everything you learned in modules 1–4 — models, tools, memory, knowledge — still applies to each one. A team is agents all the way down.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== SCREEN 4: GROUP CHAT (hero) ===================== -->
+      <section class="screen animate-in">
+        <h2 class="screen-heading">Watch the band play</h2>
+        <p>Here's the team in action. Notice nobody hard-coded "ask the bull, then the bear." The
+          <span class="term" data-definition="The leader (or orchestrator) is the agent in charge of a team. It reads the request and decides which members to involve and in what order.">leader</span>
+          read the question and <em>chose</em> to consult both — that's
+          <span class="term" data-definition="Delegation is when the leader hands part of a task to a member agent that specializes in it, then takes the answer back. It's the leader saying 'you handle this part.'">delegation</span>
+          in action.</p>
+
+        <div class="chat-window" id="chat-team">
+          <div class="chat-messages">
+            <div class="chat-message" data-msg="0" data-sender="actor-1" style="display:none">
+              <div class="chat-avatar" style="background: var(--color-actor-1)">L</div>
+              <div class="chat-bubble">
+                <span class="chat-sender" style="color: var(--color-actor-1)">Lead Analyst</span>
+                <p>Question from the user: should we invest in NVIDIA? Bull and Bear, make your cases.</p>
+              </div>
+            </div>
+            <div class="chat-message" data-msg="1" data-sender="actor-5" style="display:none">
+              <div class="chat-avatar" style="background: var(--color-actor-5)">📈</div>
+              <div class="chat-bubble">
+                <span class="chat-sender" style="color: var(--color-actor-5)">Bull Analyst</span>
+                <p>Strong case FOR: data-center demand is exploding, margins are huge, P/E of 68 is justified by growth.</p>
+              </div>
+            </div>
+            <div class="chat-message" data-msg="2" data-sender="actor-3" style="display:none">
+              <div class="chat-avatar" style="background: var(--color-actor-3)">📉</div>
+              <div class="chat-bubble">
+                <span class="chat-sender" style="color: var(--color-actor-3)">Bear Analyst</span>
+                <p>Case AGAINST: that same 68 P/E is priced for perfection — any slowdown and it falls hard. Competition is rising.</p>
+              </div>
+            </div>
+            <div class="chat-message" data-msg="3" data-sender="actor-1" style="display:none">
+              <div class="chat-avatar" style="background: var(--color-actor-1)">L</div>
+              <div class="chat-bubble">
+                <span class="chat-sender" style="color: var(--color-actor-1)">Lead Analyst</span>
+                <p>Both make fair points. Synthesis: high-conviction growth bet with real valuation risk. Recommendation: moderate buy, size the position carefully.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="chat-typing" id="chat-team-typing" style="display:none">
+            <div class="chat-avatar" id="chat-team-typing-avatar">?</div>
+            <div class="chat-typing-dots">
+              <span class="typing-dot"></span>
+              <span class="typing-dot"></span>
+              <span class="typing-dot"></span>
+            </div>
+          </div>
+
+          <div class="chat-controls">
+            <button class="btn chat-next-btn">Next Message</button>
+            <button class="btn chat-all-btn">Play All</button>
+            <button class="btn chat-reset-btn">Replay</button>
+            <span class="chat-progress"></span>
+          </div>
+        </div>
+
+        <p style="margin-top: var(--space-6)">That final turn is the leader's superpower: it doesn't just collect answers, it
+          <span class="term" data-definition="To synthesize means to combine several inputs into one coherent answer — the leader weighs the bull and bear cases and produces a single recommendation.">synthesizes</span>
+          them into one recommendation. This whole pattern of a leader directing members is called
+          <span class="term" data-definition="Orchestration is the coordination of multiple agents toward one goal — like a conductor directing musicians so the result is one piece of music, not noise.">orchestration</span>.</p>
+      </section>
+
+      <!-- ===================== SCREEN 5: WORKFLOW CODE (Snippet B) ===================== -->
+      <section class="screen animate-in">
+        <h2 class="screen-heading">When you need the same path every time</h2>
+        <p>Sometimes you don't want improvisation — you want a pipeline that runs identically, run after run. That's a workflow, built from ordered
+          <span class="term" data-definition="A step wraps a single agent with a specific job and description. Steps are the stations on a workflow's assembly line.">steps</span>.</p>
+
+        <div class="translation-block animate-in">
+          <div class="translation-code">
+            <span class="translation-label">CODE</span>
+<pre><code><span class="code-line"><span class="code-keyword">from</span> agno.workflow <span class="code-keyword">import</span> Step, Workflow</span>
+<span class="code-line"></span>
+<span class="code-line">data_step = <span class="code-function">Step</span>(</span>
+<span class="code-line">    <span class="code-property">name</span>=<span class="code-string">"Data Gathering"</span>,</span>
+<span class="code-line">    <span class="code-property">agent</span>=data_agent,</span>
+<span class="code-line">    <span class="code-property">description</span>=<span class="code-string">"Fetch comprehensive market data for the stock"</span>,</span>
+<span class="code-line">)</span></code></pre>
+          </div>
+          <div class="translation-english">
+            <span class="translation-label">PLAIN ENGLISH</span>
+            <div class="translation-lines">
+              <p class="tl">Bring in Agno's <strong>Step</strong> and <strong>Workflow</strong> building blocks.</p>
+              <p class="tl">Define one station on the assembly line.</p>
+              <p class="tl">Name it so you can see it in logs and traces.</p>
+              <p class="tl">Plug in the agent that actually does this step's work.</p>
+              <p class="tl">Spell out exactly what this station is responsible for.</p>
+              <p class="tl">One station ready — chain more, and each one's output feeds the next.</p>
+            </div>
+          </div>
+        </div>
+
+        <p style="margin-top: var(--space-6)">Steps are just the start. For branching and repetition, Agno also ships these building blocks:</p>
+
+        <div class="pattern-cards" style="margin-top: var(--space-6)">
+          <div class="pattern-card" style="border-top: 3px solid var(--color-actor-2)">
+            <div class="pattern-icon" style="background: var(--color-actor-2)">⏸️</div>
+            <h4 class="pattern-title">Parallel</h4>
+            <p class="pattern-desc">Run several steps <span class="term" data-definition="Parallel means doing multiple things at the same time instead of one after another — like three cooks working at once to plate a dish faster.">at the same time</span> and combine the results.</p>
+          </div>
+          <div class="pattern-card" style="border-top: 3px solid var(--color-actor-4)">
+            <div class="pattern-icon" style="background: var(--color-actor-4)">🔁</div>
+            <h4 class="pattern-title">Loop</h4>
+            <p class="pattern-desc">Repeat a step until some condition is met — retry, refine, keep going.</p>
+          </div>
+          <div class="pattern-card" style="border-top: 3px solid var(--color-actor-3)">
+            <div class="pattern-icon" style="background: var(--color-actor-3)">🔀</div>
+            <h4 class="pattern-title">Condition</h4>
+            <p class="pattern-desc">Only run a step when an "if this, then that" rule is true.</p>
+          </div>
+          <div class="pattern-card" style="border-top: 3px solid var(--color-actor-1)">
+            <div class="pattern-icon" style="background: var(--color-actor-1)">🧭</div>
+            <h4 class="pattern-title">Router</h4>
+            <p class="pattern-desc">Send the work down one branch or another depending on the input.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== SCREEN 6: SIDE-BY-SIDE COMPARISON ===================== -->
+      <section class="screen animate-in">
+        <h2 class="screen-heading">Team vs Workflow, side by side</h2>
+        <p>Same goal, two philosophies. One improvises; one follows the script.</p>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-6); margin-top: var(--space-8)" class="vs-grid">
+
+          <!-- TEAM column -->
+          <div style="background: var(--color-surface); border-radius: var(--radius-md); padding: var(--space-6); box-shadow: var(--shadow-md); border-top: 4px solid var(--color-actor-5)">
+            <div style="font-size: 2rem">🎷</div>
+            <h3 style="font-family: var(--font-display); margin: var(--space-2) 0 var(--space-4)">Team</h3>
+            <div class="badge-list">
+              <div class="badge-item"><span class="badge-desc"><strong>Jazz band</strong> — leader counts in, players improvise.</span></div>
+              <div class="badge-item"><span class="badge-desc">Leader <strong>delegates</strong> on the fly.</span></div>
+              <div class="badge-item"><span class="badge-desc">Order is <strong>dynamic</strong> — chosen per question.</span></div>
+              <div class="badge-item"><span class="badge-desc">Best for <strong>open-ended, creative</strong> problems.</span></div>
+            </div>
+          </div>
+
+          <!-- WORKFLOW column -->
+          <div style="background: var(--color-surface); border-radius: var(--radius-md); padding: var(--space-6); box-shadow: var(--shadow-md); border-top: 4px solid var(--color-actor-2)">
+            <div style="font-size: 2rem">🏭</div>
+            <h3 style="font-family: var(--font-display); margin: var(--space-2) 0 var(--space-4)">Workflow</h3>
+            <div class="badge-list">
+              <div class="badge-item"><span class="badge-desc"><strong>Assembly line</strong> — fixed stations in fixed order.</span></div>
+              <div class="badge-item"><span class="badge-desc">You define the steps up front.</span></div>
+              <div class="badge-item"><span class="badge-desc">Order is <span class="term" data-definition="Deterministic means the same input always produces the same path and behavior — no surprises, fully predictable and easy to debug.">deterministic</span> — same every run.</span></div>
+              <div class="badge-item"><span class="badge-desc">Best for <strong>repeatable pipelines</strong>.</span></div>
+            </div>
+            <p style="font-size: var(--text-sm); color: var(--color-text-secondary); margin: var(--space-5) 0 var(--space-3)">The line literally looks like this:</p>
+            <div class="flow-steps">
+              <div class="flow-step">
+                <div class="flow-step-num">1</div>
+                <p>Fetch data</p>
+              </div>
+              <div class="flow-arrow">→</div>
+              <div class="flow-step">
+                <div class="flow-step-num">2</div>
+                <p>Analyze</p>
+              </div>
+              <div class="flow-arrow">→</div>
+              <div class="flow-step">
+                <div class="flow-step-num">3</div>
+                <p>Write report</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="callout callout-accent" style="margin-top: var(--space-10)">
+          <div class="callout-icon">⚖️</div>
+          <div class="callout-content">
+            <strong class="callout-title">More agents isn't always better</strong>
+            <p>This is literally one of Agno's own coding rules: start with one agent, and scale up to a team or workflow <em>only</em> when a single agent genuinely can't do the job. Complexity is a cost, not a goal.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== SCREEN 7: QUIZ ===================== -->
+      <section class="screen animate-in">
+        <h2 class="screen-heading">Make the architecture call</h2>
+        <p>You'll actually make these decisions when steering an AI builder. Think each one through — there's no score, just the reasoning.</p>
+
+        <div class="quiz-container" id="quiz-module5">
+
+          <div class="quiz-question-block"
+               data-correct="opt-workflow"
+               data-explanation-right="Exactly. When the path must be the same every time — fetch, then analyze, then write, no improvising — you want the deterministic control of a Workflow."
+               data-explanation-wrong="Think about the words 'ALWAYS' and 'in that exact order, every time.' A jazz band improvises the order; you want the assembly line that never deviates.">
+            <div class="scenario-block">
+              <div class="scenario-context">
+                <span class="scenario-label">Scenario 1</span>
+                <p>You need a nightly pipeline that ALWAYS does: fetch data → analyze → write report, in that exact order, every time. Team or Workflow?</p>
+              </div>
+            </div>
+            <div class="quiz-options">
+              <button class="quiz-option" data-value="opt-team" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>A Team — let the leader figure out the order</span>
+              </button>
+              <button class="quiz-option" data-value="opt-workflow" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>A Workflow — fixed, predictable, ordered steps</span>
+              </button>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+
+          <div class="quiz-question-block"
+               data-correct="opt-team"
+               data-explanation-right="Right. 'Decides on the fly which experts to consult' is dynamic delegation — the defining trait of a Team."
+               data-explanation-wrong="A Workflow's steps are fixed in advance. Here you want it to decide on the fly who to consult — that's a leader delegating, i.e. a Team.">
+            <div class="scenario-block">
+              <div class="scenario-context">
+                <span class="scenario-label">Scenario 2</span>
+                <p>You want an open-ended research assistant that decides on the fly whether to consult a legal expert, a finance expert, or both. Team or Workflow?</p>
+              </div>
+            </div>
+            <div class="quiz-options">
+              <button class="quiz-option" data-value="opt-team" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>A Team — dynamic delegation by a leader</span>
+              </button>
+              <button class="quiz-option" data-value="opt-workflow" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>A Workflow — every run consults both experts in fixed order</span>
+              </button>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+
+          <div class="quiz-question-block"
+               data-correct="opt-roles"
+               data-explanation-right="Yes! Focused roles and adversarial perspectives — a bull arguing against a bear — surface blind spots one all-in-one agent would miss, and they're far easier to debug."
+               data-explanation-wrong="Not the strongest reason. A single giant agent isn't cheaper or simpler to trust — the real win of splitting up is focused, even opposing, roles that catch each other's blind spots.">
+            <div class="scenario-block">
+              <div class="scenario-context">
+                <span class="scenario-label">Scenario 3</span>
+                <p>A teammate says "just make one giant agent that does everything." What's the best reason to split into specialized roles instead?</p>
+              </div>
+            </div>
+            <div class="quiz-options">
+              <button class="quiz-option" data-value="opt-roles" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>Focused, even opposing roles (bull vs bear) reduce blind spots and are easier to debug</span>
+              </button>
+              <button class="quiz-option" data-value="opt-fast" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>Many agents always run faster than one</span>
+              </button>
+              <button class="quiz-option" data-value="opt-cheap" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>Multiple agents always cost less money</span>
+              </button>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+
+          <div class="quiz-question-block"
+               data-correct="opt-leader"
+               data-explanation-right="Correct. In a Team, the leader (its own model) reads the request, delegates to members, and synthesizes their answers into one reply."
+               data-explanation-wrong="Not quite. In a Team, the members don't vote or self-organize — a dedicated leader agent decides who to involve and merges the results.">
+            <div class="scenario-block">
+              <div class="scenario-context">
+                <span class="scenario-label">Scenario 4</span>
+                <p>In the bull/bear Team you watched, who decides which members to consult and produces the final recommendation?</p>
+              </div>
+            </div>
+            <div class="quiz-options">
+              <button class="quiz-option" data-value="opt-leader" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>The leader agent — it delegates, then synthesizes</span>
+              </button>
+              <button class="quiz-option" data-value="opt-vote" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>The members vote among themselves</span>
+              </button>
+              <button class="quiz-option" data-value="opt-user" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>The user manually picks each step</span>
+              </button>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+
+          <button class="quiz-check-btn" onclick="checkQuiz('quiz-module5')">Check Answers</button>
+          <button class="quiz-reset-btn" onclick="resetQuiz('quiz-module5')">Try Again</button>
+        </div>
+      </section>
+
+      <!-- ===================== SCREEN 8: WRAP / TEASE ===================== -->
+      <section class="screen animate-in">
+        <h2 class="screen-heading">From one brain to a whole organization</h2>
+        <p>You can now build a single agent, a jazz-band <strong>team</strong> that improvises, or an assembly-line
+          <span class="term" data-definition="A pipeline is a chain of steps where each one's output flows into the next — exactly what a Workflow builds.">pipeline</span>
+          that runs the same way every time.</p>
+
+        <div class="callout callout-info" style="margin-top: var(--space-8)">
+          <div class="callout-icon">🚀</div>
+          <div class="callout-content">
+            <strong class="callout-title">Next up: AgentOS — Going to Production</strong>
+            <p>Final question: how do you turn this from a script on your laptop into a real product other people can use — with a web UI, accounts, and an API? Meet AgentOS.</p>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+</section>
+<section class="module" id="module-6" style="background: var(--color-bg)">
+  <div class="module-content">
+    <header class="module-header animate-in">
+      <span class="module-number">06</span>
+      <h1 class="module-title">AgentOS — Going to Production</h1>
+      <p class="module-subtitle">The final layer: turning the agents you built into a real, always-on product anyone can use.</p>
+    </header>
+
+    <div class="module-body">
+
+      <!-- SCREEN 1: The hook -->
+      <section class="screen animate-in">
+        <h2 class="screen-heading">From your garage to the grid</h2>
+        <p>Everything so far ran with <code>print_response(...)</code> in a terminal — just for you. But the quickstart's <code>run.py</code> ends with one new call: <span class="term" data-definition="A method (an action) on the AgentOS object that starts the web server. Calling serve() is the moment your agents stop being a private script and become a live service.">serve(...)</span>.</p>
+        <p>That single line turns your agents into a real web product: a chat interface, dozens of <span class="term" data-definition="An API endpoint is a specific web address (URL) that other software can send requests to and get answers back. Think of it as one labeled outlet on a power strip — each endpoint does one job.">API endpoints</span>, saved history, tracing, and login — all at once. Here is the final layer.</p>
+
+        <div class="callout callout-info animate-in">
+          <div class="callout-icon">🔌</div>
+          <div class="callout-content">
+            <strong class="callout-title">The metaphor for this module: a home generator vs. the city power grid</strong>
+            <p>A script on your laptop is a generator in your garage — great for you, but nobody else can plug in, it shuts off when your laptop sleeps, and there is no meter or safety switch.</p>
+          </div>
+        </div>
+
+        <div class="icon-rows stagger-children" style="margin-top: var(--space-8)">
+          <div class="icon-row animate-in">
+            <div class="icon-circle" style="background: var(--color-text-muted)">🔋</div>
+            <div>
+              <strong>Generator in the garage = a script on your laptop</strong>
+              <p>Powers one house. Off when you sleep. No outlets for the neighbors, no meter, no fuse box.</p>
+            </div>
+          </div>
+          <div class="icon-row animate-in">
+            <div class="icon-circle" style="background: var(--color-info)">⚡</div>
+            <div>
+              <strong>The power grid = AgentOS</strong>
+              <p>Always on. Outlets anyone can plug into (the API), meters and logs (observability), and safety switches (auth). Your generator did not change — it just got wired into something real.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCREEN 2: Key insight + what serving gives you (Snippet B) -->
+      <section class="screen animate-in">
+        <h2 class="screen-heading">AgentOS is Agno's runtime</h2>
+        <p><span class="term" data-definition="The runtime is the live environment your code actually runs inside when real people use it — not your laptop, but a service that stays up and handles real traffic. 'In production' means 'in the runtime, serving real users.'">AgentOS</span> is the layer that <em>hosts</em> your agents. It wraps your <span class="term" data-definition="An agent is a single AI worker — a model plus instructions and tools that runs in a loop until the task is done. The star of Module 1.">agents</span>, <span class="term" data-definition="A team is a group of agents coordinated by a leader agent that delegates work. From Module 5.">teams</span>, and <span class="term" data-definition="A workflow is a fixed, step-by-step pipeline of agents — same path every time. Also from Module 5.">workflows</span> in a production <span class="term" data-definition="A web server is a program that listens for requests over the internet and sends back responses, 24/7. It is what lets software anywhere reach your agents.">web server</span> so they can be used by real users and other software — not just by you in a terminal.</p>
+
+        <p>Here is the value proposition, straight from the comment at the top of the real <code>run.py</code> file:</p>
+
+        <div class="pattern-cards stagger-children">
+          <div class="pattern-card animate-in" style="border-top: 3px solid var(--color-info)">
+            <div class="pattern-icon" style="background: var(--color-info)">💬</div>
+            <h4 class="pattern-title">Chat through a web UI</h4>
+            <p class="pattern-desc">Talk to your agents in a beautiful browser interface — no terminal, no code.</p>
+          </div>
+          <div class="pattern-card animate-in" style="border-top: 3px solid var(--color-actor-4)">
+            <div class="pattern-icon" style="background: var(--color-actor-4)">📜</div>
+            <h4 class="pattern-title">Explore session history</h4>
+            <p class="pattern-desc">Scroll back through every past conversation — the memory layer from Module 4, made visible.</p>
+          </div>
+          <div class="pattern-card animate-in" style="border-top: 3px solid var(--color-accent)">
+            <div class="pattern-icon" style="background: var(--color-accent)">🔍</div>
+            <h4 class="pattern-title">Monitor traces &amp; debug</h4>
+            <p class="pattern-desc">Watch exactly what the agent did, step by step, when something goes wrong.</p>
+          </div>
+          <div class="pattern-card animate-in" style="border-top: 3px solid var(--color-actor-5)">
+            <div class="pattern-icon" style="background: var(--color-actor-5)">🧠</div>
+            <h4 class="pattern-title">Manage knowledge &amp; memories</h4>
+            <p class="pattern-desc">Add, inspect, and update the knowledge bases and memories your agents rely on.</p>
+          </div>
+          <div class="pattern-card animate-in" style="border-top: 3px solid var(--color-actor-3)">
+            <div class="pattern-icon" style="background: var(--color-actor-3)">🔀</div>
+            <h4 class="pattern-title">Switch between agents, teams &amp; workflows</h4>
+            <p class="pattern-desc">One place to run everything you built across the whole course.</p>
+          </div>
+        </div>
+
+        <div class="callout callout-info animate-in">
+          <div class="callout-icon">🎁</div>
+          <div class="callout-content">
+            <strong class="callout-title">You don't build any of this</strong>
+            <p>AgentOS gives you the API, the UI, storage, tracing, and login for free — so you can keep your focus where it matters: the agent itself.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCREEN 3: Code <-> English (Snippet A) -->
+      <section class="screen animate-in">
+        <h2 class="screen-heading">The one call that ships it</h2>
+        <p>This is the bottom of <code>cookbook/00_quickstart/run.py</code>. Notice it does not <em>rewrite</em> your agents — it just hands them in and presses "on."</p>
+
+        <div class="translation-block animate-in">
+          <div class="translation-code">
+            <span class="translation-label">CODE</span>
+            <pre><code><span class="code-line"><span class="code-keyword">from</span> agno.os <span class="code-keyword">import</span> AgentOS</span>
+<span class="code-line"></span>
+<span class="code-line">agent_os = <span class="code-function">AgentOS</span>(</span>
+<span class="code-line">    <span class="code-property">id</span>=<span class="code-string">"Quick Start AgentOS"</span>,</span>
+<span class="code-line">    <span class="code-property">agents</span>=[</span>
+<span class="code-line">        agent_with_tools,</span>
+<span class="code-line">        agent_with_storage,</span>
+<span class="code-line">        agent_with_knowledge,</span>
+<span class="code-line">        ...</span>
+<span class="code-line">    ],</span>
+<span class="code-line">    <span class="code-property">teams</span>=[multi_agent_team],</span>
+<span class="code-line">    <span class="code-property">workflows</span>=[sequential_workflow],</span>
+<span class="code-line">    <span class="code-property">config</span>=config_path,</span>
+<span class="code-line">    <span class="code-property">tracing</span>=<span class="code-keyword">True</span>,</span>
+<span class="code-line">)</span>
+<span class="code-line">app = agent_os.<span class="code-function">get_app</span>()</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="code-keyword">if</span> __name__ == <span class="code-string">"__main__"</span>:</span>
+<span class="code-line">    agent_os.<span class="code-function">serve</span>(<span class="code-property">app</span>=<span class="code-string">"run:app"</span>, <span class="code-property">reload</span>=<span class="code-keyword">True</span>)</span></code></pre>
+          </div>
+          <div class="translation-english">
+            <span class="translation-label">PLAIN ENGLISH</span>
+            <div class="translation-lines">
+              <p class="tl">Bring in the AgentOS runtime — the thing that will host everything.</p>
+              <p class="tl">Create one AgentOS and give it a name, so you can recognize it later.</p>
+              <p class="tl">Hand it the agents you built in Modules 1–4 — it lists a few, and the <code>...</code> stands for the rest.</p>
+              <p class="tl">Hand it your team from Module 5 (a leader delegating to specialists).</p>
+              <p class="tl">Hand it your workflow from Module 5 (the fixed, step-by-step pipeline).</p>
+              <p class="tl">Point it at a config file for settings.</p>
+              <p class="tl"><code>tracing=True</code> flips on observability — now you can see every step in production.</p>
+              <p class="tl"><code>get_app()</code> assembles the actual web server out of all of that.</p>
+              <p class="tl">Finally, <code>serve(...)</code> starts the server. The lights come on; the outlets go live.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="callout callout-accent animate-in">
+          <div class="callout-icon">💡</div>
+          <div class="callout-content">
+            <strong class="callout-title">The lesson that outlasts Agno</strong>
+            <p>Production software is your logic PLUS a runtime. The boring layer — API, auth, logging, storage — is exactly what separates a demo from a product.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCREEN 4: Real facts -->
+      <section class="screen animate-in">
+        <h2 class="screen-heading">What you're getting, for real</h2>
+        <p>These are not marketing claims — they are true of the actual repo. AgentOS is built on <span class="term" data-definition="FastAPI is a popular, modern Python framework for building web servers and APIs quickly. AgentOS uses it under the hood so you don't have to wire up a server yourself.">FastAPI</span>, and the README says it exposes <strong>50+ endpoints</strong>.</p>
+
+        <div class="badge-list animate-in">
+          <div class="badge-item">
+            <code class="badge-code">Production API</code>
+            <span class="badge-desc">A <span class="term" data-definition="A REST API is a standard way for software to talk to other software over the web using plain web addresses and simple verbs (get, post). It is the universal 'plug shape' that lets any app connect to your agents.">REST API</span> with 50+ endpoints — so other apps and your own frontend can call your agents.</span>
+          </div>
+          <div class="badge-item">
+            <code class="badge-code">Your own database</code>
+            <span class="badge-desc">Sessions and data live in <em>your</em> database, in <em>your</em> cloud — you keep control of the data.</span>
+          </div>
+          <div class="badge-item">
+            <code class="badge-code">tracing=True</code>
+            <span class="badge-desc"><span class="term" data-definition="Observability means being able to see what your software is doing while it runs — its logs, metrics, and step-by-step traces. It is the meter and dashboard on the power grid.">Observability</span> via <span class="term" data-definition="OpenTelemetry is an open industry standard for collecting traces and metrics from software. Because AgentOS speaks it, you can plug your traces into common monitoring dashboards.">OpenTelemetry</span> <span class="term" data-definition="Tracing records each step of a single request — every tool call and model call — as a timeline, so when something breaks you can replay exactly what happened.">tracing</span>, so you can replay what an agent did.</span>
+          </div>
+          <div class="badge-item">
+            <code class="badge-code">JWT-based RBAC</code>
+            <span class="badge-desc"><span class="term" data-definition="RBAC (Role-Based Access Control) decides what each user is allowed to see or do based on their role — like an admin vs. a regular member. It is the keycard system for your building.">RBAC</span> with <span class="term" data-definition="A JWT (JSON Web Token) is a small signed pass a user carries to prove who they are on each request — like a wristband at an event that the bouncer checks every time.">JWT</span> for <span class="term" data-definition="Multi-tenant means one running system safely serves many separate customers or users, keeping each one's data walled off from the others — like apartments sharing one building's power but with separate locked doors.">multi-tenant</span> isolation: each user sees only their own data.</span>
+          </div>
+          <div class="badge-item">
+            <code class="badge-code">Human-in-the-loop</code>
+            <span class="badge-desc">Pause points where a person approves an action before the agent proceeds.</span>
+          </div>
+          <div class="badge-item">
+            <code class="badge-code">Slack / Telegram / Discord</code>
+            <span class="badge-desc">Ready-made interfaces, so users can reach the agent where they already are.</span>
+          </div>
+        </div>
+
+        <div class="callout callout-info animate-in">
+          <div class="callout-icon">🏠</div>
+          <div class="callout-content">
+            <strong class="callout-title">"Own your agent stack"</strong>
+            <p>The README's pitch in one line: run it in your own cloud, keep control of your data, and manage everything from one control plane. Your grid, your rules.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCREEN 5: THE CAPSTONE — interactive architecture diagram -->
+      <section class="screen animate-in">
+        <h2 class="screen-heading">The whole machine, in one picture</h2>
+        <p>This is everything you toured, on one diagram. The left is what <em>you</em> built; the middle is the runtime that hosts it; the right is the world that connects in. Click any piece to see what it does.</p>
+
+        <div class="arch-diagram animate-in">
+          <div class="arch-zone arch-zone-browser">
+            <h4 class="arch-zone-label">Your Agents <span style="font-weight:400;opacity:.7">(what you built)</span></h4>
+            <div class="arch-component" style="border-color: var(--color-actor-1)"
+                 data-desc="Module 1 & 2: a single AI worker — a model with instructions and tools — running in a loop until the task is done. The fundamental unit everything else is built from."
+                 onclick="showArchDesc(this)">
+              <div class="arch-icon">🤖</div>
+              <span>Agent</span>
+            </div>
+            <div class="arch-component" style="border-color: var(--color-actor-1)"
+                 data-desc="Module 5: a leader agent that delegates to specialist agents. Use a team when the path isn't fixed and the leader should decide who handles what."
+                 onclick="showArchDesc(this)">
+              <div class="arch-icon">👥</div>
+              <span>Team</span>
+            </div>
+            <div class="arch-component" style="border-color: var(--color-actor-1)"
+                 data-desc="Module 5: a fixed, step-by-step pipeline of agents — same route every time. Use a workflow when you want predictable, repeatable steps."
+                 onclick="showArchDesc(this)">
+              <div class="arch-icon">🔀</div>
+              <span>Workflow</span>
+            </div>
+          </div>
+
+          <div class="arch-zone arch-zone-external">
+            <h4 class="arch-zone-label">AgentOS Runtime <span style="font-weight:400;opacity:.7">(this module)</span></h4>
+            <div class="arch-component" style="border-color: var(--color-info)"
+                 data-desc="50+ web addresses other software can call to run your agents, fetch history, or stream answers. The outlets on the grid — built on FastAPI."
+                 onclick="showArchDesc(this)">
+              <div class="arch-icon">🔌</div>
+              <span>API endpoints</span>
+            </div>
+            <div class="arch-component" style="border-color: var(--color-info)"
+                 data-desc="A ready-made browser interface for chatting with your agents — no terminal needed. The front door for non-technical users."
+                 onclick="showArchDesc(this)">
+              <div class="arch-icon">💬</div>
+              <span>Web UI</span>
+            </div>
+            <div class="arch-component" style="border-color: var(--color-info)"
+                 data-desc="Login and permissions (JWT-based RBAC). Decides who can sign in and what each user is allowed to see — so users only ever touch their own data."
+                 onclick="showArchDesc(this)">
+              <div class="arch-icon">🔐</div>
+              <span>Auth / RBAC</span>
+            </div>
+            <div class="arch-component" style="border-color: var(--color-info)"
+                 data-desc="Observability via OpenTelemetry. Records every step of every run so that when something breaks, you can replay exactly what the agent did. Turned on with tracing=True."
+                 onclick="showArchDesc(this)">
+              <div class="arch-icon">🔍</div>
+              <span>Tracing</span>
+            </div>
+            <div class="arch-component" style="border-color: var(--color-info)"
+                 data-desc="Run agents on a schedule — e.g. a daily summary at 9am — without anyone clicking a button. The grid keeps working while you sleep."
+                 onclick="showArchDesc(this)">
+              <div class="arch-icon">⏰</div>
+              <span>Scheduling</span>
+            </div>
+            <div class="arch-component" style="border-color: var(--color-actor-4)"
+                 data-desc="Your own database stores sessions, memory, and knowledge from Module 4 — in your cloud, under your control. The persistent memory of the whole system."
+                 onclick="showArchDesc(this)">
+              <div class="arch-icon">🗄️</div>
+              <span>Database</span>
+            </div>
+          </div>
+
+          <div class="arch-zone arch-zone-external">
+            <h4 class="arch-zone-label">The Outside World</h4>
+            <div class="arch-component" style="border-color: var(--color-actor-5)"
+                 data-desc="Real people, reaching your agents through the Web UI in a browser — or through Slack, Telegram, Discord, and WhatsApp."
+                 onclick="showArchDesc(this)">
+              <div class="arch-icon">🧑‍💻</div>
+              <span>Users</span>
+            </div>
+            <div class="arch-component" style="border-color: var(--color-actor-5)"
+                 data-desc="Other programs — your company's app, a script, another service — calling the API endpoints directly. This is how your agent becomes a building block in bigger systems."
+                 onclick="showArchDesc(this)">
+              <div class="arch-icon">🧩</div>
+              <span>Other software</span>
+            </div>
+            <div class="arch-component" style="border-color: var(--color-actor-5)"
+                 data-desc="Your own cloud and database, where the whole thing runs and where all the data lives. You own the stack end to end."
+                 onclick="showArchDesc(this)">
+              <div class="arch-icon">☁️</div>
+              <span>Your cloud</span>
+            </div>
+          </div>
+
+          <div class="arch-description" id="arch-desc">Click any component to learn what it does — and which module you met it in.</div>
+        </div>
+      </section>
+
+      <!-- SCREEN 6: Quiz -->
+      <section class="screen animate-in">
+        <h2 class="screen-heading">Think it through</h2>
+        <p>No memorizing — these are real situations. Pick the layer that solves each one.</p>
+
+        <div class="quiz-container" id="quiz-module6">
+          <div class="quiz-question-block"
+               data-correct="opt-runtime"
+               data-explanation-right="Exactly. The agent logic is fine — what's missing is the runtime: an always-on server with an API and a UI so other people can reach it. That's AgentOS."
+               data-explanation-wrong="Think about what's actually broken. The agent works perfectly for you — the gap is that there's no always-on service with outlets for anyone else to plug into.">
+            <h3 class="quiz-question">Your agent works perfectly in your terminal, but your teammate can't use it. What's missing?</h3>
+            <div class="quiz-options">
+              <button class="quiz-option" data-value="opt-instructions" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>Better instructions for the agent</span>
+              </button>
+              <button class="quiz-option" data-value="opt-runtime" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>A runtime — an always-on server with an API and a web UI (AgentOS)</span>
+              </button>
+              <button class="quiz-option" data-value="opt-tools" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>More tools added to the agent</span>
+              </button>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+
+          <div class="quiz-question-block"
+               data-correct="opt-tracing"
+               data-explanation-right="Right. Tracing / observability records each step of a run, so you can replay exactly what the agent did. It's switched on with tracing=True."
+               data-explanation-wrong="Not quite. Login controls who gets in, and the database stores data — but to see the agent's step-by-step actions during a run, you need tracing.">
+            <h3 class="quiz-question">Something breaks in production and you need to see what the agent did, step by step. Which AgentOS feature?</h3>
+            <div class="quiz-options">
+              <button class="quiz-option" data-value="opt-auth" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>Auth / RBAC</span>
+              </button>
+              <button class="quiz-option" data-value="opt-tracing" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>Tracing / observability</span>
+              </button>
+              <button class="quiz-option" data-value="opt-db" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>The database</span>
+              </button>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+
+          <div class="quiz-question-block"
+               data-correct="opt-rbac"
+               data-explanation-right="Yes. RBAC with JWT gives each user multi-tenant isolation — everyone sees only their own data, even though they share one running system."
+               data-explanation-wrong="Close, but think about who-sees-what. Tracing helps you debug, and scheduling runs jobs on a timer — keeping each user's data private is the job of auth / RBAC.">
+            <h3 class="quiz-question">You need different users to see only their own data. Which feature handles that?</h3>
+            <div class="quiz-options">
+              <button class="quiz-option" data-value="opt-scheduling" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>Scheduling</span>
+              </button>
+              <button class="quiz-option" data-value="opt-tracing2" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>Tracing</span>
+              </button>
+              <button class="quiz-option" data-value="opt-rbac" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>Auth / RBAC (multi-tenant isolation)</span>
+              </button>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+
+          <div class="quiz-question-block"
+               data-correct="opt-logic"
+               data-explanation-right="Spot on. A made-up answer instead of live data is an agent-logic problem — the loop, tools, and instructions from Modules 2–3. AgentOS hosts the agent; it doesn't decide what the agent says. (Tracing would help you SEE that the tool was never called.)"
+               data-explanation-wrong="Step back to the layers. AgentOS is the runtime — it serves the agent but never changes its answers. A fabricated answer means the agent didn't use its tools: that's agent logic from Modules 2–3.">
+            <h3 class="quiz-question">A user says the agent gave a made-up answer instead of using live data. Is this an agent-logic problem or a runtime problem?</h3>
+            <div class="quiz-options">
+              <button class="quiz-option" data-value="opt-runtime2" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>Runtime — AgentOS is misconfigured</span>
+              </button>
+              <button class="quiz-option" data-value="opt-logic" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>Agent logic — the loop, tools, and instructions (Modules 2–3)</span>
+              </button>
+              <button class="quiz-option" data-value="opt-db2" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>The database is empty</span>
+              </button>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+
+          <button class="quiz-check-btn" onclick="checkQuiz('quiz-module6')">Check Answers</button>
+          <button class="quiz-reset-btn" onclick="resetQuiz('quiz-module6')">Try Again</button>
+        </div>
+      </section>
+
+      <!-- SCREEN 7: Course wrap-up -->
+      <section class="screen animate-in">
+        <h2 class="screen-heading">You've seen the whole machine</h2>
+        <p>Six modules ago, an AI agent was a black box. Now you can name every layer and say what it's for. Here's the journey you just made.</p>
+
+        <div class="step-cards stagger-children">
+          <div class="step-card animate-in">
+            <div class="step-num">1</div>
+            <div class="step-body">
+              <strong>The Agent</strong>
+              <p>A model plus instructions and tools — one AI worker that can actually do things, not just chat.</p>
+            </div>
+          </div>
+          <div class="step-card animate-in">
+            <div class="step-num">2</div>
+            <div class="step-body">
+              <strong>The Loop</strong>
+              <p>How an agent thinks, calls a tool, reads the result, and repeats — until the job is done.</p>
+            </div>
+          </div>
+          <div class="step-card animate-in">
+            <div class="step-num">3</div>
+            <div class="step-body">
+              <strong>The Cast</strong>
+              <p>Models, tools, and instructions — the parts you swap and tune to change what the agent can do.</p>
+            </div>
+          </div>
+          <div class="step-card animate-in">
+            <div class="step-num">4</div>
+            <div class="step-body">
+              <strong>Memory &amp; Knowledge</strong>
+              <p>How agents remember past conversations and look things up — so they stay grounded in real facts.</p>
+            </div>
+          </div>
+          <div class="step-card animate-in">
+            <div class="step-num">5</div>
+            <div class="step-body">
+              <strong>Teams &amp; Workflows</strong>
+              <p>Many agents working together — a leader delegating, or a fixed pipeline of steps.</p>
+            </div>
+          </div>
+          <div class="step-card animate-in">
+            <div class="step-num">6</div>
+            <div class="step-body">
+              <strong>AgentOS</strong>
+              <p>The runtime that hosts all of the above and turns it into a real, always-on product.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="callout callout-accent animate-in">
+          <div class="callout-icon">🎓</div>
+          <div class="callout-content">
+            <strong class="callout-title">Here's what changed</strong>
+            <p>You can now steer an AI builder through all six layers — and ask the right question at each one: Is this the agent's logic, its memory, its tools, the team setup, or the runtime? That's the difference between hoping it works and knowing where to look. Go build something.</p>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+</section>
+  </main>
+
+</body>
+</html>

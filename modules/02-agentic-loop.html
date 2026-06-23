@@ -1,0 +1,341 @@
+<section class="module" id="module-2" style="background: var(--color-bg)">
+  <div class="module-content">
+    <header class="module-header animate-in">
+      <span class="module-number">02</span>
+      <h1 class="module-title">The Agentic Loop</h1>
+      <p class="module-subtitle">The single most important idea in agents: think, act, observe, repeat.</p>
+    </header>
+
+    <div class="module-body">
+
+      <!-- SCREEN 1: Hook -->
+      <section class="screen animate-in">
+        <h2 class="screen-heading">A detective doesn't solve the case in one thought</h2>
+        <p>In module 1 you saw the
+          <span class="term" data-definition="A model is the AI brain — the thing trained on huge amounts of text that can read your question and produce an answer. On its own, it can only output text; it can't look anything up.">model</span>
+          pause mid-answer to fetch stock data. It didn't do that once — it can do it over and over, in a loop, until it has everything it needs.</p>
+        <p>Think of a detective working a case. They form a theory, go gather a clue, come back, rethink, gather another clue, and only declare the answer when they have enough.</p>
+
+        <div class="step-cards stagger-children">
+          <div class="step-card animate-in">
+            <div class="step-num">1</div>
+            <div class="step-body">
+              <strong>Form a theory</strong>
+              <p>The detective looks at what they know and decides what to check next.</p>
+            </div>
+          </div>
+          <div class="step-card animate-in">
+            <div class="step-num">2</div>
+            <div class="step-body">
+              <strong>Go gather a clue</strong>
+              <p>Interview a witness, pull a record — take one concrete action.</p>
+            </div>
+          </div>
+          <div class="step-card animate-in">
+            <div class="step-num">3</div>
+            <div class="step-body">
+              <strong>Come back and rethink</strong>
+              <p>The new clue changes the picture. Repeat until the case is solved.</p>
+            </div>
+          </div>
+        </div>
+
+        <p>The
+          <span class="term" data-definition="The agentic loop is the cycle an agent runs: the model thinks, asks to take an action (like calling a tool), sees the result, then thinks again — repeating until it has a final answer. This loop is what turns a text generator into an agent.">agentic loop</span>
+          is exactly this: think &rarr; act &rarr; observe &rarr; think again &rarr; ... &rarr; answer.</p>
+      </section>
+
+      <!-- SCREEN 2: Key insight + flow -->
+      <section class="screen animate-in">
+        <h2 class="screen-heading">The model proposes; the loop disposes</h2>
+        <p>A model on its own can only produce text. What makes it an
+          <span class="term" data-definition="An agent is a model wrapped in a loop that lets it take real actions — call tools, read results, and keep going until the job is done. The loop is the difference between a chatbot and an agent.">agent</span>
+          is the loop wrapped around it: the model can ask to run a
+          <span class="term" data-definition="A tool is a real function the agent can run to do something in the outside world — fetch live data, search the web, send an email. The model can't run it directly; it asks, and the framework runs it.">tool</span>,
+          Agno runs it, feeds the result back, and asks the model again — repeating until the model says &ldquo;I'm done.&rdquo;</p>
+
+        <div class="flow-steps">
+          <div class="flow-step">
+            <div class="flow-step-num">1</div>
+            <p>Model reads the question + the tools it's allowed to use</p>
+          </div>
+          <div class="flow-arrow">&rarr;</div>
+          <div class="flow-step">
+            <div class="flow-step-num">2</div>
+            <p>Model replies with either an answer OR a tool request</p>
+          </div>
+          <div class="flow-arrow">&rarr;</div>
+          <div class="flow-step">
+            <div class="flow-step-num">3</div>
+            <p>If tool request &rarr; Agno runs the tool, adds the result to the conversation</p>
+          </div>
+          <div class="flow-arrow">&rarr;</div>
+          <div class="flow-step">
+            <div class="flow-step-num">4</div>
+            <p>Loop back to step 1 with the new info</p>
+          </div>
+        </div>
+
+        <div class="callout callout-accent">
+          <div class="callout-icon">&#128161;</div>
+          <div class="callout-content">
+            <strong class="callout-title">The model proposes, the loop disposes</strong>
+            <p>The model can only <em>ask</em> to use a tool — it can't run anything itself. Agno is what actually runs the tool and decides when to stop. The model drives; Agno keeps handing it what it asked for.</p>
+          </div>
+        </div>
+
+        <p>The loop exits the moment the model returns a plain answer with no more tool requests.
+          <span class="term" data-definition="An exit condition is the rule that tells a loop when to stop. Here, the loop stops as soon as the model replies with a plain answer instead of another tool request.">Exit condition</span>
+          met.</p>
+      </section>
+
+      <!-- SCREEN 3: Group chat animation -->
+      <section class="screen animate-in">
+        <h2 class="screen-heading">Watch one loop play out</h2>
+        <p>Here's a single run, message by message. Three characters: the
+          <span class="term" data-definition="The Agent is the coordinator — it holds the question, the instructions, and the list of available tools, and runs the loop that keeps the model fed.">Agent</span>
+          (A), the Model (M), and a Tool (T). Press <strong>Next Message</strong> to step through it.</p>
+
+        <div class="chat-window" id="chat-loop">
+          <div class="chat-messages">
+
+            <div class="chat-message" data-msg="0" data-sender="actor-1" style="display:none">
+              <div class="chat-avatar" style="background: var(--color-actor-1)">A</div>
+              <div class="chat-bubble">
+                <span class="chat-sender" style="color: var(--color-actor-1)">Agent</span>
+                <p>Question from the user: What is NVIDIA's P/E ratio right now? Here are the tools you can use.</p>
+              </div>
+            </div>
+
+            <div class="chat-message" data-msg="1" data-sender="actor-2" style="display:none">
+              <div class="chat-avatar" style="background: var(--color-actor-2)">M</div>
+              <div class="chat-bubble">
+                <span class="chat-sender" style="color: var(--color-actor-2)">Model</span>
+                <p>I don't have live prices. I'll call get_stock_data for NVDA.</p>
+              </div>
+            </div>
+
+            <div class="chat-message" data-msg="2" data-sender="actor-3" style="display:none">
+              <div class="chat-avatar" style="background: var(--color-actor-3)">T</div>
+              <div class="chat-bubble">
+                <span class="chat-sender" style="color: var(--color-actor-3)">Tool</span>
+                <p>get_stock_data(NVDA) &rarr; price 920.50, P/E 68.3, market cap 2.3T</p>
+              </div>
+            </div>
+
+            <div class="chat-message" data-msg="3" data-sender="actor-2" style="display:none">
+              <div class="chat-avatar" style="background: var(--color-actor-2)">M</div>
+              <div class="chat-bubble">
+                <span class="chat-sender" style="color: var(--color-actor-2)">Model</span>
+                <p>Great, now I have real numbers. NVIDIA's P/E is 68.3 — high, signalling strong growth expectations.</p>
+              </div>
+            </div>
+
+            <div class="chat-message" data-msg="4" data-sender="actor-1" style="display:none">
+              <div class="chat-avatar" style="background: var(--color-actor-1)">A</div>
+              <div class="chat-bubble">
+                <span class="chat-sender" style="color: var(--color-actor-1)">Agent</span>
+                <p>The model returned a plain answer, no more tool requests. Loop done — sending to the user.</p>
+              </div>
+            </div>
+
+          </div>
+
+          <div class="chat-typing" id="chat-loop-typing" style="display:none">
+            <div class="chat-avatar" id="chat-loop-typing-avatar">?</div>
+            <div class="chat-typing-dots">
+              <span class="typing-dot"></span>
+              <span class="typing-dot"></span>
+              <span class="typing-dot"></span>
+            </div>
+          </div>
+
+          <div class="chat-controls">
+            <button class="btn chat-next-btn">Next Message</button>
+            <button class="btn chat-all-btn">Play All</button>
+            <button class="btn chat-reset-btn">Replay</button>
+            <span class="chat-progress"></span>
+          </div>
+        </div>
+
+        <p>Notice the shape: the model asked once (message 1), saw the
+          <span class="term" data-definition="A function call (also called a tool call) is the model's request to run a specific tool with specific inputs — like asking 'run get_stock_data for NVDA.' The framework carries it out and returns the result.">function call</span>
+          result (message 2), then answered (message 3). That was one trip around the loop. Some questions need several.</p>
+      </section>
+
+      <!-- SCREEN 4: Code <-> English translation -->
+      <section class="screen animate-in">
+        <h2 class="screen-heading">The real checklist Agno runs every time</h2>
+        <p>Every agent run follows a numbered checklist, written right into the code as a
+          <span class="term" data-definition="A docstring is a block of text inside the code that documents what a piece of code does. It's written for humans, not the computer — like a note left for the next person to read the file.">docstring</span>
+          (a human-readable note in the file <code>libs/agno/agno/agent/_run.py</code>). The whole loop hides inside one innocent parenthetical on step 9.</p>
+
+        <div class="translation-block animate-in">
+          <div class="translation-code">
+            <span class="translation-label">CODE</span>
+            <pre><code><span class="code-line"><span class="code-comment">"""Run the Agent and return the RunOutput.</span></span>
+<span class="code-line"></span>
+<span class="code-line"><span class="code-comment">Steps:</span></span>
+<span class="code-line"><span class="code-comment">1. Read or create session</span></span>
+<span class="code-line"><span class="code-comment">2. Update metadata and session state</span></span>
+<span class="code-line"><span class="code-comment">3. Resolve dependencies</span></span>
+<span class="code-line"><span class="code-comment">4. Execute pre-hooks</span></span>
+<span class="code-line"><span class="code-comment">5. Determine tools for model</span></span>
+<span class="code-line"><span class="code-comment">6. Prepare run messages</span></span>
+<span class="code-line"><span class="code-comment">7. Start memory creation in background thread</span></span>
+<span class="code-line"><span class="code-comment">8. Reason about the task if reasoning is enabled</span></span>
+<span class="code-line"><span class="code-comment">9. Generate a response from the Model (includes running function calls)</span></span>
+<span class="code-line"><span class="code-comment">10. Update the RunOutput with the model response</span></span>
+<span class="code-line"><span class="code-comment">...</span></span>
+<span class="code-line"><span class="code-comment">"""</span></span></code></pre>
+          </div>
+          <div class="translation-english">
+            <span class="translation-label">PLAIN ENGLISH</span>
+            <div class="translation-lines">
+              <p class="tl"><strong>Steps 1-2:</strong> Find this conversation (or start a new one) and load what we already know about it.</p>
+              <p class="tl"><strong>Step 3:</strong> Gather any extra info the agent was told to plug in.</p>
+              <p class="tl"><strong>Step 4:</strong> Run any
+                <span class="term" data-definition="A hook is a spot where you can plug in your own code to run automatically at a certain moment — here, just before the agent starts. Like a checkpoint that lets you check or change things in flight.">hooks</span>
+                set to run before the agent starts.</p>
+              <p class="tl"><strong>Step 5:</strong> Decide which tools the model is allowed to use this run.</p>
+              <p class="tl"><strong>Step 6:</strong> Assemble the
+                <span class="term" data-definition="Context (or conversation history) is everything the model can currently see: the question, earlier messages, and any tool results so far. The model only knows what's in the context right now.">conversation history</span>
+                to hand the model.</p>
+              <p class="tl"><strong>Step 7:</strong> In the background, start saving things worth remembering later.</p>
+              <p class="tl"><strong>Step 8:</strong> If
+                <span class="term" data-definition="Reasoning is an optional mode where the model works through a problem step by step before answering, instead of replying instantly. It often produces better answers on hard questions.">reasoning</span>
+                is on, let the model think the problem through first.</p>
+              <p class="tl"><strong>Step 9 &mdash; the whole loop:</strong> Run the model AND run any tools it asks for — possibly several rounds — until it returns a plain answer.</p>
+              <p class="tl"><strong>Step 10:</strong> Save the final answer to send back.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="callout callout-warning">
+          <div class="callout-icon">&#9888;&#65039;</div>
+          <div class="callout-content">
+            <strong class="callout-title">A common failure: the model never calls the tool</strong>
+            <p>If a tool's description is vague, the model won't realize it should call it — so it guesses, and
+              <span class="term" data-definition="To hallucinate is when a model confidently makes up an answer that sounds right but isn't grounded in real data. It happens when the model answers from memory instead of calling a tool to check.">hallucinates</span>
+              an answer instead of looking it up. Clear tool descriptions are how you keep the loop honest.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCREEN 5: Quiz -->
+      <section class="screen animate-in">
+        <h2 class="screen-heading">Debug the loop</h2>
+        <p>You don't need to memorize anything — just reason about which part of the loop broke in each scenario.</p>
+
+        <div class="quiz-container" id="quiz-module2">
+
+          <div class="quiz-question-block"
+               data-correct="opt-choose"
+               data-explanation-right="Exactly — step 9 is where the model decides whether to call a tool. If it answered from memory, it never *chose* to call the weather tool. The usual culprits: weak instructions or a tool whose description is too vague for the model to recognize it's the right one."
+               data-explanation-wrong="Not quite. The tool never ran at all here — so nothing downstream could have failed. Think about the moment the model *decides* whether to call a tool. If it answered from memory, that decision step is where things went wrong.">
+            <h3 class="quiz-question">An agent answers a &ldquo;what's the weather&rdquo; question with made-up data instead of calling the weather tool. Which part of the loop most likely failed?</h3>
+            <div class="quiz-options">
+              <button class="quiz-option" data-value="opt-choose" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>The model never <em>chose</em> to call the tool — so it guessed instead</span>
+              </button>
+              <button class="quiz-option" data-value="opt-run" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>Agno ran the tool but lost the result before feeding it back</span>
+              </button>
+              <button class="quiz-option" data-value="opt-exit" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>The loop's exit condition fired too early</span>
+              </button>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+
+          <div class="quiz-question-block"
+               data-correct="opt-noexit"
+               data-explanation-right="Right. The model keeps re-entering step 9 because it never decides it has enough — so it requests the same tool again and again. The exit condition (a plain answer, no tool request) is never met, and the loop runs forever."
+               data-explanation-wrong="Not quite. A forever-loop means the model keeps *requesting* tools — the loop never reaches its exit. Think about what has to happen for the loop to stop, and what's preventing it here.">
+            <h3 class="quiz-question">An agent runs forever, calling the same tool again and again. In loop terms, what's happening?</h3>
+            <div class="quiz-options">
+              <button class="quiz-option" data-value="opt-noexit" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>The model never decides it has enough, so the exit condition is never met</span>
+              </button>
+              <button class="quiz-option" data-value="opt-tooslow" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>The tool is running too slowly for the model to keep up</span>
+              </button>
+              <button class="quiz-option" data-value="opt-nocontext" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>The model forgot the original question</span>
+              </button>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+
+          <div class="quiz-question-block"
+               data-correct="opt-order2"
+               data-explanation-right="That's the loop exactly: the model requests a tool, Agno runs it, Agno feeds the result back, and only then does the model answer. The result has to come back before the model can use it."
+               data-explanation-wrong="Not quite. The model can't answer until it has seen the tool's result — so the answer comes last. Trace it: who asks, who runs, who reports back, who concludes?">
+            <h3 class="quiz-question">Put these in the order they happen in one trip around the loop: (a) model answers, (b) model requests a tool, (c) Agno runs the tool, (d) Agno feeds the result back.</h3>
+            <div class="quiz-options">
+              <button class="quiz-option" data-value="opt-order2" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>b &rarr; c &rarr; d &rarr; a</span>
+              </button>
+              <button class="quiz-option" data-value="opt-order1" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>a &rarr; b &rarr; c &rarr; d</span>
+              </button>
+              <button class="quiz-option" data-value="opt-order3" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>b &rarr; d &rarr; c &rarr; a</span>
+              </button>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+
+          <div class="quiz-question-block"
+               data-correct="opt-textonly"
+               data-explanation-right="Exactly. A raw model only outputs text — it has no way to reach the outside world. The loop plus tools are what connect it to live data; without them, it can only answer from what it was trained on."
+               data-explanation-wrong="Not quite. The issue isn't speed or training freshness — it's that a raw model can only produce text. It physically can't reach out and fetch anything; the loop and tools are what give it hands.">
+            <h3 class="quiz-question">Why can't a raw language model &ldquo;check live data&rdquo; all by itself?</h3>
+            <div class="quiz-options">
+              <button class="quiz-option" data-value="opt-textonly" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>It can only output text — the loop and tools are what connect it to the outside world</span>
+              </button>
+              <button class="quiz-option" data-value="opt-slow" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>It's too slow to fetch data in real time</span>
+              </button>
+              <button class="quiz-option" data-value="opt-old" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>Its training data is always a few days out of date</span>
+              </button>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+
+          <button class="quiz-check-btn" onclick="checkQuiz('quiz-module2')">Check Answers</button>
+          <button class="quiz-reset-btn" onclick="resetQuiz('quiz-module2')">Try Again</button>
+        </div>
+      </section>
+
+      <!-- SCREEN 6: Recap + tease -->
+      <section class="screen animate-in">
+        <h2 class="screen-heading">You've met the loop</h2>
+        <p>You now have THE mental model for debugging agents. When one &ldquo;gets stuck,&rdquo; &ldquo;loops forever,&rdquo; &ldquo;never calls the tool,&rdquo; or &ldquo;makes up an answer,&rdquo; you can point to exactly which part of the loop broke — and say it precisely to an AI assistant.</p>
+
+        <div class="callout callout-info">
+          <div class="callout-icon">&#128073;</div>
+          <div class="callout-content">
+            <strong class="callout-title">Next: The Cast — Agent, Model, Tools</strong>
+            <p>You've met the loop. Next, meet the three characters running inside it — including the clever trick that lets one Agent talk to 30+ different AI brands through a single interface, and how any plain Python function becomes a tool.</p>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+</section>

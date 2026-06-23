@@ -1,0 +1,425 @@
+<section class="module" id="module-5" style="background: var(--color-bg-warm)">
+  <div class="module-content">
+    <header class="module-header animate-in">
+      <span class="module-number">05</span>
+      <h1 class="module-title">Teams &amp; Workflows</h1>
+      <p class="module-subtitle">When one agent isn't enough: letting many agents improvise together, or marching them through fixed steps.</p>
+    </header>
+
+    <div class="module-body">
+
+      <!-- ===================== SCREEN 1: HOOK ===================== -->
+      <section class="screen animate-in">
+        <h2 class="screen-heading">One opinion isn't a desk</h2>
+        <p>You asked a single finance
+          <span class="term" data-definition="An agent is an AI model wrapped with instructions, tools, and memory so it can actually do tasks for you — not just chat. You met agents back in module 1.">agent</span>
+          for a stock opinion and it gave you one view. But a real investment desk has a bull, a bear, and a lead analyst who weighs both.</p>
+        <p>Agno lets you build exactly that — and choose between letting the analysts <strong>improvise</strong> or marching them through <strong>fixed steps</strong>.</p>
+
+        <div class="callout callout-info" style="margin-top: var(--space-8)">
+          <div class="callout-icon">🧠</div>
+          <div class="callout-content">
+            <strong class="callout-title">Picking up from Module 4</strong>
+            <p>You just learned each agent can <em>remember</em> things and <em>look things up</em>. Hold onto that — every analyst on the desk you're about to build can have its own memory, database, and tools.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== SCREEN 2: TWO METAPHORS ===================== -->
+      <section class="screen animate-in">
+        <h2 class="screen-heading">Two ways to organize people who work together</h2>
+        <p>When a job is too big for one agent, Agno gives you two coordination patterns. They're as different as a jazz band and a factory floor.</p>
+
+        <div class="pattern-cards" style="margin-top: var(--space-8)">
+          <div class="pattern-card" style="border-top: 3px solid var(--color-actor-5)">
+            <div class="pattern-icon" style="background: var(--color-actor-5)">🎷</div>
+            <h4 class="pattern-title">Team = Jazz Band</h4>
+            <p class="pattern-desc">A leader counts everyone in, but the players improvise and respond to each other in the moment. The exact order isn't scripted — it's <strong>flexible coordination</strong>.</p>
+          </div>
+          <div class="pattern-card" style="border-top: 3px solid var(--color-actor-2)">
+            <div class="pattern-icon" style="background: var(--color-actor-2)">🏭</div>
+            <h4 class="pattern-title">Workflow = Assembly Line</h4>
+            <p class="pattern-desc">Fixed stations, fixed order. Each station hands its output to the next. Predictable every single time — it's <strong>deterministic control</strong>.</p>
+          </div>
+        </div>
+
+        <div class="callout callout-accent" style="margin-top: var(--space-10)">
+          <div class="callout-icon">💡</div>
+          <div class="callout-content">
+            <strong class="callout-title">The framework says it best</strong>
+            <p>Straight from Agno's own code comments: a
+              <span class="term" data-definition="A team is a group of agents led by one leader agent that decides, on the fly, which members to consult and then blends their answers together.">Team</span>
+              lets agents collaborate <em>dynamically</em>, while a
+              <span class="term" data-definition="A workflow runs agents through explicit, ordered steps that you define in advance — so the path and data flow are the same every run.">Workflow</span>
+              gives you <em>explicit control over execution order and data flow</em>.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== SCREEN 3: TEAM CODE (Snippet A) ===================== -->
+      <section class="screen animate-in">
+        <h2 class="screen-heading">Building a team of specialists</h2>
+        <p>Each band member is just a normal agent with a
+          <span class="term" data-definition="A role is a short job description you give an agent — like 'make the case FOR a stock.' It tells the leader what that member is good at.">role</span>.
+          The team itself gets its own brain (the leader) and a list of members to call on.</p>
+
+        <div class="translation-block animate-in">
+          <div class="translation-code">
+            <span class="translation-label">CODE</span>
+<pre><code><span class="code-line">bull_agent = <span class="code-function">Agent</span>(</span>
+<span class="code-line">    <span class="code-property">name</span>=<span class="code-string">"Bull Analyst"</span>,</span>
+<span class="code-line">    <span class="code-property">role</span>=<span class="code-string">"Make the investment case FOR a stock"</span>,</span>
+<span class="code-line">    <span class="code-property">model</span>=<span class="code-function">Gemini</span>(<span class="code-property">id</span>=<span class="code-string">"gemini-3.5-flash"</span>),</span>
+<span class="code-line">    <span class="code-property">tools</span>=[<span class="code-function">YFinanceTools</span>(<span class="code-property">all</span>=<span class="code-keyword">True</span>)],</span>
+<span class="code-line">    <span class="code-property">db</span>=team_db,</span>
+<span class="code-line">    <span class="code-property">instructions</span>=<span class="code-string">"..."</span>,</span>
+<span class="code-line">)</span>
+<span class="code-line"></span>
+<span class="code-line">multi_agent_team = <span class="code-function">Team</span>(</span>
+<span class="code-line">    <span class="code-property">name</span>=<span class="code-string">"Multi-Agent Team"</span>,</span>
+<span class="code-line">    <span class="code-property">model</span>=<span class="code-function">Gemini</span>(<span class="code-property">id</span>=<span class="code-string">"gemini-3.5-flash"</span>),</span>
+<span class="code-line">    <span class="code-property">members</span>=[bull_agent, bear_agent],</span>
+<span class="code-line">    <span class="code-property">instructions</span>=<span class="code-string">"..."</span>,</span>
+<span class="code-line">    <span class="code-property">show_members_responses</span>=<span class="code-keyword">True</span>,</span>
+<span class="code-line">)</span></code></pre>
+          </div>
+          <div class="translation-english">
+            <span class="translation-label">PLAIN ENGLISH</span>
+            <div class="translation-lines">
+              <p class="tl">Start building one team member — the optimistic "Bull" analyst.</p>
+              <p class="tl">Give it a name so we can recognize it.</p>
+              <p class="tl">The <strong>role</strong> is its specialty: argue FOR the stock.</p>
+              <p class="tl">It gets its own AI brain (a Gemini model).</p>
+              <p class="tl">It gets its own tools — here, a tool for pulling live finance data.</p>
+              <p class="tl">It gets its own database to remember things (hello, module 4).</p>
+              <p class="tl">Detailed instructions — long in real life, shortened here.</p>
+              <p class="tl">That's one specialist done. (The "Bear" is built the same way.)</p>
+              <p class="tl">Now assemble the actual <strong>team</strong>.</p>
+              <p class="tl">Give the team a name too.</p>
+              <p class="tl">The team has its <em>own</em> brain — this is the leader who runs the show.</p>
+              <p class="tl">Hand the leader its roster: the bull and the bear.</p>
+              <p class="tl">Tell the leader how to coordinate them.</p>
+              <p class="tl">Show each member's answer, not just the leader's summary.</p>
+              <p class="tl">Done — a leader plus two specialists, ready to deliberate.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="callout callout-info" style="margin-top: var(--space-8)">
+          <div class="callout-icon">✅</div>
+          <div class="callout-content">
+            <strong class="callout-title">Team members are just Agents</strong>
+            <p>Everything you learned in modules 1–4 — models, tools, memory, knowledge — still applies to each one. A team is agents all the way down.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== SCREEN 4: GROUP CHAT (hero) ===================== -->
+      <section class="screen animate-in">
+        <h2 class="screen-heading">Watch the band play</h2>
+        <p>Here's the team in action. Notice nobody hard-coded "ask the bull, then the bear." The
+          <span class="term" data-definition="The leader (or orchestrator) is the agent in charge of a team. It reads the request and decides which members to involve and in what order.">leader</span>
+          read the question and <em>chose</em> to consult both — that's
+          <span class="term" data-definition="Delegation is when the leader hands part of a task to a member agent that specializes in it, then takes the answer back. It's the leader saying 'you handle this part.'">delegation</span>
+          in action.</p>
+
+        <div class="chat-window" id="chat-team">
+          <div class="chat-messages">
+            <div class="chat-message" data-msg="0" data-sender="actor-1" style="display:none">
+              <div class="chat-avatar" style="background: var(--color-actor-1)">L</div>
+              <div class="chat-bubble">
+                <span class="chat-sender" style="color: var(--color-actor-1)">Lead Analyst</span>
+                <p>Question from the user: should we invest in NVIDIA? Bull and Bear, make your cases.</p>
+              </div>
+            </div>
+            <div class="chat-message" data-msg="1" data-sender="actor-5" style="display:none">
+              <div class="chat-avatar" style="background: var(--color-actor-5)">📈</div>
+              <div class="chat-bubble">
+                <span class="chat-sender" style="color: var(--color-actor-5)">Bull Analyst</span>
+                <p>Strong case FOR: data-center demand is exploding, margins are huge, P/E of 68 is justified by growth.</p>
+              </div>
+            </div>
+            <div class="chat-message" data-msg="2" data-sender="actor-3" style="display:none">
+              <div class="chat-avatar" style="background: var(--color-actor-3)">📉</div>
+              <div class="chat-bubble">
+                <span class="chat-sender" style="color: var(--color-actor-3)">Bear Analyst</span>
+                <p>Case AGAINST: that same 68 P/E is priced for perfection — any slowdown and it falls hard. Competition is rising.</p>
+              </div>
+            </div>
+            <div class="chat-message" data-msg="3" data-sender="actor-1" style="display:none">
+              <div class="chat-avatar" style="background: var(--color-actor-1)">L</div>
+              <div class="chat-bubble">
+                <span class="chat-sender" style="color: var(--color-actor-1)">Lead Analyst</span>
+                <p>Both make fair points. Synthesis: high-conviction growth bet with real valuation risk. Recommendation: moderate buy, size the position carefully.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="chat-typing" id="chat-team-typing" style="display:none">
+            <div class="chat-avatar" id="chat-team-typing-avatar">?</div>
+            <div class="chat-typing-dots">
+              <span class="typing-dot"></span>
+              <span class="typing-dot"></span>
+              <span class="typing-dot"></span>
+            </div>
+          </div>
+
+          <div class="chat-controls">
+            <button class="btn chat-next-btn">Next Message</button>
+            <button class="btn chat-all-btn">Play All</button>
+            <button class="btn chat-reset-btn">Replay</button>
+            <span class="chat-progress"></span>
+          </div>
+        </div>
+
+        <p style="margin-top: var(--space-6)">That final turn is the leader's superpower: it doesn't just collect answers, it
+          <span class="term" data-definition="To synthesize means to combine several inputs into one coherent answer — the leader weighs the bull and bear cases and produces a single recommendation.">synthesizes</span>
+          them into one recommendation. This whole pattern of a leader directing members is called
+          <span class="term" data-definition="Orchestration is the coordination of multiple agents toward one goal — like a conductor directing musicians so the result is one piece of music, not noise.">orchestration</span>.</p>
+      </section>
+
+      <!-- ===================== SCREEN 5: WORKFLOW CODE (Snippet B) ===================== -->
+      <section class="screen animate-in">
+        <h2 class="screen-heading">When you need the same path every time</h2>
+        <p>Sometimes you don't want improvisation — you want a pipeline that runs identically, run after run. That's a workflow, built from ordered
+          <span class="term" data-definition="A step wraps a single agent with a specific job and description. Steps are the stations on a workflow's assembly line.">steps</span>.</p>
+
+        <div class="translation-block animate-in">
+          <div class="translation-code">
+            <span class="translation-label">CODE</span>
+<pre><code><span class="code-line"><span class="code-keyword">from</span> agno.workflow <span class="code-keyword">import</span> Step, Workflow</span>
+<span class="code-line"></span>
+<span class="code-line">data_step = <span class="code-function">Step</span>(</span>
+<span class="code-line">    <span class="code-property">name</span>=<span class="code-string">"Data Gathering"</span>,</span>
+<span class="code-line">    <span class="code-property">agent</span>=data_agent,</span>
+<span class="code-line">    <span class="code-property">description</span>=<span class="code-string">"Fetch comprehensive market data for the stock"</span>,</span>
+<span class="code-line">)</span></code></pre>
+          </div>
+          <div class="translation-english">
+            <span class="translation-label">PLAIN ENGLISH</span>
+            <div class="translation-lines">
+              <p class="tl">Bring in Agno's <strong>Step</strong> and <strong>Workflow</strong> building blocks.</p>
+              <p class="tl">Define one station on the assembly line.</p>
+              <p class="tl">Name it so you can see it in logs and traces.</p>
+              <p class="tl">Plug in the agent that actually does this step's work.</p>
+              <p class="tl">Spell out exactly what this station is responsible for.</p>
+              <p class="tl">One station ready — chain more, and each one's output feeds the next.</p>
+            </div>
+          </div>
+        </div>
+
+        <p style="margin-top: var(--space-6)">Steps are just the start. For branching and repetition, Agno also ships these building blocks:</p>
+
+        <div class="pattern-cards" style="margin-top: var(--space-6)">
+          <div class="pattern-card" style="border-top: 3px solid var(--color-actor-2)">
+            <div class="pattern-icon" style="background: var(--color-actor-2)">⏸️</div>
+            <h4 class="pattern-title">Parallel</h4>
+            <p class="pattern-desc">Run several steps <span class="term" data-definition="Parallel means doing multiple things at the same time instead of one after another — like three cooks working at once to plate a dish faster.">at the same time</span> and combine the results.</p>
+          </div>
+          <div class="pattern-card" style="border-top: 3px solid var(--color-actor-4)">
+            <div class="pattern-icon" style="background: var(--color-actor-4)">🔁</div>
+            <h4 class="pattern-title">Loop</h4>
+            <p class="pattern-desc">Repeat a step until some condition is met — retry, refine, keep going.</p>
+          </div>
+          <div class="pattern-card" style="border-top: 3px solid var(--color-actor-3)">
+            <div class="pattern-icon" style="background: var(--color-actor-3)">🔀</div>
+            <h4 class="pattern-title">Condition</h4>
+            <p class="pattern-desc">Only run a step when an "if this, then that" rule is true.</p>
+          </div>
+          <div class="pattern-card" style="border-top: 3px solid var(--color-actor-1)">
+            <div class="pattern-icon" style="background: var(--color-actor-1)">🧭</div>
+            <h4 class="pattern-title">Router</h4>
+            <p class="pattern-desc">Send the work down one branch or another depending on the input.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== SCREEN 6: SIDE-BY-SIDE COMPARISON ===================== -->
+      <section class="screen animate-in">
+        <h2 class="screen-heading">Team vs Workflow, side by side</h2>
+        <p>Same goal, two philosophies. One improvises; one follows the script.</p>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-6); margin-top: var(--space-8)" class="vs-grid">
+
+          <!-- TEAM column -->
+          <div style="background: var(--color-surface); border-radius: var(--radius-md); padding: var(--space-6); box-shadow: var(--shadow-md); border-top: 4px solid var(--color-actor-5)">
+            <div style="font-size: 2rem">🎷</div>
+            <h3 style="font-family: var(--font-display); margin: var(--space-2) 0 var(--space-4)">Team</h3>
+            <div class="badge-list">
+              <div class="badge-item"><span class="badge-desc"><strong>Jazz band</strong> — leader counts in, players improvise.</span></div>
+              <div class="badge-item"><span class="badge-desc">Leader <strong>delegates</strong> on the fly.</span></div>
+              <div class="badge-item"><span class="badge-desc">Order is <strong>dynamic</strong> — chosen per question.</span></div>
+              <div class="badge-item"><span class="badge-desc">Best for <strong>open-ended, creative</strong> problems.</span></div>
+            </div>
+          </div>
+
+          <!-- WORKFLOW column -->
+          <div style="background: var(--color-surface); border-radius: var(--radius-md); padding: var(--space-6); box-shadow: var(--shadow-md); border-top: 4px solid var(--color-actor-2)">
+            <div style="font-size: 2rem">🏭</div>
+            <h3 style="font-family: var(--font-display); margin: var(--space-2) 0 var(--space-4)">Workflow</h3>
+            <div class="badge-list">
+              <div class="badge-item"><span class="badge-desc"><strong>Assembly line</strong> — fixed stations in fixed order.</span></div>
+              <div class="badge-item"><span class="badge-desc">You define the steps up front.</span></div>
+              <div class="badge-item"><span class="badge-desc">Order is <span class="term" data-definition="Deterministic means the same input always produces the same path and behavior — no surprises, fully predictable and easy to debug.">deterministic</span> — same every run.</span></div>
+              <div class="badge-item"><span class="badge-desc">Best for <strong>repeatable pipelines</strong>.</span></div>
+            </div>
+            <p style="font-size: var(--text-sm); color: var(--color-text-secondary); margin: var(--space-5) 0 var(--space-3)">The line literally looks like this:</p>
+            <div class="flow-steps">
+              <div class="flow-step">
+                <div class="flow-step-num">1</div>
+                <p>Fetch data</p>
+              </div>
+              <div class="flow-arrow">→</div>
+              <div class="flow-step">
+                <div class="flow-step-num">2</div>
+                <p>Analyze</p>
+              </div>
+              <div class="flow-arrow">→</div>
+              <div class="flow-step">
+                <div class="flow-step-num">3</div>
+                <p>Write report</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="callout callout-accent" style="margin-top: var(--space-10)">
+          <div class="callout-icon">⚖️</div>
+          <div class="callout-content">
+            <strong class="callout-title">More agents isn't always better</strong>
+            <p>This is literally one of Agno's own coding rules: start with one agent, and scale up to a team or workflow <em>only</em> when a single agent genuinely can't do the job. Complexity is a cost, not a goal.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================== SCREEN 7: QUIZ ===================== -->
+      <section class="screen animate-in">
+        <h2 class="screen-heading">Make the architecture call</h2>
+        <p>You'll actually make these decisions when steering an AI builder. Think each one through — there's no score, just the reasoning.</p>
+
+        <div class="quiz-container" id="quiz-module5">
+
+          <div class="quiz-question-block"
+               data-correct="opt-workflow"
+               data-explanation-right="Exactly. When the path must be the same every time — fetch, then analyze, then write, no improvising — you want the deterministic control of a Workflow."
+               data-explanation-wrong="Think about the words 'ALWAYS' and 'in that exact order, every time.' A jazz band improvises the order; you want the assembly line that never deviates.">
+            <div class="scenario-block">
+              <div class="scenario-context">
+                <span class="scenario-label">Scenario 1</span>
+                <p>You need a nightly pipeline that ALWAYS does: fetch data → analyze → write report, in that exact order, every time. Team or Workflow?</p>
+              </div>
+            </div>
+            <div class="quiz-options">
+              <button class="quiz-option" data-value="opt-team" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>A Team — let the leader figure out the order</span>
+              </button>
+              <button class="quiz-option" data-value="opt-workflow" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>A Workflow — fixed, predictable, ordered steps</span>
+              </button>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+
+          <div class="quiz-question-block"
+               data-correct="opt-team"
+               data-explanation-right="Right. 'Decides on the fly which experts to consult' is dynamic delegation — the defining trait of a Team."
+               data-explanation-wrong="A Workflow's steps are fixed in advance. Here you want it to decide on the fly who to consult — that's a leader delegating, i.e. a Team.">
+            <div class="scenario-block">
+              <div class="scenario-context">
+                <span class="scenario-label">Scenario 2</span>
+                <p>You want an open-ended research assistant that decides on the fly whether to consult a legal expert, a finance expert, or both. Team or Workflow?</p>
+              </div>
+            </div>
+            <div class="quiz-options">
+              <button class="quiz-option" data-value="opt-team" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>A Team — dynamic delegation by a leader</span>
+              </button>
+              <button class="quiz-option" data-value="opt-workflow" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>A Workflow — every run consults both experts in fixed order</span>
+              </button>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+
+          <div class="quiz-question-block"
+               data-correct="opt-roles"
+               data-explanation-right="Yes! Focused roles and adversarial perspectives — a bull arguing against a bear — surface blind spots one all-in-one agent would miss, and they're far easier to debug."
+               data-explanation-wrong="Not the strongest reason. A single giant agent isn't cheaper or simpler to trust — the real win of splitting up is focused, even opposing, roles that catch each other's blind spots.">
+            <div class="scenario-block">
+              <div class="scenario-context">
+                <span class="scenario-label">Scenario 3</span>
+                <p>A teammate says "just make one giant agent that does everything." What's the best reason to split into specialized roles instead?</p>
+              </div>
+            </div>
+            <div class="quiz-options">
+              <button class="quiz-option" data-value="opt-roles" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>Focused, even opposing roles (bull vs bear) reduce blind spots and are easier to debug</span>
+              </button>
+              <button class="quiz-option" data-value="opt-fast" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>Many agents always run faster than one</span>
+              </button>
+              <button class="quiz-option" data-value="opt-cheap" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>Multiple agents always cost less money</span>
+              </button>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+
+          <div class="quiz-question-block"
+               data-correct="opt-leader"
+               data-explanation-right="Correct. In a Team, the leader (its own model) reads the request, delegates to members, and synthesizes their answers into one reply."
+               data-explanation-wrong="Not quite. In a Team, the members don't vote or self-organize — a dedicated leader agent decides who to involve and merges the results.">
+            <div class="scenario-block">
+              <div class="scenario-context">
+                <span class="scenario-label">Scenario 4</span>
+                <p>In the bull/bear Team you watched, who decides which members to consult and produces the final recommendation?</p>
+              </div>
+            </div>
+            <div class="quiz-options">
+              <button class="quiz-option" data-value="opt-leader" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>The leader agent — it delegates, then synthesizes</span>
+              </button>
+              <button class="quiz-option" data-value="opt-vote" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>The members vote among themselves</span>
+              </button>
+              <button class="quiz-option" data-value="opt-user" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>The user manually picks each step</span>
+              </button>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+
+          <button class="quiz-check-btn" onclick="checkQuiz('quiz-module5')">Check Answers</button>
+          <button class="quiz-reset-btn" onclick="resetQuiz('quiz-module5')">Try Again</button>
+        </div>
+      </section>
+
+      <!-- ===================== SCREEN 8: WRAP / TEASE ===================== -->
+      <section class="screen animate-in">
+        <h2 class="screen-heading">From one brain to a whole organization</h2>
+        <p>You can now build a single agent, a jazz-band <strong>team</strong> that improvises, or an assembly-line
+          <span class="term" data-definition="A pipeline is a chain of steps where each one's output flows into the next — exactly what a Workflow builds.">pipeline</span>
+          that runs the same way every time.</p>
+
+        <div class="callout callout-info" style="margin-top: var(--space-8)">
+          <div class="callout-icon">🚀</div>
+          <div class="callout-content">
+            <strong class="callout-title">Next up: AgentOS — Going to Production</strong>
+            <p>Final question: how do you turn this from a script on your laptop into a real product other people can use — with a web UI, accounts, and an API? Meet AgentOS.</p>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+</section>

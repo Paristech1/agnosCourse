@@ -1,0 +1,397 @@
+<section class="module" id="module-4" style="background: var(--color-bg)">
+  <div class="module-content">
+    <header class="module-header animate-in">
+      <span class="module-number">04</span>
+      <h1 class="module-title">Memory &amp; Knowledge: How Agents Remember and Learn</h1>
+      <p class="module-subtitle">The difference between an agent that remembers <em>you</em> and one that just remembers the <em>chat</em> — and how it can answer questions about your documents.</p>
+    </header>
+
+    <div class="module-body">
+
+      <!-- SCREEN 1: Opening hook -->
+      <section class="screen animate-in">
+        <h2 class="screen-heading">It remembers you like chips</h2>
+        <p>Tell an Agno <span class="term" data-definition="An AI program that takes your request, decides what to do, can call tools, and replies. The main character of the whole course — see module 1.">agent</span> &ldquo;I like AI and semiconductor stocks,&rdquo; close the app, and come back tomorrow on a brand-new conversation. Ask &ldquo;what should I buy?&rdquo; — and it still knows you like chips.</p>
+        <p>That only works because Agno separates three things most people lump together. Get them straight and you will never file a confused &ldquo;my agent forgot&rdquo; bug again.</p>
+
+        <div class="callout callout-accent">
+          <div class="callout-icon">🧠</div>
+          <div class="callout-content">
+            <strong class="callout-title">The metaphor for this module: three ways a person knows things</strong>
+            <p>A <strong>diary</strong> records every conversation word-for-word. The <strong>facts you carry about a friend</strong> (&ldquo;she&rsquo;s vegetarian, hates surprises&rdquo;) are distilled, not the whole transcript. A <strong>reference library</strong> is somewhere you walk over to and look something up. Three kinds of remembering — and Agno gives you one tool for each.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCREEN 2: The three kinds, as cards -->
+      <section class="screen animate-in">
+        <h2 class="screen-heading">Three kinds of remembering</h2>
+        <p>These solve different problems and you turn them on <strong>independently</strong>. Storage and Memory both live in a <span class="term" data-definition="A database is an organized place that saves information so it survives even after you close the app — like a filing cabinet your program can read from and write to.">database</span> (shown in gold); Knowledge is its own thing (shown in green).</p>
+
+        <div class="pattern-cards stagger-children">
+          <div class="pattern-card animate-in" style="border-top: 3px solid var(--color-actor-4)">
+            <div class="pattern-icon" style="background: var(--color-actor-4)">📔</div>
+            <h4 class="pattern-title">Storage</h4>
+            <p class="pattern-desc"><strong>The diary.</strong> The literal, word-for-word transcript of a conversation.</p>
+            <p class="pattern-desc"><em>Answers:</em> &ldquo;What did we discuss?&rdquo;</p>
+            <p class="pattern-desc"><em>Use it when:</em> the agent needs to recall what was just said in <span class="term" data-definition="A session is one continuous conversation — like a single chat thread. Close it and start fresh tomorrow, and that is a new session.">this conversation</span>.</p>
+          </div>
+          <div class="pattern-card animate-in" style="border-top: 3px solid var(--color-actor-4)">
+            <div class="pattern-icon" style="background: var(--color-actor-4)">🧑‍🤝‍🧑</div>
+            <h4 class="pattern-title">Memory</h4>
+            <p class="pattern-desc"><strong>Facts about a friend.</strong> Distilled details about the user that persist <em>across</em> conversations.</p>
+            <p class="pattern-desc"><em>Answers:</em> &ldquo;What do you know about me?&rdquo;</p>
+            <p class="pattern-desc"><em>Use it when:</em> the agent should remember <em>you</em> tomorrow, on a brand-new chat.</p>
+          </div>
+          <div class="pattern-card animate-in" style="border-top: 3px solid var(--color-actor-5)">
+            <div class="pattern-icon" style="background: var(--color-actor-5)">📚</div>
+            <h4 class="pattern-title">Knowledge</h4>
+            <p class="pattern-desc"><strong>A reference library.</strong> A searchable collection of documents the agent can look things up in.</p>
+            <p class="pattern-desc"><em>Answers:</em> &ldquo;What do my documents say?&rdquo;</p>
+            <p class="pattern-desc"><em>Use it when:</em> answers must come from your PDFs, docs, or handbook.</p>
+          </div>
+        </div>
+
+        <div class="callout callout-warning">
+          <div class="callout-icon">⚠️</div>
+          <div class="callout-content">
+            <strong class="callout-title">The #1 source of &ldquo;my agent forgot&rdquo; bugs</strong>
+            <p>It is almost always a mix-up between <span class="term" data-definition="Storage saves the raw, word-for-word transcript of a conversation in a database — like a diary. It is per-conversation.">storage</span> and <span class="term" data-definition="Memory saves distilled facts about the user (preferences, details) that persist across different conversations — like what you remember about a friend.">memory</span>. They are <strong>different switches</strong>. History remembers the chat; memory remembers <em>you</em>.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCREEN 3: The two-line truth -->
+      <section class="screen animate-in">
+        <h2 class="screen-heading">The whole idea in two lines</h2>
+        <p>The Agno codebase says it best, right in the example file. This comment is the entire module:</p>
+
+        <div class="translation-block animate-in">
+          <div class="translation-code">
+            <span class="translation-label">CODE</span>
+            <pre><code><span class="code-line"><span class="code-comment"># Storage: "What did we discuss?" (conversation history)</span></span>
+<span class="code-line"><span class="code-comment"># Memory: "What do you know about me?" (user preferences)</span></span></code></pre>
+          </div>
+          <div class="translation-english">
+            <span class="translation-label">PLAIN ENGLISH</span>
+            <div class="translation-lines">
+              <p class="tl"><strong>Storage</strong> is the transcript of this chat. It is the diary.</p>
+              <p class="tl"><strong>Memory</strong> is the lasting facts about <em>you</em>, carried into every future chat. It is what a friend remembers about you.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCREEN 4: Snippet A — turning on memory (PRIMARY translation) -->
+      <section class="screen animate-in">
+        <h2 class="screen-heading">Turning on memory (and history)</h2>
+        <p>Here is a real agent from <code>cookbook/00_quickstart/agent_with_memory.py</code>. Notice that <strong>memory</strong> and <strong>history</strong> are two separate switches — that is the key.</p>
+
+        <div class="translation-block animate-in">
+          <div class="translation-code">
+            <span class="translation-label">CODE</span>
+            <pre><code><span class="code-line">agent_with_memory = <span class="code-function">Agent</span>(</span>
+<span class="code-line">    <span class="code-property">name</span>=<span class="code-string">"Agent with Memory"</span>,</span>
+<span class="code-line">    <span class="code-property">model</span>=<span class="code-function">Gemini</span>(<span class="code-property">id</span>=<span class="code-string">"gemini-3.5-flash"</span>),</span>
+<span class="code-line">    <span class="code-property">instructions</span>=instructions,</span>
+<span class="code-line">    <span class="code-property">tools</span>=[<span class="code-function">YFinanceTools</span>(<span class="code-property">all</span>=<span class="code-keyword">True</span>)],</span>
+<span class="code-line">    <span class="code-property">db</span>=agent_db,</span>
+<span class="code-line">    <span class="code-property">memory_manager</span>=memory_manager,</span>
+<span class="code-line">    <span class="code-property">enable_agentic_memory</span>=<span class="code-keyword">True</span>,</span>
+<span class="code-line">    <span class="code-property">add_datetime_to_context</span>=<span class="code-keyword">True</span>,</span>
+<span class="code-line">    <span class="code-property">add_history_to_context</span>=<span class="code-keyword">True</span>,</span>
+<span class="code-line">    <span class="code-property">num_history_runs</span>=<span class="code-number">5</span>,</span>
+<span class="code-line">    <span class="code-property">markdown</span>=<span class="code-keyword">True</span>,</span>
+<span class="code-line">)</span></code></pre>
+          </div>
+          <div class="translation-english">
+            <span class="translation-label">PLAIN ENGLISH</span>
+            <div class="translation-lines">
+              <p class="tl">Build an agent and give it a name.</p>
+              <p class="tl">Pick the brain (the <span class="term" data-definition="The AI model is the brain that does the reasoning and writing. The agent feeds it the question; the model decides what to say or do. See module 3.">model</span>) and the standing instructions.</p>
+              <p class="tl">Give it a stock-data tool to call when needed.</p>
+              <p class="tl"><strong><code>db=agent_db</code></strong> — where everything gets saved: one <span class="term" data-definition="A database is an organized place that saves information so it survives after the app closes. Here, both storage and memory are written to it.">database</span> file holding both storage and memory.</p>
+              <p class="tl"><strong><code>memory_manager</code></strong> — the helper that reads the chat and distills durable <em>facts about the user</em>.</p>
+              <p class="tl"><strong><code>enable_agentic_memory=True</code></strong> — let the agent <em>decide</em> when to save or recall a memory, by calling a memory tool inside its loop (callback to modules 2 &amp; 3!).</p>
+              <p class="tl">Tell it today&rsquo;s date so &ldquo;yesterday&rdquo; means something.</p>
+              <p class="tl"><strong><code>add_history_to_context=True</code></strong> — also paste in the recent transcript. <em>This is storage, the diary — a different switch from memory.</em></p>
+              <p class="tl"><strong><code>num_history_runs=5</code></strong> — include the last 5 turns of raw conversation.</p>
+              <p class="tl">Format replies nicely. Done.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="callout callout-accent">
+          <div class="callout-icon">🔁</div>
+          <div class="callout-content">
+            <strong class="callout-title">Memory is just another tool call</strong>
+            <p><code>enable_agentic_memory</code> works by handing the agent <strong>memory tools</strong> it can call during the loop you met in modules 2 and 3. Saving a fact about you is the same machinery as calling a stock-price tool — just pointed inward.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCREEN 5: Knowledge intro + RAG concept -->
+      <section class="screen animate-in">
+        <h2 class="screen-heading">Knowledge: looking it up, not memorizing it</h2>
+        <p>The third kind. A <span class="term" data-definition="A knowledge base is a searchable library of documents (PDFs, docs, web pages) the agent can look things up in to ground its answers.">knowledge base</span> lets an agent answer questions about <em>your</em> documents — even documents the AI model was never trained on. How? It looks them up at question time.</p>
+
+        <div class="callout callout-accent">
+          <div class="callout-icon">💡</div>
+          <div class="callout-content">
+            <strong class="callout-title">RAG in one sentence</strong>
+            <p>Don&rsquo;t make the model memorize your docs — let it <strong>look them up</strong>. This pattern (retrieve the relevant text, then let the model answer using it) is called <span class="term" data-definition="RAG = Retrieval-Augmented Generation. The agent first retrieves relevant text from your documents, then the model generates an answer grounded in that text instead of guessing.">RAG — Retrieval-Augmented Generation</span>.</p>
+          </div>
+        </div>
+
+        <p>But how does it find the <em>right</em> paragraph out of thousands in milliseconds? With a <span class="term" data-definition="A vector database stores each chunk of text as a long list of numbers (an embedding) that captures its meaning, so it can quickly find chunks whose meaning is closest to your question.">vector database</span> — let&rsquo;s trace exactly how.</p>
+      </section>
+
+      <!-- SCREEN 6: RAG data flow animation (MANDATORY) -->
+      <section class="screen animate-in">
+        <h2 class="screen-heading">Trace a knowledge lookup (RAG)</h2>
+        <p>You ask a question about the docs. Watch the journey from your words to a grounded answer. Click <strong>Next Step</strong>.</p>
+
+        <div class="flow-animation" data-steps='[
+          {"highlight":"flow-actor-1","label":"You ask: what is AgentOS?"},
+          {"highlight":"flow-actor-1","label":"The question is sent to the embedder","packet":true,"from":"actor-1","to":"actor-2"},
+          {"highlight":"flow-actor-2","label":"The embedder turns the question into a list of numbers that captures its meaning","packet":true,"from":"actor-2","to":"actor-3"},
+          {"highlight":"flow-actor-3","label":"The vector database finds the 5 closest-matching chunks of documentation","packet":true,"from":"actor-3","to":"actor-4"},
+          {"highlight":"flow-actor-4","label":"The model writes an answer grounded in those real chunks, not its guesses","packet":true,"from":"actor-4","to":"actor-1"}
+        ]'>
+          <div class="flow-actors">
+            <div class="flow-actor" id="flow-actor-1">
+              <div class="flow-actor-icon">❓</div>
+              <span>You / Question</span>
+            </div>
+            <div class="flow-actor" id="flow-actor-2">
+              <div class="flow-actor-icon">🔢</div>
+              <span>Embedder</span>
+            </div>
+            <div class="flow-actor" id="flow-actor-3">
+              <div class="flow-actor-icon">🗄️</div>
+              <span>Vector DB</span>
+            </div>
+            <div class="flow-actor" id="flow-actor-4">
+              <div class="flow-actor-icon">🤖</div>
+              <span>Agent / Model</span>
+            </div>
+          </div>
+
+          <div class="flow-packet" id="flow-packet"></div>
+
+          <div class="flow-step-label" id="flow-label">Click &ldquo;Next Step&rdquo; to begin</div>
+
+          <div class="flow-controls">
+            <button class="btn flow-next-btn">Next Step</button>
+            <button class="btn flow-reset-btn">Restart</button>
+            <span class="flow-progress"></span>
+          </div>
+        </div>
+
+        <div class="icon-rows stagger-children">
+          <div class="icon-row animate-in">
+            <div class="icon-circle" style="background: var(--color-actor-5)">🔢</div>
+            <div>
+              <strong>The <span class="term" data-definition="An embedder is the tool that turns a piece of text into a list of numbers (an embedding) capturing its meaning. The same tool turns both your documents and your question into numbers so they can be compared.">embedder</span> turns text into meaning-numbers</strong>
+              <p>Each chunk of text becomes a long list of numbers — an <span class="term" data-definition="An embedding is the list of numbers that represents the meaning of a piece of text. Texts with similar meaning get similar numbers.">embedding</span> — that captures what it <em>means</em>, not just its words.</p>
+            </div>
+          </div>
+          <div class="icon-row animate-in">
+            <div class="icon-circle" style="background: var(--color-actor-5)">🧲</div>
+            <div>
+              <strong>Closest numbers = closest meaning</strong>
+              <p>The question becomes numbers too. The vector database finds chunks whose numbers are nearest — so it catches a paragraph that <em>means</em> the same thing even in different words. That is <span class="term" data-definition="Semantic search finds text by meaning rather than exact words — so 'how do I quit my job' can match a doc titled 'resignation process'.">semantic search</span>.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCREEN 7: Snippet C — knowledge with hybrid search (SECOND translation) -->
+      <section class="screen animate-in">
+        <h2 class="screen-heading">A knowledge base in code</h2>
+        <p>From <code>cookbook/00_quickstart/agent_search_over_knowledge.py</code> — a library of the Agno docs, wired up with hybrid search.</p>
+
+        <div class="translation-block animate-in">
+          <div class="translation-code">
+            <span class="translation-label">CODE</span>
+            <pre><code><span class="code-line">knowledge = <span class="code-function">Knowledge</span>(</span>
+<span class="code-line">    <span class="code-property">name</span>=<span class="code-string">"Agno Documentation"</span>,</span>
+<span class="code-line">    <span class="code-property">vector_db</span>=<span class="code-function">ChromaDb</span>(</span>
+<span class="code-line">        <span class="code-property">name</span>=<span class="code-string">"agno_docs"</span>,</span>
+<span class="code-line">        <span class="code-property">collection</span>=<span class="code-string">"agno_docs"</span>,</span>
+<span class="code-line">        <span class="code-property">path</span>=<span class="code-string">"tmp/chromadb"</span>,</span>
+<span class="code-line">        <span class="code-property">persistent_client</span>=<span class="code-keyword">True</span>,</span>
+<span class="code-line">        <span class="code-property">search_type</span>=SearchType.hybrid,</span>
+<span class="code-line">        <span class="code-property">hybrid_rrf_k</span>=<span class="code-number">60</span>,</span>
+<span class="code-line">        <span class="code-property">embedder</span>=<span class="code-function">GeminiEmbedder</span>(<span class="code-property">id</span>=<span class="code-string">"gemini-embedding-001"</span>),</span>
+<span class="code-line">    ),</span>
+<span class="code-line">    <span class="code-property">max_results</span>=<span class="code-number">5</span>,</span>
+<span class="code-line">)</span></code></pre>
+          </div>
+          <div class="translation-english">
+            <span class="translation-label">PLAIN ENGLISH</span>
+            <div class="translation-lines">
+              <p class="tl">Make a knowledge base and give it a friendly name.</p>
+              <p class="tl">Back it with a <span class="term" data-definition="A vector database stores text as lists of numbers (embeddings) so it can find items by meaning, not just exact words.">vector database</span> — here, <span class="term" data-definition="ChromaDb is a popular open-source vector database. It stores your document chunks as embeddings and searches them fast.">ChromaDb</span>.</p>
+              <p class="tl">Name the collection and give it a folder to live in&hellip;</p>
+              <p class="tl">&hellip;and keep it on disk so it survives restarts.</p>
+              <p class="tl"><strong><code>search_type=hybrid</code></strong> — combine <span class="term" data-definition="Hybrid search runs both meaning-based (semantic) search and exact-word (keyword) search, then blends the results — catching both 'means the same' and exact term matches.">two kinds of search</span> at once.</p>
+              <p class="tl">A dial for blending the two (don&rsquo;t sweat the number).</p>
+              <p class="tl"><strong><code>embedder</code></strong> — the tool that turns text into meaning-numbers.</p>
+              <p class="tl"><strong><code>max_results=5</code></strong> — hand back the 5 best-matching chunks.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="badge-list animate-in">
+          <div class="badge-item">
+            <code class="badge-code">semantic search</code>
+            <span class="badge-desc">Finds text by <span class="term" data-definition="Semantic search matches by meaning, so different wording still matches if the idea is the same.">meaning</span> — &ldquo;quit my job&rdquo; matches a doc titled &ldquo;resignation.&rdquo;</span>
+          </div>
+          <div class="badge-item">
+            <code class="badge-code">keyword search</code>
+            <span class="badge-desc">Finds <span class="term" data-definition="Keyword search matches the exact words you typed — great for names, codes, and exact terms.">exact words</span> — perfect for product codes or precise names.</span>
+          </div>
+          <div class="badge-item">
+            <code class="badge-code">hybrid search</code>
+            <span class="badge-desc">Runs <span class="term" data-definition="Hybrid search blends semantic and keyword search so you get the best of both: meaning matches AND exact-term matches.">both</span> and blends the results — the best of both worlds.</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCREEN 8: Quiz -->
+      <section class="screen animate-in">
+        <h2 class="screen-heading">Check your instincts</h2>
+        <p>No memorizing — just think through each situation like you would on a real project.</p>
+
+        <div class="quiz-container" id="quiz-module4">
+          <div class="quiz-question-block"
+               data-correct="opt-memory"
+               data-explanation-right="Exactly. History (add_history_to_context) only carries the current conversation. To remember facts about the user across sessions, you need memory turned on — with a memory_manager and enable_agentic_memory."
+               data-explanation-wrong="Not quite. add_history_to_context only includes the recent transcript of THIS conversation. A name told last week is a durable fact about the user — that is what memory (a different switch) is for.">
+            <h3 class="quiz-question">A user complains: &ldquo;I told the agent my name last week and today it has no idea who I am.&rdquo; You only enabled <code>add_history_to_context</code>. What did you forget to turn on?</h3>
+            <div class="quiz-options">
+              <button class="quiz-option" data-value="opt-history" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>More history runs — bump <code>num_history_runs</code> higher</span>
+              </button>
+              <button class="quiz-option" data-value="opt-memory" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>Memory — facts about the user that persist across sessions</span>
+              </button>
+              <button class="quiz-option" data-value="opt-knowledge" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>Knowledge — a document library to search</span>
+              </button>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+
+          <div class="quiz-question-block"
+               data-correct="opt-knowledge"
+               data-explanation-right="Right. Answering strictly from your own PDFs is exactly what a Knowledge base (RAG) is for — it retrieves the relevant pages and hands them to the model."
+               data-explanation-wrong="Not quite. Storage and memory are about conversations and the user. To answer from your company handbook, you need Knowledge — a searchable document library (RAG).">
+            <h3 class="quiz-question">You want an agent that answers questions <strong>strictly</strong> from your company&rsquo;s PDF handbook. Which feature?</h3>
+            <div class="quiz-options">
+              <button class="quiz-option" data-value="opt-storage" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>Storage — keep the conversation transcript</span>
+              </button>
+              <button class="quiz-option" data-value="opt-memory" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>Memory — remember facts about the user</span>
+              </button>
+              <button class="quiz-option" data-value="opt-knowledge" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>Knowledge — a searchable document library (RAG)</span>
+              </button>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+
+          <div class="quiz-question-block"
+               data-correct="opt-retrieved"
+               data-explanation-right="Exactly. The relevant chunks are retrieved and handed to the model at question time, so it can answer using text it never saw during training. That is the whole point of RAG."
+               data-explanation-wrong="Not quite. The model was never retrained on your docs. Instead, the matching text is found and pasted into the model's context at question time — retrieval, then generation.">
+            <h3 class="quiz-question">Why can a knowledge-backed agent answer about a document the AI model was <strong>never trained on</strong>?</h3>
+            <div class="quiz-options">
+              <button class="quiz-option" data-value="opt-retrained" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>The model is secretly retrained on your documents first</span>
+              </button>
+              <button class="quiz-option" data-value="opt-retrieved" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>The relevant text is retrieved and handed to the model at question time</span>
+              </button>
+              <button class="quiz-option" data-value="opt-guess" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>The model just makes a good guess from general knowledge</span>
+              </button>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+
+          <div class="quiz-question-block"
+               data-correct="opt-storage"
+               data-explanation-right="Yes. Storage is the diary — the literal, word-for-word transcript of a conversation. Memory is the distilled facts about the user."
+               data-explanation-wrong="Not quite. Think diary vs. facts about a friend. The literal, word-for-word transcript is storage; memory is the distilled, lasting facts about the user.">
+            <h3 class="quiz-question">Storage vs. memory — which one stores the <strong>literal transcript</strong> of the conversation?</h3>
+            <div class="quiz-options">
+              <button class="quiz-option" data-value="opt-storage" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>Storage — the diary, word for word</span>
+              </button>
+              <button class="quiz-option" data-value="opt-memory" onclick="selectOption(this)">
+                <div class="quiz-option-radio"></div>
+                <span>Memory — the distilled facts about the user</span>
+              </button>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+
+          <button class="quiz-check-btn" onclick="checkQuiz('quiz-module4')">Check Answers</button>
+          <button class="quiz-reset-btn" onclick="resetQuiz('quiz-module4')">Try Again</button>
+        </div>
+      </section>
+
+      <!-- SCREEN 9: Recap + tease module 5 -->
+      <section class="screen animate-in">
+        <h2 class="screen-heading">Where we landed</h2>
+        <p>Three kinds of remembering, three switches you flip independently:</p>
+
+        <div class="icon-rows stagger-children">
+          <div class="icon-row animate-in">
+            <div class="icon-circle" style="background: var(--color-actor-4)">📔</div>
+            <div>
+              <strong>Storage</strong>
+              <p>The diary — the raw transcript of one conversation.</p>
+            </div>
+          </div>
+          <div class="icon-row animate-in">
+            <div class="icon-circle" style="background: var(--color-actor-4)">🧑‍🤝‍🧑</div>
+            <div>
+              <strong>Memory</strong>
+              <p>Facts about you that persist across every conversation.</p>
+            </div>
+          </div>
+          <div class="icon-row animate-in">
+            <div class="icon-circle" style="background: var(--color-actor-5)">📚</div>
+            <div>
+              <strong>Knowledge</strong>
+              <p>A searchable document library the agent looks things up in (RAG).</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="callout callout-accent">
+          <div class="callout-icon">👉</div>
+          <div class="callout-content">
+            <strong class="callout-title">Next up: Teams &amp; Workflows</strong>
+            <p>One agent that can think, act, and remember is powerful. But some jobs need a whole team — or a strict assembly line. Next: how Agno coordinates many agents at once.</p>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+</section>
